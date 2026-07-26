@@ -27,16 +27,16 @@ export const OperationalState = ({
       }`}
     >
       <div
-        className={`flex h-11 w-11 items-center justify-center rounded-xl border ${
+        className={`flex h-11 w-11 items-center justify-center rounded-md border ${
           variant === 'error'
-            ? 'border-rose-300/20 bg-rose-300/10 text-rose-200'
-            : 'border-white/10 bg-white/5 text-stone-300'
+            ? 'border-rose-200 bg-rose-50 text-rose-800'
+            : 'border-ink/10 bg-paper text-stone-600'
         }`}
       >
         <Icon className="h-5 w-5" />
       </div>
-      <h3 className="mt-4 text-base font-semibold text-white">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm leading-6 text-stone-300">
+      <h3 className="mt-4 text-base font-semibold text-ink">{title}</h3>
+      <p className="mt-1.5 max-w-md text-sm leading-6 text-stone-600">
         {description}
       </p>
       {onRetry ? (

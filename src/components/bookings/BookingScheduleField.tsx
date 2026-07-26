@@ -53,7 +53,7 @@ export const BookingScheduleField = ({
         </button>
         {isOpen ? (
           <div className="absolute left-0 right-0 top-full z-60 mt-2 animate-in fade-in slide-in-from-top-2 duration-200 sm:right-auto">
-            <AriaDialog className="rounded-3xl border border-white/10 bg-[#161719] p-4 shadow-2xl outline-none sm:w-[20rem]">
+            <AriaDialog className="rounded-lg border border-ink/10 bg-paper p-4 shadow-2xl outline-none sm:w-[20rem]">
               <Calendar
                 value={parseDate(datePart)}
                 onChange={(date) => {
@@ -64,14 +64,14 @@ export const BookingScheduleField = ({
                 <header className="mb-4 flex items-center justify-between gap-4">
                   <AriaButton
                     slot="previous"
-                    className="rounded-xl bg-white/5 p-2 text-white transition hover:bg-white/10"
+                    className="rounded-md bg-paper p-2 text-ink transition hover:bg-ink/10"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </AriaButton>
-                  <Heading className="text-xs font-bold uppercase tracking-widest text-white" />
+                  <Heading className="text-xs font-bold uppercase tracking-widest text-ink" />
                   <AriaButton
                     slot="next"
-                    className="rounded-xl bg-white/5 p-2 text-white transition hover:bg-white/10"
+                    className="rounded-md bg-paper p-2 text-ink transition hover:bg-ink/10"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </AriaButton>
@@ -89,15 +89,15 @@ export const BookingScheduleField = ({
                       <CalendarCell
                         date={date}
                         className={({ isSelected, isToday, isOutsideMonth }) =>
-                          `flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-xs outline-none transition ${
-                            isOutsideMonth ? 'text-stone-800' : 'text-stone-300'
+                          `flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-xs outline-none transition ${
+                            isOutsideMonth ? 'text-stone-800' : 'text-stone-600'
                           } ${
                             isSelected
-                              ? 'bg-amber-400 !text-black font-bold'
-                              : 'hover:bg-white/10'
+                              ? 'bg-accent-400 !text-paper font-bold'
+                              : 'hover:bg-ink/10'
                           } ${
                             isToday && !isSelected
-                              ? 'ring-1 ring-amber-400/50'
+                              ? 'ring-1 ring-accent-400/50'
                               : ''
                           }`
                         }

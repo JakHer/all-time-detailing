@@ -20,11 +20,11 @@ export const GalleryMobileVehicleDialog = ({
   return (
     <Dialog.Root open={open && !!vehicle} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/72 backdrop-blur-sm sm:hidden" />
-        <Dialog.Content className="fixed inset-0 z-60 flex h-dvh flex-col overflow-hidden bg-[#121314] outline-none sm:hidden">
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-sm sm:hidden" />
+        <Dialog.Content className="fixed inset-0 z-60 flex h-dvh flex-col overflow-hidden bg-paper outline-none sm:hidden">
           {vehicle ? (
             <>
-              <div className="flex items-center justify-between gap-3 border-b border-white/8 px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))]">
+              <div className="flex items-center justify-between gap-3 border-b border-ink/8 px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))]">
                 <div className="min-w-0">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-400">
                     Biblioteka pojazdu
@@ -36,7 +36,7 @@ export const GalleryMobileVehicleDialog = ({
                 <Dialog.Close asChild>
                   <button
                     type="button"
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/6 text-stone-100 transition hover:border-white/16 hover:bg-white/10"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-ink/10 bg-paper text-ink transition hover:border-ink/16 hover:bg-ink/10"
                     aria-label="Zamknij szczegoly pojazdu"
                   >
                     <X className="h-4.5 w-4.5" />
@@ -45,23 +45,23 @@ export const GalleryMobileVehicleDialog = ({
               </div>
 
               <div className="flex-1 overflow-y-auto px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-                <article className="w-full max-w-full overflow-hidden rounded-3xl border border-white/10 bg-white/6 p-4 shadow-[0_30px_120px_rgba(0,0,0,0.35)]">
+                <article className="w-full max-w-full overflow-hidden rounded-lg border border-ink/10 bg-paper p-4 shadow-[0_1px_2px_rgba(31,41,51,0.08)]">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h3 className="wrap-break-word text-xl font-semibold tracking-[-0.04em] text-white">
+                      <h3 className="wrap-break-word text-xl font-semibold tracking-[-0.04em] text-ink">
                         {vehicle.make} {vehicle.model}
                       </h3>
                       <p className="mt-1 break-all text-sm text-stone-400">
                         {vehicle.clientName} | {vehicle.registration}
                       </p>
                     </div>
-                    <div className="shrink-0 rounded-full border border-white/10 bg-white/6 px-3 py-1 text-[11px] text-stone-300">
+                    <div className="shrink-0 rounded-full border border-ink/10 bg-paper px-3 py-1 text-[11px] text-stone-600">
                       {vehicle.totalPhotos} zdjec
                     </div>
                   </div>
 
-                  <section className="mt-5 rounded-3xl border border-white/8 bg-black/18 p-4">
-                    <div className="flex items-center gap-2 font-semibold text-white">
+                  <section className="mt-5 rounded-lg border border-ink/8 bg-paper p-4">
+                    <div className="flex items-center gap-2 font-semibold text-ink">
                       <Clock className="h-4.5 w-4.5 opacity-40" />
                       <h3 className="text-sm">Realizacje</h3>
                     </div>
@@ -72,13 +72,13 @@ export const GalleryMobileVehicleDialog = ({
                           key={realization.id}
                           type="button"
                           onClick={() => onSelectRealization(realization.id)}
-                          className={`flex min-w-0 items-center gap-3 rounded-2xl border px-3 py-3 text-left transition ${
+                          className={`flex min-w-0 items-center gap-3 rounded-lg border px-3 py-3 text-left transition ${
                             selectedRealizationId === realization.id
-                              ? 'border-white/20 bg-white/10'
-                              : 'border-white/8 bg-white/6 hover:border-white/16 hover:bg-white/10'
+                              ? 'border-ink/20 bg-paper'
+                              : 'border-ink/8 bg-paper hover:border-ink/16 hover:bg-ink/10'
                           }`}
                         >
-                          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-white/6">
+                          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-ink/10 bg-paper">
                             <img
                               src={
                                 realization.images.find(
@@ -93,7 +93,7 @@ export const GalleryMobileVehicleDialog = ({
                             />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-medium text-white">
+                            <p className="truncate text-sm font-medium text-ink">
                               {realization.title}
                             </p>
                             <p className="mt-1 truncate text-xs text-stone-500">
@@ -101,7 +101,7 @@ export const GalleryMobileVehicleDialog = ({
                               zdjec
                             </p>
                           </div>
-                          <ChevronRight className="h-4 w-4 shrink-0 text-white/50" />
+                          <ChevronRight className="h-4 w-4 shrink-0 text-ink/50" />
                         </button>
                       ))}
                     </div>

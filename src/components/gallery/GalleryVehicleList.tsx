@@ -1,6 +1,7 @@
 import { ActionButton } from '../primitives/ActionButton';
-import { layoutStyles, surfaceStyles, textStyles } from '../design/styles';
+import { layoutStyles, surfaceStyles } from '../design/styles';
 import { SelectableListItem } from '../entity/SelectableListItem';
+import { EntityListHeader } from '../entity/EntityListHeader';
 import type { VehicleGallery } from './galleryTypes';
 
 type GalleryVehicleListProps = {
@@ -20,22 +21,11 @@ export const GalleryVehicleList = ({
 }: GalleryVehicleListProps) => {
   return (
     <article className={surfaceStyles.entityList}>
-      <div className={layoutStyles.listHeaderDesktop}>
-        <div>
-          <p className={textStyles.eyebrowAmber}>Lista pojazdow</p>
-          <h3 className={textStyles.listTitle}>Pojazdy w bibliotece</h3>
-        </div>
-        <div className={textStyles.listCount}>
-          {visibleVehicleGalleries.length} z {vehicleGalleries.length} pozycji
-        </div>
-      </div>
-
-      <div className={layoutStyles.listHeaderMobile}>
-        <p className={textStyles.eyebrowMuted}>Lista pojazdow</p>
-        <div className={textStyles.listCount}>
-          {visibleVehicleGalleries.length} z {vehicleGalleries.length}
-        </div>
-      </div>
+      <EntityListHeader
+        eyebrow="Lista pojazdow"
+        title="Pojazdy w bibliotece"
+        count={`${visibleVehicleGalleries.length} z ${vehicleGalleries.length} pozycji`}
+      />
 
       <div className={layoutStyles.listItems}>
         {vehicleGalleries.length === 0 ? (
@@ -52,12 +42,12 @@ export const GalleryVehicleList = ({
                 onClick={() => onSelectVehicle(vehicle.id)}
                 isActive={isActive}
                 mobileLeading={
-                  <div className="truncate text-sm font-semibold tracking-[-0.03em] text-white">
+                  <div className="truncate text-sm font-semibold tracking-[-0.03em] text-ink">
                     {vehicle.registration}
                   </div>
                 }
                 mobileBody={
-                  <p className="truncate text-sm font-medium text-white">
+                  <p className="truncate text-sm font-medium text-ink">
                     {vehicle.make} {vehicle.model}{' '}
                     <span className="text-stone-500">|</span>{' '}
                     <span className="text-stone-400">{vehicle.clientName}</span>
@@ -66,19 +56,19 @@ export const GalleryVehicleList = ({
                 mobileTrailing={
                   <div
                     className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                      isActive ? 'bg-amber-300' : 'bg-stone-500'
+                      isActive ? 'bg-accent-300' : 'bg-stone-500'
                     }`}
                     aria-hidden="true"
                   />
                 }
                 desktopLeading={
-                  <div className="truncate text-base font-semibold tracking-[-0.03em] text-white">
+                  <div className="truncate text-base font-semibold tracking-[-0.03em] text-ink">
                     {vehicle.registration}
                   </div>
                 }
                 desktopBody={
                   <>
-                    <p className="truncate text-sm font-semibold text-white">
+                    <p className="truncate text-sm font-semibold text-ink">
                       {vehicle.make} {vehicle.model}
                     </p>
                     <p className="mt-0.5 truncate text-xs text-stone-400">
@@ -87,7 +77,7 @@ export const GalleryVehicleList = ({
                   </>
                 }
                 desktopTrailing={
-                  <p className="truncate text-xs text-stone-300">
+                  <p className="truncate text-xs text-stone-600">
                     {vehicle.totalPhotos} zdjec
                     <span className="px-1 text-stone-500">|</span>
                     {vehicle.realizations.length} realizacji

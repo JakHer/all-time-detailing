@@ -6,6 +6,7 @@ import { Select } from '../primitives/Select';
 import type { BookingFormValues } from './bookingForm';
 
 type BookingServiceSectionProps = {
+  showTitle?: boolean;
   serviceId: string;
   services: ServiceOption[];
   errors: FieldErrors<BookingFormValues>;
@@ -13,6 +14,7 @@ type BookingServiceSectionProps = {
 };
 
 export const BookingServiceSection = ({
+  showTitle = true,
   serviceId,
   services,
   errors,
@@ -20,7 +22,7 @@ export const BookingServiceSection = ({
 }: BookingServiceSectionProps) => {
   return (
     <section className="space-y-5">
-      <SectionTitle icon={Wrench} title="Usluga" />
+      {showTitle ? <SectionTitle icon={Wrench} title="Usluga" /> : null}
       <Field label="Usluga z katalogu" error={errors.serviceId?.message}>
         <Select
           value={serviceId}

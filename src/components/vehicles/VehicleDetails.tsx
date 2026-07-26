@@ -33,7 +33,7 @@ export const VehicleDetails = ({
   const isSheet = variant === 'sheet';
 
   if (isLoading) {
-    return <Skeleton className="min-h-160 rounded-4xl" />;
+    return <Skeleton className="min-h-160 rounded-lg" />;
   }
 
   if (!vehicle) {
@@ -67,8 +67,8 @@ export const VehicleDetails = ({
   const colorPreviewClassName = getColorPreviewClassName(vehicle.color);
   const headerGapClassName = 'gap-3';
   const titleClassName = isSheet
-    ? 'mt-1.5 wrap-break-word text-2xl font-semibold tracking-[-0.04em] text-white'
-    : 'mt-1 wrap-break-word text-[1.65rem] font-semibold tracking-[-0.04em] text-white';
+    ? 'mt-1.5 wrap-break-word text-2xl font-semibold tracking-[-0.04em] text-ink'
+    : 'mt-1 wrap-break-word text-[1.65rem] font-semibold tracking-[-0.04em] text-ink';
   const metaClassName = isSheet
     ? 'mt-1.5 break-all text-xs uppercase tracking-[0.16em] text-stone-400'
     : 'mt-1.5 break-all text-xs uppercase tracking-[0.16em] text-stone-400';
@@ -98,14 +98,14 @@ export const VehicleDetails = ({
           <button
             type="button"
             onClick={() => navigate(`/klienci?customer=${vehicle.clients.id}`)}
-            className={`max-w-fit text-left ${ownerMetaClassName} transition hover:text-stone-200`}
+            className={`max-w-fit text-left ${ownerMetaClassName} transition hover:text-stone-800`}
           >
             {vehicle.clients.full_name}
           </button>
         </div>
 
         <div className="flex max-w-full shrink-0 flex-col items-start gap-3 md:items-end">
-          <div className="max-w-full rounded-full border border-white/10 bg-white/6 px-3 py-1.5 text-[11px] text-stone-300 md:text-right">
+          <div className="max-w-full rounded-full border border-ink/10 bg-paper px-3 py-1.5 text-[11px] text-stone-600 md:text-right">
             {bookingCount} {getBookingLabel(bookingCount)} | ostatnia:{' '}
             {latestVisitLabel}
           </div>
@@ -167,7 +167,7 @@ export const VehicleDetails = ({
               {vehicle.clients.email}
             </p>
           ) : null}
-          <p className="text-sm leading-6 text-stone-300">
+          <p className="text-sm leading-6 text-stone-600">
             {vehicle.clients.notes ||
               'Brak dodatkowych notatek o wlascicielu tego pojazdu.'}
           </p>
@@ -190,7 +190,7 @@ export const VehicleDetails = ({
         icon={<CarFront className="h-4.5 w-4.5" />}
       >
         {vehicle.notes ? (
-          <p className="wrap-break-word text-sm leading-6 text-stone-300">
+          <p className="wrap-break-word text-sm leading-6 text-stone-600">
             {vehicle.notes}
           </p>
         ) : (
@@ -213,8 +213,8 @@ const getColorPreviewClassName = (color: string | null) => {
   const value = (color ?? '').trim().toLowerCase();
 
   if (value.includes('czarn'))
-    return 'bg-black shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]';
-  if (value.includes('bia')) return 'bg-white';
+    return 'bg-paper shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]';
+  if (value.includes('bia')) return 'bg-ink';
   if (
     value.includes('szar') ||
     value.includes('srebr') ||

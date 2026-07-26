@@ -34,7 +34,7 @@ export const CustomerDetails = ({
   const isSheet = variant === 'sheet';
 
   if (isLoading) {
-    return <Skeleton className="min-h-160 rounded-4xl" />;
+    return <Skeleton className="min-h-160 rounded-lg" />;
   }
 
   if (!customer) {
@@ -67,8 +67,8 @@ export const CustomerDetails = ({
     })) ?? [];
   const headerGapClassName = 'gap-3';
   const titleClassName = isSheet
-    ? 'mt-1.5 wrap-break-word text-2xl font-semibold tracking-[-0.04em] text-white'
-    : 'mt-1 wrap-break-word text-[1.65rem] font-semibold tracking-[-0.04em] text-white';
+    ? 'mt-1.5 wrap-break-word text-2xl font-semibold tracking-[-0.04em] text-ink'
+    : 'mt-1 wrap-break-word text-[1.65rem] font-semibold tracking-[-0.04em] text-ink';
   const metaClassName = isSheet
     ? 'mt-1.5 break-all text-xs text-stone-400'
     : 'mt-1.5 break-all text-xs text-stone-400';
@@ -102,7 +102,7 @@ export const CustomerDetails = ({
         </div>
 
         <div className="flex max-w-full shrink-0 flex-col items-start gap-3 md:items-end">
-          <div className="max-w-full rounded-full border border-white/10 bg-white/6 px-3 py-1.5 text-[11px] text-stone-300 md:text-right">
+          <div className="max-w-full rounded-full border border-ink/10 bg-paper px-3 py-1.5 text-[11px] text-stone-600 md:text-right">
             {bookingCount} {getBookingLabel(bookingCount)} | {vehicleCount}{' '}
             {getVehicleLabel(vehicleCount)}
           </div>
@@ -174,7 +174,7 @@ export const CustomerDetails = ({
         icon={<User className="h-4.5 w-4.5" />}
       >
         {customer.notes ? (
-          <p className="wrap-break-word text-sm leading-6 text-stone-300">
+          <p className="wrap-break-word text-sm leading-6 text-stone-600">
             {customer.notes}
           </p>
         ) : (

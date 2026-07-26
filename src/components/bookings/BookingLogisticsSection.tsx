@@ -5,19 +5,21 @@ import {
   type FieldErrors,
   type UseFormRegister,
 } from 'react-hook-form';
-import { bookingStatuses } from '../../data/bookings';
+import { bookingStatuses } from '../../features/bookings/types';
 import { Field, SectionTitle, inputClassName } from '../forms/FormElements';
 import { Select } from '../primitives/Select';
 import { BookingScheduleField } from './BookingScheduleField';
 import type { BookingFormValues } from './bookingForm';
 
 type BookingLogisticsSectionProps = {
+  showTitles?: boolean;
   control: Control<BookingFormValues>;
   errors: FieldErrors<BookingFormValues>;
   register: UseFormRegister<BookingFormValues>;
 };
 
 export const BookingLogisticsSection = ({
+  showTitles = true,
   control,
   errors,
   register,
@@ -25,7 +27,9 @@ export const BookingLogisticsSection = ({
   return (
     <>
       <section className="space-y-5">
-        <SectionTitle icon={Clock} title="Termin i Logistyka" />
+        {showTitles ? (
+          <SectionTitle icon={Clock} title="Termin i Logistyka" />
+        ) : null}
         <div className="grid gap-4">
           <Field label="Data i godzina" error={errors.scheduledAt?.message}>
             <Controller
@@ -82,7 +86,13 @@ export const BookingLogisticsSection = ({
       </section>
 
       <section className="space-y-5">
-        <SectionTitle icon={Info} title="Dodatkowe informacje" />
+        {showTitles ? (
+          <SectionTitle icon={Info} title="Dodatkowe informacje" />
+        ) : (
+          <p className="text-sm font-semibold text-ink">
+            Notatki do rezerwacji
+          </p>
+        )}
         <Field label="Notatki do rezerwacji">
           <textarea
             {...register('notes')}

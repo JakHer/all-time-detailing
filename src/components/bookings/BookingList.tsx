@@ -1,7 +1,8 @@
-import type { Booking } from '../../data/bookings';
+import type { Booking } from '../../features/bookings/types';
 import { StatusBadge } from '../primitives/StatusBadge';
 import { SelectableListItem } from '../entity/SelectableListItem';
-import { layoutStyles, surfaceStyles, textStyles } from '../design/styles';
+import { EntityListHeader } from '../entity/EntityListHeader';
+import { layoutStyles, surfaceStyles } from '../design/styles';
 
 type BookingListProps = {
   bookings: Booking[];
@@ -16,18 +17,11 @@ export const BookingList = ({
 }: BookingListProps) => {
   return (
     <article className={surfaceStyles.entityList}>
-      <div className={layoutStyles.listHeaderDesktop}>
-        <div>
-          <p className={textStyles.eyebrowAmber}>Lista wizyt</p>
-          <h3 className={textStyles.listTitle}>Plan dnia</h3>
-        </div>
-        <div className={textStyles.listCount}>{bookings.length} pozycji</div>
-      </div>
-
-      <div className={layoutStyles.listHeaderMobile}>
-        <p className={textStyles.eyebrowMuted}>Lista wizyt</p>
-        <div className={textStyles.listCount}>{bookings.length} pozycji</div>
-      </div>
+      <EntityListHeader
+        eyebrow="Lista wizyt"
+        title="Plan dnia"
+        count={`${bookings.length} pozycji`}
+      />
 
       <div className={layoutStyles.listItems}>
         {bookings.length === 0 ? (
@@ -45,15 +39,15 @@ export const BookingList = ({
                   onClick={() => onSelect(booking.id)}
                   isActive={isActive}
                   mobileLeading={
-                    <div className="truncate text-sm font-semibold tracking-[-0.03em] text-white">
+                    <div className="truncate text-sm font-semibold tracking-[-0.03em] text-ink">
                       {booking.time}
                     </div>
                   }
                   mobileBody={
-                    <p className="truncate text-sm font-medium text-white">
+                    <p className="truncate text-sm font-medium text-ink">
                       {booking.vehicle}{' '}
                       <span className="text-stone-500">|</span>{' '}
-                      <span className="text-stone-400">{booking.client}</span>
+                      <span className="text-stone-600">{booking.client}</span>
                     </p>
                   }
                   mobileTrailing={
@@ -63,16 +57,16 @@ export const BookingList = ({
                     />
                   }
                   desktopLeading={
-                    <div className="text-base font-semibold tracking-[-0.03em] text-white">
+                    <div className="text-base font-semibold tracking-[-0.03em] text-ink">
                       {booking.time}
                     </div>
                   }
                   desktopBody={
                     <>
-                      <p className="truncate text-sm font-semibold text-white">
+                      <p className="truncate text-sm font-semibold text-ink">
                         {booking.vehicle}
                       </p>
-                      <p className="mt-0.5 truncate text-xs text-stone-400">
+                      <p className="mt-0.5 truncate text-xs text-stone-600">
                         {booking.client}
                         <span className="px-1 text-stone-500">|</span>
                         {booking.service}
@@ -81,7 +75,7 @@ export const BookingList = ({
                   }
                   desktopTrailing={
                     <>
-                      <p className="truncate text-xs text-stone-300">
+                      <p className="truncate text-xs text-stone-600">
                         {booking.amount}
                       </p>
                       <div className="mt-1 flex justify-end">
@@ -104,7 +98,7 @@ const getStatusDotClassName = (status: Booking['status']) => {
     case 'Nowa':
       return 'bg-sky-300';
     case 'Potwierdzona':
-      return 'bg-amber-300';
+      return 'bg-accent-300';
     case 'W realizacji':
       return 'bg-violet-300';
     case 'Gotowa do odbioru':

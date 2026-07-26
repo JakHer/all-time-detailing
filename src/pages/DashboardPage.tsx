@@ -1,22 +1,16 @@
-import { useQuery } from '@tanstack/react-query';
 import { PageIntro } from '../components/common/PageIntro';
 import { DashboardHero } from '../components/dashboard/DashboardHero';
 import { HighlightsColumn } from '../components/dashboard/HighlightsColumn';
 import { LiveQueueSection } from '../components/dashboard/LiveQueueSection';
 import { MobilePageHeader } from '../components/common/MobilePageHeader';
-import { fetchDashboardData } from '../lib/dashboard';
-
-const dashboardQueryKey = ['dashboard'] as const;
+import { useDashboardData } from '../features/dashboard/hooks';
 
 export const DashboardPage = () => {
-  const { data, isLoading, isError } = useQuery({
-    queryKey: dashboardQueryKey,
-    queryFn: fetchDashboardData,
-  });
+  const { data, isLoading, isError } = useDashboardData();
 
   if (isError) {
     return (
-      <div className="flex h-[50vh] items-center justify-center text-white">
+      <div className="flex h-[50vh] items-center justify-center text-ink">
         Wystapil blad podczas ladowania pulpitu.
       </div>
     );
@@ -27,14 +21,14 @@ export const DashboardPage = () => {
       <div className="hidden sm:block">
         <PageIntro
           eyebrow="Pulpit glowny"
-          title="Mniej chaosu. Wiecej kontroli nad kazdym autem."
-          metrics={data?.metrics}
+          title="Przeglad dnia"
+          summary={data?.metrics[0]}
         />
       </div>
 
       <MobilePageHeader
-        eyebrow="Pulpit"
-        title="Dzien dobry"
+        eyebrow="Pulpit glowny"
+        title="Przeglad dnia"
         chips={
           data?.metrics
             ?.slice(0, 2)
@@ -44,7 +38,7 @@ export const DashboardPage = () => {
 
       <DashboardHero />
 
-      <section className="grid items-start gap-6 2xl:grid-cols-[minmax(0,1.25fr)_minmax(340px,0.75fr)]">
+      <section className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(340px,0.85fr)]">
         <LiveQueueSection queue={data?.queue} isLoading={isLoading} />
 
         <HighlightsColumn

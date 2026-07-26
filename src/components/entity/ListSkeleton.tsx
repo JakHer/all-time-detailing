@@ -7,7 +7,7 @@ type ListSkeletonProps = {
 
 export const ListSkeleton = ({
   count = 5,
-  itemClassName = 'h-22 rounded-[26px]',
+  itemClassName = 'h-22 rounded-lg',
 }: ListSkeletonProps) => {
   return (
     <div className="grid gap-3">

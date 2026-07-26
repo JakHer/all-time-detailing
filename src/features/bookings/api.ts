@@ -1,4 +1,4 @@
-import type { Booking, BookingStatus } from '../../data/bookings';
+import type { Booking, BookingStatus } from './types';
 import { supabase } from '../../lib/supabase';
 import type {
   BookingInsert,

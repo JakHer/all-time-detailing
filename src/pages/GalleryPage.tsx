@@ -7,7 +7,7 @@ import { ActionButton } from '../components/primitives';
 import { MobilePageHeader } from '../components/common/MobilePageHeader';
 import { SearchField } from '../components/primitives';
 import { ToolbarPanel } from '../components/layout/ToolbarPanel';
-import { useGalleryImages } from '../lib/gallery';
+import { useGalleryImages } from '../features/gallery/hooks';
 
 export const GalleryPage = () => {
   const [query, setQuery] = useState('');
@@ -35,14 +35,14 @@ export const GalleryPage = () => {
       <div className="hidden sm:block">
         <PageIntro
           eyebrow="Galeria"
-          title="Zdjecia realizacji i dokumentacja jakosci"
-          metrics={metrics}
+          title="Galeria realizacji"
+          summary={metrics[0]}
         />
       </div>
 
       <MobilePageHeader
         eyebrow="Galeria"
-        title="Zdjecia realizacji"
+        title="Galeria realizacji"
         chips={[`${images.length} zdjec`, `${featuredCount} wyroznione`]}
       />
 

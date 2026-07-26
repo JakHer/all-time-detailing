@@ -21,12 +21,12 @@ export const ActionButton = ({
   className = '',
 }: ActionButtonProps) => {
   const baseClassName =
-    'inline-flex h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50';
+    'inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50';
 
   const variantClassName =
     variant === 'solid'
-      ? 'bg-white text-black hover:scale-[1.02] active:scale-[0.98]'
-      : 'border border-amber-200/20 bg-amber-300/12 text-amber-100 hover:border-amber-200/30 hover:bg-amber-300/18';
+      ? 'bg-ink text-paper hover:scale-[1.02] active:scale-[0.98]'
+      : 'border border-accent-200/20 bg-accent-300/12 text-accent-700 hover:border-accent-200/30 hover:bg-accent-300/18';
 
   return (
     <button

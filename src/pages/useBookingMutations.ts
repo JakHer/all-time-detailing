@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import type { Booking, BookingStatus } from '../data/bookings';
+import type { Booking, BookingStatus } from '../features/bookings/types';
 import {
   createBooking,
   deleteBooking,

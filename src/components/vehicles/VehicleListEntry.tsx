@@ -31,13 +31,13 @@ export const VehicleListEntry = ({
       onClick={onClick}
       isActive={isActive}
       mobileLeading={
-        <div className="truncate text-sm font-semibold tracking-[-0.03em] text-white">
+        <div className="truncate text-sm font-semibold tracking-[-0.03em] text-ink">
           {registration}
         </div>
       }
       mobileBody={
         <>
-          <p className="truncate text-sm font-medium text-white">
+          <p className="truncate text-sm font-medium text-ink">
             {make} {model} <span className="text-stone-500">|</span>{' '}
             <span className="text-stone-400">{ownerName}</span>
           </p>
@@ -54,27 +54,27 @@ export const VehicleListEntry = ({
         trailingMode === 'detail' ? (
           <ChevronRight
             className={`h-4.5 w-4.5 shrink-0 ${
-              isActive ? 'text-amber-200' : 'text-stone-500'
+              isActive ? 'text-accent-700' : 'text-stone-500'
             }`}
             aria-hidden="true"
           />
         ) : (
           <div
             className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-              isActive ? 'bg-amber-300' : 'bg-stone-500'
+              isActive ? 'bg-accent-300' : 'bg-stone-500'
             }`}
             aria-hidden="true"
           />
         )
       }
       desktopLeading={
-        <div className="truncate text-base font-semibold tracking-[-0.03em] text-white">
+        <div className="truncate text-base font-semibold tracking-[-0.03em] text-ink">
           {registration}
         </div>
       }
       desktopBody={
         <>
-          <p className="truncate text-sm font-semibold text-white">
+          <p className="truncate text-sm font-semibold text-ink">
             {make} {model}
           </p>
           <p className="mt-0.5 truncate text-xs text-stone-400">{ownerName}</p>
@@ -90,13 +90,13 @@ export const VehicleListEntry = ({
             </p>
             <ChevronRight
               className={`h-4.5 w-4.5 shrink-0 ${
-                isActive ? 'text-amber-200' : 'text-stone-500'
+                isActive ? 'text-accent-700' : 'text-stone-500'
               }`}
               aria-hidden="true"
             />
           </div>
         ) : (
-          <p className="truncate text-xs text-stone-300">
+          <p className="truncate text-xs text-stone-600">
             {bookingCount} {getBookingLabel(bookingCount)}
           </p>
         )

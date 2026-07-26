@@ -42,7 +42,7 @@ export const DashboardHero = () => {
   const openBookingModal = useOpenGlobalBookingModal();
 
   return (
-    <section className="rounded-3xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.04))] p-4 shadow-lg sm:rounded-4xl sm:p-6">
+    <section className="rounded-lg border border-ink/10 bg-paper p-4 shadow-[0_1px_2px_rgba(31,41,51,0.08)] sm:rounded-lg sm:p-6">
       <div className="flex flex-col gap-4 sm:gap-6">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
           <div className="hidden sm:block">
@@ -70,14 +70,14 @@ export const DashboardHero = () => {
                 key={action.title}
                 type="button"
                 onClick={() => navigate(action.to)}
-                className="group flex min-w-0 items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/6 px-3 py-3 text-left transition hover:border-white/16 hover:bg-white/10 sm:rounded-3xl sm:px-4 sm:py-4"
+                className="group flex min-w-0 items-center justify-between gap-4 rounded-lg border border-ink/10 bg-paper px-3 py-3 text-left transition hover:border-ink/16 hover:bg-ink/10 sm:rounded-lg sm:px-4 sm:py-4"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/8 text-white sm:h-11 sm:w-11 sm:rounded-2xl">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-paper text-ink sm:h-11 sm:w-11 sm:rounded-lg">
                     <Icon className="h-4 w-4 opacity-90 sm:h-4.5 sm:w-4.5" />
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-sm font-semibold text-white sm:text-base">
+                    <h4 className="text-sm font-semibold text-ink sm:text-base">
                       {action.title}
                     </h4>
                     <p className="mt-0.5 truncate text-xs text-stone-400 sm:mt-1 sm:text-sm">
@@ -86,7 +86,7 @@ export const DashboardHero = () => {
                   </div>
                 </div>
 
-                <ArrowRight className="h-4 w-4 shrink-0 text-white/50 transition group-hover:translate-x-0.5 group-hover:text-white sm:h-4.5 sm:w-4.5" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-ink/50 transition group-hover:translate-x-0.5 group-hover:text-ink sm:h-4.5 sm:w-4.5" />
               </button>
             );
           })}

@@ -15,7 +15,7 @@ import { MobileDetailSheet } from '../components/layout/MobileDetailSheet';
 import { ConfirmDialog } from '../components/primitives';
 import { OperationalState } from '../components/common/OperationalState';
 import { Skeleton } from '../components/primitives';
-import type { Booking } from '../data/bookings';
+import type { Booking } from '../features/bookings/types';
 import type { BookingFormOptions } from '../features/bookings/types';
 import { getMobileBookingTitle } from './bookingsPageUtils';
 
@@ -102,7 +102,11 @@ export const BookingsPageView = ({
   return (
     <>
       <div className="hidden sm:block">
-        <PageIntro eyebrow="Rezerwacje" title="Kalendarz" metrics={metrics} />
+        <PageIntro
+          eyebrow="Rezerwacje"
+          title="Kalendarz"
+          summary={metrics[0]}
+        />
       </div>
 
       <MobilePageHeader
@@ -137,7 +141,7 @@ export const BookingsPageView = ({
         showDetails={shouldShowBookingDetails}
         list={
           isLoading && bookings.length === 0 ? (
-            <ListSkeleton count={4} itemClassName="h-30 rounded-[26px]" />
+            <ListSkeleton count={4} itemClassName="h-30 rounded-lg" />
           ) : hasLoadError ? (
             <OperationalState
               variant="error"
@@ -169,7 +173,7 @@ export const BookingsPageView = ({
         }
         details={
           isLoading ? (
-            <Skeleton className="h-100 rounded-4xl" />
+            <Skeleton className="h-100 rounded-lg" />
           ) : (
             <BookingDetails
               booking={selectedBooking ?? undefined}

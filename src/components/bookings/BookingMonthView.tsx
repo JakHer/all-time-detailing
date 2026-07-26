@@ -1,4 +1,4 @@
-import type { Booking } from '../../data/bookings';
+import type { Booking } from '../../features/bookings/types';
 import {
   formatMonthLabel,
   getTodayDateString,
@@ -25,7 +25,7 @@ export const BookingMonthView = ({
     <article className={surfaceStyles.entityList}>
       <div className="flex items-end justify-between gap-3">
         <div>
-          <p className={textStyles.eyebrowAmber}>Miesiac</p>
+          <p className={textStyles.eyebrowAccent}>Miesiac</p>
           <h3 className={textStyles.listTitle}>
             {formatMonthLabel(selectedDate)}
           </h3>
@@ -35,8 +35,8 @@ export const BookingMonthView = ({
         </div>
       </div>
 
-      <div className="mt-5 overflow-hidden rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))] lg:rounded-4xl">
-        <div className="grid grid-cols-7 border-b border-white/8">
+      <div className="mt-5 overflow-hidden rounded-lg border border-ink/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))] lg:rounded-lg">
+        <div className="grid grid-cols-7 border-b border-ink/8">
           {['Pon', 'Wt', 'Sr', 'Czw', 'Pt', 'Sob', 'Nd'].map((day) => (
             <div
               key={day}
@@ -61,9 +61,9 @@ export const BookingMonthView = ({
                 key={dateString}
                 type="button"
                 onClick={() => onDaySelect(dateString)}
-                className={`min-h-[4.9rem] border-r border-t border-white/8 px-2 py-2 text-left transition last:border-r-0 hover:bg-white/[0.03] sm:min-h-[8.5rem] sm:px-3 sm:py-3 xl:min-h-36 ${
+                className={`min-h-[4.9rem] border-r border-t border-ink/8 px-2 py-2 text-left transition last:border-r-0 hover:bg-ink/[0.03] sm:min-h-[8.5rem] sm:px-3 sm:py-3 xl:min-h-36 ${
                   isToday
-                    ? 'bg-amber-300/8 shadow-[inset_0_0_0_1px_rgba(251,191,36,0.08)]'
+                    ? 'bg-accent-300/8 shadow-[inset_0_0_0_1px_rgba(77,156,255,0.1)]'
                     : ''
                 } ${!isCurrentMonth ? 'text-stone-600' : ''}`}
               >
@@ -72,10 +72,10 @@ export const BookingMonthView = ({
                     <span
                       className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold sm:h-9 sm:w-9 sm:text-sm ${
                         isToday
-                          ? 'bg-amber-300 text-black'
+                          ? 'bg-accent-300 text-paper'
                           : isCurrentMonth
-                            ? 'bg-white/6 text-white'
-                            : 'bg-white/4 text-stone-500'
+                            ? 'bg-paper text-ink'
+                            : 'bg-paper text-stone-500'
                       }`}
                     >
                       {dateString.slice(-2)}
@@ -83,13 +83,13 @@ export const BookingMonthView = ({
                     {dayBookings.length > 0 ? (
                       <>
                         <span
-                          className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border border-[#1f2022] sm:hidden ${getMobileMonthDotClassName(
+                          className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border border-[#272c33] sm:hidden ${getMobileMonthDotClassName(
                             dayBookings.length,
                           )}`}
                           aria-hidden="true"
                         />
                         <span
-                          className={`absolute -bottom-1 -right-2 hidden sm:inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-[#1f2022] px-1.5 text-[10px] font-semibold ${getDayLoadClassName(
+                          className={`absolute -bottom-1 -right-2 hidden sm:inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-[#272c33] px-1.5 text-[10px] font-semibold ${getDayLoadClassName(
                             dayBookings.length,
                             isToday,
                           )}`}
@@ -112,16 +112,14 @@ export const BookingMonthView = ({
 
 const getDayLoadClassName = (count: number, isSelected = false) => {
   if (count === 0) {
-    return isSelected
-      ? 'bg-black/18 text-black/65'
-      : 'bg-white/6 text-stone-500';
+    return isSelected ? 'bg-paper text-stone-500' : 'bg-paper text-stone-500';
   }
 
   if (count >= 4) {
-    return 'bg-rose-300/18 text-rose-100';
+    return 'bg-rose-50 text-rose-800';
   }
 
-  return 'bg-emerald-300/16 text-emerald-100';
+  return 'bg-emerald-50 text-emerald-800';
 };
 
 const getMobileMonthDotClassName = (count: number) => {

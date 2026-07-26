@@ -5,7 +5,7 @@ import {
   useDeleteGalleryImage,
   useGalleryImages,
   useUpdateGalleryImage,
-} from '../../lib/gallery';
+} from '../../features/gallery/hooks';
 import { scrollPageToTop } from '../../lib/scroll';
 import { ListSkeleton } from '../entity/ListSkeleton';
 import { MasterDetailLayout } from '../layout/MasterDetailLayout';
@@ -178,8 +178,8 @@ export const GalleryGrid = ({ query }: { query: string }) => {
     return (
       <MasterDetailLayout
         showDetails
-        list={<ListSkeleton itemClassName="h-24 rounded-[26px]" />}
-        details={<Skeleton className="h-full rounded-4xl" />}
+        list={<ListSkeleton itemClassName="h-24 rounded-lg" />}
+        details={<Skeleton className="h-full rounded-lg" />}
       />
     );
   }

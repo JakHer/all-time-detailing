@@ -40,25 +40,23 @@ export const SupabaseStatusCard = () => {
   const content = getContent(connectionState);
 
   return (
-    <article className="rounded-4xl border border-white/10 bg-[linear-gradient(180deg,rgba(214,158,46,0.14),rgba(255,255,255,0.04))] p-6 shadow-[0_30px_120px_rgba(0,0,0,0.35)] md:p-7">
+    <article className="rounded-lg border border-ink/10 bg-paper p-6 shadow-[0_1px_2px_rgba(31,41,51,0.08)] md:p-7">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-400">
         Supabase
       </p>
-      <h3 className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-white">
+      <h3 className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-ink">
         Połączenie backendowe
       </h3>
-      <p className="mt-3 text-sm leading-7 text-stone-300">
+      <p className="mt-3 text-sm leading-7 text-stone-600">
         {content.description}
       </p>
 
-      <div className="mt-6 flex items-center justify-between gap-4 rounded-3xl border border-white/8 bg-black/18 px-4 py-4">
+      <div className="mt-6 flex items-center justify-between gap-4 rounded-lg border border-ink/8 bg-paper px-4 py-4">
         <div>
           <p className="text-xs uppercase tracking-[0.18em] text-stone-500">
             Status
           </p>
-          <p className="mt-2 text-sm font-medium text-stone-100">
-            {content.label}
-          </p>
+          <p className="mt-2 text-sm font-medium text-ink">{content.label}</p>
         </div>
         <span
           className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${content.tone}`}
@@ -78,7 +76,7 @@ const getContent = (connectionState: ConnectionState) => {
         description:
           'Frontend jest już gotowy do pobierania i zapisywania danych. Następny krok to schema i przepięcie rezerwacji na prawdziwe tabele.',
         badge: 'Połączono',
-        tone: 'border-emerald-300/20 bg-emerald-300/12 text-emerald-100',
+        tone: 'border-emerald-200 bg-emerald-50 text-emerald-800',
       };
     case 'error':
       return {
@@ -87,7 +85,7 @@ const getContent = (connectionState: ConnectionState) => {
         description:
           'Sprawdź klucz publishable i ustawienia projektu. Sam frontend jest już przygotowany pod integrację.',
         badge: 'Błąd',
-        tone: 'border-rose-300/20 bg-rose-300/12 text-rose-100',
+        tone: 'border-rose-200 bg-rose-50 text-rose-800',
       };
     case 'misconfigured':
       return {
@@ -95,7 +93,7 @@ const getContent = (connectionState: ConnectionState) => {
         description:
           'Uzupełnij .env, a aplikacja od razu przejdzie do kolejnego etapu integracji.',
         badge: 'Brak configu',
-        tone: 'border-amber-300/20 bg-amber-300/12 text-amber-100',
+        tone: 'border-accent-300/20 bg-accent-300/12 text-accent-700',
       };
     default:
       return {
@@ -103,7 +101,7 @@ const getContent = (connectionState: ConnectionState) => {
         description:
           'Po starcie aplikacja wykonuje lekki check klienta, żeby potwierdzić gotowość backendu.',
         badge: 'Sprawdzanie',
-        tone: 'border-sky-300/20 bg-sky-300/12 text-sky-100',
+        tone: 'border-sky-200 bg-sky-50 text-sky-800',
       };
   }
 };

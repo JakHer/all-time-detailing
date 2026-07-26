@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { bookingStatuses, type Booking } from '../../data/bookings';
+import { bookingStatuses, type Booking } from '../../features/bookings/types';
 import type { ServiceOption } from '../../features/bookings/types';
 
 export const bookingSchema = z.object({

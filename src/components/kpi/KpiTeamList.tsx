@@ -1,10 +1,8 @@
-import {
-  getMemberScore,
-  getScoreStatus,
-  teamMembers,
-  type TeamMember,
-} from '../../data/kpi';
+import { getMemberScore, getScoreStatus } from '../../features/kpi/config';
+import { teamMembers } from '../../features/kpi/mocks';
+import type { TeamMember } from '../../features/kpi/types';
 import { SelectableListItem } from '../entity/SelectableListItem';
+import { EntityListHeader } from '../entity/EntityListHeader';
 import { OperationalState } from '../common/OperationalState';
 import { surfaceStyles, textStyles } from '../design/styles';
 
@@ -19,18 +17,11 @@ export const KpiTeamList = ({
 }: KpiTeamListProps) => {
   return (
     <article className={surfaceStyles.entityList}>
-      <div className="hidden items-end justify-between gap-3 sm:flex">
-        <div>
-          <p className={textStyles.eyebrowAmber}>Lista pracownikow</p>
-          <h3 className={textStyles.listTitle}>Oceny miesieczne</h3>
-        </div>
-        <div className="text-xs text-stone-400">{teamMembers.length} osoby</div>
-      </div>
-
-      <div className="mb-3 flex items-center justify-between sm:hidden">
-        <p className={textStyles.eyebrowMuted}>Lista pracownikow</p>
-        <div className="text-xs text-stone-400">{teamMembers.length} osoby</div>
-      </div>
+      <EntityListHeader
+        eyebrow="Lista pracownikow"
+        title="Oceny miesieczne"
+        count={`${teamMembers.length} osoby`}
+      />
 
       <div className="grid gap-2.5 sm:mt-3">
         {teamMembers.length === 0 ? (
@@ -88,8 +79,10 @@ const TeamMemberListItem = ({
       }
       desktopTrailing={
         <div className="grid justify-items-end gap-1">
-          <p className="truncate text-xs text-stone-300">{score} / 100</p>
-          <p className={`truncate text-[11px] ${status.textClassName}`}>
+          <p className="truncate text-xs text-stone-600">{score} / 100</p>
+          <p
+            className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${status.chipClassName} ${status.textClassName}`}
+          >
             {status.label}
           </p>
         </div>
@@ -112,5 +105,5 @@ const KpiStatusDot = ({
 };
 
 const KpiListScore = ({ score }: { score: number }) => {
-  return <p className="truncate text-xs text-stone-300">{score} pkt</p>;
+  return <p className="truncate text-xs text-stone-600">{score} pkt</p>;
 };

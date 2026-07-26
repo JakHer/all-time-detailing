@@ -3,8 +3,8 @@ import { toast } from 'sonner';
 import {
   useDeleteGalleryImage,
   useUpdateGalleryImage,
-  type GalleryImageWithRelations,
-} from '../../lib/gallery';
+} from '../../features/gallery/hooks';
+import type { GalleryImageWithRelations } from '../../features/gallery/types';
 
 type ImageCardProps = {
   image: GalleryImageWithRelations;
@@ -52,7 +52,7 @@ export const ImageCard = ({ image, onView }: ImageCardProps) => {
 
   return (
     <div
-      className="group relative aspect-square cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-white/5 transition-all hover:border-white/20"
+      className="group relative aspect-square cursor-pointer overflow-hidden rounded-lg border border-ink/10 bg-paper transition-all hover:border-ink/20"
       onClick={() => onView(image)}
     >
       <img
@@ -70,10 +70,10 @@ export const ImageCard = ({ image, onView }: ImageCardProps) => {
           <span
             className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${
               image.type === 'Before'
-                ? 'bg-amber-500/80 text-white'
+                ? 'bg-accent-500/80 text-ink'
                 : image.type === 'After'
-                  ? 'bg-emerald-500/80 text-white'
-                  : 'bg-blue-500/80 text-white'
+                  ? 'bg-emerald-500/80 text-ink'
+                  : 'bg-blue-500/80 text-ink'
             }`}
           >
             {image.type === 'Before'
@@ -84,7 +84,7 @@ export const ImageCard = ({ image, onView }: ImageCardProps) => {
           </span>
         )}
         {image.is_featured && (
-          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-400 text-black shadow-lg">
+          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-accent-400 text-paper shadow-[0_1px_2px_rgba(31,41,51,0.08)]">
             <Star className="h-3 w-3 fill-current" />
           </div>
         )}
@@ -94,8 +94,8 @@ export const ImageCard = ({ image, onView }: ImageCardProps) => {
       <div className="absolute inset-x-0 bottom-0 translate-y-2 p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs font-medium text-stone-300">{clientName}</p>
-            <h4 className="mt-0.5 truncate font-semibold text-white">
+            <p className="text-xs font-medium text-stone-600">{clientName}</p>
+            <h4 className="mt-0.5 truncate font-semibold text-ink">
               {vehicleName}
             </h4>
           </div>
@@ -106,8 +106,8 @@ export const ImageCard = ({ image, onView }: ImageCardProps) => {
               onClick={toggleFeatured}
               className={`flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition ${
                 image.is_featured
-                  ? 'bg-amber-400 text-black hover:bg-amber-300'
-                  : 'bg-white/10 text-white hover:bg-white/20'
+                  ? 'bg-accent-400 text-paper hover:bg-accent-300'
+                  : 'bg-paper text-ink hover:bg-ink/20'
               }`}
               title={
                 image.is_featured ? 'Usuń wyróżnienie' : 'Wyróżnij zdjęcie'
@@ -125,7 +125,7 @@ export const ImageCard = ({ image, onView }: ImageCardProps) => {
             >
               <Trash2 className="h-4 w-4" />
             </button>
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-paper text-ink backdrop-blur-md transition hover:bg-ink/20">
               <Maximize2 className="h-4 w-4" />
             </div>
           </div>

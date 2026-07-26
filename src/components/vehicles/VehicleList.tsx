@@ -1,7 +1,8 @@
 import type { VehicleListItem } from '../../features/vehicles/types';
 import { ActionButton } from '../primitives/ActionButton';
+import { EntityListHeader } from '../entity/EntityListHeader';
 import { OperationalState } from '../common/OperationalState';
-import { layoutStyles, surfaceStyles, textStyles } from '../design/styles';
+import { layoutStyles, surfaceStyles } from '../design/styles';
 import { VehicleListEntry } from './VehicleListEntry';
 
 type VehicleListProps = {
@@ -25,22 +26,11 @@ export const VehicleList = ({
 }: VehicleListProps) => {
   return (
     <article className={surfaceStyles.entityList}>
-      <div className={layoutStyles.listHeaderDesktop}>
-        <div>
-          <p className={textStyles.eyebrowAmber}>Lista pojazdow</p>
-          <h3 className={textStyles.listTitle}>Baza aut</h3>
-        </div>
-        <div className={textStyles.listCount}>
-          {vehicles.length} z {totalCount} pozycji
-        </div>
-      </div>
-
-      <div className={layoutStyles.listHeaderMobile}>
-        <p className={textStyles.eyebrowMuted}>Lista pojazdow</p>
-        <div className={textStyles.listCount}>
-          {vehicles.length} z {totalCount}
-        </div>
-      </div>
+      <EntityListHeader
+        eyebrow="Lista pojazdow"
+        title="Baza aut"
+        count={`${vehicles.length} z ${totalCount} pozycji`}
+      />
 
       <div className={layoutStyles.listItems}>
         {vehicles.length === 0 ? (

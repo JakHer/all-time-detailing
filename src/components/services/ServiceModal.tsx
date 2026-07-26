@@ -137,19 +137,19 @@ export const ServiceModal = ({
             </Field>
           </div>
 
-          <div className="flex items-center gap-3 rounded-2xl border border-white/5 bg-white/2 p-4">
+          <div className="flex items-center gap-3 rounded-lg border border-ink/5 bg-paper p-4">
             <div className="relative flex items-center">
               <input
                 {...register('is_active')}
                 type="checkbox"
                 id="is_active"
-                className="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border border-white/10 bg-white/5 transition-all checked:bg-amber-400"
+                className="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border border-ink/10 bg-paper transition-all checked:bg-accent-400"
               />
-              <CheckCircle2 className="pointer-events-none absolute left-1 top-1 h-4 w-4 text-black opacity-0 transition-opacity peer-checked:opacity-100" />
+              <CheckCircle2 className="pointer-events-none absolute left-1 top-1 h-4 w-4 text-paper opacity-0 transition-opacity peer-checked:opacity-100" />
             </div>
             <label
               htmlFor="is_active"
-              className="cursor-pointer text-sm font-medium text-stone-300"
+              className="cursor-pointer text-sm font-medium text-stone-600"
             >
               Usługa aktywna i widoczna w ofercie
             </label>

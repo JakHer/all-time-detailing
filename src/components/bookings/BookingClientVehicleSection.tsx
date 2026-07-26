@@ -9,6 +9,7 @@ import { Select } from '../primitives/Select';
 import type { BookingFormValues } from './bookingForm';
 
 type BookingClientVehicleSectionProps = {
+  showTitle?: boolean;
   clients: ClientOption[];
   filteredVehicles: VehicleOption[];
   selectedClient: ClientOption | undefined;
@@ -22,6 +23,7 @@ type BookingClientVehicleSectionProps = {
 };
 
 export const BookingClientVehicleSection = ({
+  showTitle = true,
   clients,
   filteredVehicles,
   selectedClient,
@@ -35,7 +37,7 @@ export const BookingClientVehicleSection = ({
 }: BookingClientVehicleSectionProps) => {
   return (
     <section className="space-y-5">
-      <SectionTitle icon={User} title="Klient i Pojazd" />
+      {showTitle ? <SectionTitle icon={User} title="Klient i Pojazd" /> : null}
 
       <div className="grid gap-4">
         {!selectedClientId || selectedClientId === 'new' ? (
@@ -86,7 +88,7 @@ export const BookingClientVehicleSection = ({
           />
         )}
 
-        <div className="my-2 h-px bg-white/5" />
+        <div className="my-2 h-px bg-paper" />
 
         {!selectedVehicleId || selectedVehicleId === 'new' ? (
           <div className="grid gap-4 animate-in fade-in duration-300">
@@ -171,24 +173,24 @@ const SelectedEntityCard = ({
 
   return (
     <div
-      className={`flex items-center justify-between gap-3 rounded-2xl border p-4 animate-in zoom-in-95 duration-300 ${
+      className={`flex items-center justify-between gap-3 rounded-lg border p-4 animate-in zoom-in-95 duration-300 ${
         isAmber
-          ? 'border-amber-200/10 bg-amber-400/5'
-          : 'border-white/5 bg-white/2'
+          ? 'border-accent-200/10 bg-accent-400/5'
+          : 'border-ink/5 bg-paper'
       }`}
     >
       <div className="flex min-w-0 items-center gap-3">
         <div
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
             isAmber
-              ? 'bg-amber-400/10 text-amber-400'
-              : 'bg-white/5 text-stone-400'
+              ? 'bg-accent-400/10 text-accent-400'
+              : 'bg-paper text-stone-400'
           }`}
         >
           {icon}
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-white">{title}</p>
+          <p className="truncate text-sm font-bold text-ink">{title}</p>
           <p
             className={`truncate text-xs text-stone-500 ${
               isAmber ? '' : 'font-mono uppercase'
@@ -203,8 +205,8 @@ const SelectedEntityCard = ({
         onClick={onAction}
         className={`shrink-0 text-[10px] font-bold uppercase tracking-widest ${
           isAmber
-            ? 'text-amber-200/60 hover:text-amber-200'
-            : 'text-stone-500 hover:text-white'
+            ? 'text-accent-700/60 hover:text-accent-700'
+            : 'text-stone-500 hover:text-ink'
         }`}
       >
         {actionLabel}

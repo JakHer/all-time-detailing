@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { type BookingCalendarView } from '../components/bookings/BookingToolbar';
 import { useResponsiveDetailsPanel } from '../components/layout/useResponsiveDetailsPanel';
-import { type Booking } from '../data/bookings';
+import { type Booking } from '../features/bookings/types';
 import { scrollPageToTop } from '../lib/scroll';
 import { useBookingFormOptions, useBookings } from '../features/bookings/hooks';
 import {
