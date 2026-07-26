@@ -31,9 +31,8 @@ export const VehicleListEntry = ({
       <NavigationRow
         onClick={onClick}
         ariaLabel={`Przejdz do pojazdu ${make} ${model}`}
-        leading={registration}
         title={`${make} ${model}`}
-        description={ownerName}
+        description={registration}
         trailing={
           <span className="hidden sm:block">
             {productionYear ?? 'Rok nieznany'}

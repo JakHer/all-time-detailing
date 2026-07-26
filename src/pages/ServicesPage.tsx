@@ -1,4 +1,5 @@
-import { useDeferredValue, useMemo } from 'react';
+import { useDeferredValue, useEffect, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { PageIntro } from '../components/common/PageIntro';
 import { OperationalState } from '../components/common/OperationalState';
@@ -23,6 +24,7 @@ import {
 import type { NewService } from '../features/services/types';
 
 export const ServicesPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const {
     selectedEntityId: selectedServiceId,
     setSelectedEntityId: setSelectedServiceId,
@@ -45,6 +47,20 @@ export const ServicesPage = () => {
   } = useEntityPageState();
 
   const deferredQuery = useDeferredValue(query);
+
+  useEffect(() => {
+    const serviceIdFromQuery = searchParams.get('service');
+
+    if (!serviceIdFromQuery) {
+      return;
+    }
+
+    openEntityDetails(serviceIdFromQuery);
+
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('service');
+    setSearchParams(nextParams, { replace: true });
+  }, [openEntityDetails, searchParams, setSearchParams]);
 
   const servicesQuery = useServices(deferredQuery);
   const { data: metricsData } = useServiceMetrics();

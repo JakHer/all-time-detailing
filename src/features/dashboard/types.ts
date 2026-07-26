@@ -18,6 +18,7 @@ export type LiveJob = {
 };
 
 export type FeaturedService = {
+  id: string;
   name: string;
   description: string;
 };
