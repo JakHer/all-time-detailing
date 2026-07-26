@@ -1,48 +1,11 @@
-import {
-  useInfiniteQuery,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from '@tanstack/react-query';
-import type { Database } from './database.types';
-import { supabase } from './supabase';
-
-export type Client = Database['public']['Tables']['clients']['Row'];
-export type NewClient = Database['public']['Tables']['clients']['Insert'];
-export type UpdateClient = Database['public']['Tables']['clients']['Update'];
-export type BookingRecord = Database['public']['Tables']['bookings']['Row'];
-type ServiceRow = Database['public']['Tables']['services']['Row'];
-type VehicleRow = Database['public']['Tables']['vehicles']['Row'];
-
-export type ClientBooking = BookingRecord & {
-  services: Pick<ServiceRow, 'id' | 'name'>;
-  vehicles: Pick<VehicleRow, 'id' | 'make' | 'model' | 'registration'>;
-};
-
-export type ClientWithRelations = Client & {
-  vehicles: VehicleRow[];
-  bookings: ClientBooking[];
-};
-
-export type ClientListItem = Client & {
-  vehicles: Pick<VehicleRow, 'id'>[];
-  bookings: Pick<BookingRecord, 'id' | 'scheduled_at'>[];
-};
-
-export type ClientOption = Pick<Client, 'id' | 'full_name' | 'phone' | 'email'>;
-
-export type ClientsPage = {
-  items: ClientListItem[];
-  totalCount: number;
-  nextOffset: number | null;
-};
-
-export type CustomerMetrics = {
-  totalClients: number;
-  newClientsLast30Days: number;
-  returningRate: number;
-  averageBookingValue: number;
-};
+import { supabase } from '../../lib/supabase';
+import type {
+  ClientListItem,
+  ClientOption,
+  ClientsPage,
+  ClientWithRelations,
+  CustomerMetrics,
+} from './types';
 
 export const clientsKeys = {
   all: ['clients'] as const,
@@ -204,110 +167,4 @@ export const getClientOptions = async (): Promise<ClientOption[]> => {
   }
 
   return (data ?? []) as ClientOption[];
-};
-
-export const useClients = (query: string) => {
-  return useInfiniteQuery({
-    queryKey: clientsKeys.list(query),
-    queryFn: ({ pageParam }) =>
-      getClientsPage({
-        query,
-        offset: pageParam as number,
-      }),
-    initialPageParam: 0,
-    getNextPageParam: (lastPage) => lastPage.nextOffset,
-  });
-};
-
-export const useClient = (id: string) => {
-  return useQuery({
-    queryKey: clientsKeys.detail(id),
-    queryFn: () => getClient(id),
-    enabled: !!id,
-  });
-};
-
-export const useCustomerMetrics = () => {
-  return useQuery({
-    queryKey: clientsKeys.metrics(),
-    queryFn: getCustomerMetrics,
-  });
-};
-
-export const useClientOptions = () => {
-  return useQuery({
-    queryKey: [...clientsKeys.all, 'options'],
-    queryFn: getClientOptions,
-  });
-};
-
-export const useCreateClient = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async (newClient: NewClient) => {
-      const { data, error } = await supabase
-        .from('clients')
-        .insert(newClient)
-        .select()
-        .single();
-
-      if (error) {
-        throw error;
-      }
-
-      return data;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: clientsKeys.lists() });
-      queryClient.invalidateQueries({ queryKey: clientsKeys.metrics() });
-      queryClient.invalidateQueries({ queryKey: clientsKeys.all });
-    },
-  });
-};
-
-export const useUpdateClient = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async ({ id, ...updates }: UpdateClient & { id: string }) => {
-      const { data, error } = await supabase
-        .from('clients')
-        .update(updates)
-        .eq('id', id)
-        .select()
-        .single();
-
-      if (error) {
-        throw error;
-      }
-
-      return data;
-    },
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: clientsKeys.lists() });
-      queryClient.invalidateQueries({ queryKey: clientsKeys.detail(data.id) });
-      queryClient.invalidateQueries({ queryKey: clientsKeys.metrics() });
-      queryClient.invalidateQueries({ queryKey: clientsKeys.all });
-    },
-  });
-};
-
-export const useDeleteClient = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.from('clients').delete().eq('id', id);
-
-      if (error) {
-        throw error;
-      }
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: clientsKeys.lists() });
-      queryClient.invalidateQueries({ queryKey: clientsKeys.metrics() });
-      queryClient.invalidateQueries({ queryKey: clientsKeys.all });
-    },
-  });
 };

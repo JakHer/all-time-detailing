@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { PageIntro } from '../components/common/PageIntro';
@@ -6,14 +6,13 @@ import { VehicleDetails } from '../components/vehicles/VehicleDetails';
 import { VehicleList } from '../components/vehicles/VehicleList';
 import { VehicleModal } from '../components/vehicles/VehicleModal';
 import { VehicleToolbar } from '../components/vehicles/VehicleToolbar';
-import { ConfirmDialog } from '../components/primitives/ConfirmDialog';
+import { ConfirmDialog } from '../components/primitives';
 import { ListSkeleton } from '../components/entity/ListSkeleton';
 import { MasterDetailLayout } from '../components/layout/MasterDetailLayout';
 import { MobileDetailSheet } from '../components/layout/MobileDetailSheet';
 import { MobilePageHeader } from '../components/common/MobilePageHeader';
-import { useResponsiveDetailsPanel } from '../components/layout/useResponsiveDetailsPanel';
-import { useClientOptions } from '../lib/clients';
-import { scrollPageToTop } from '../lib/scroll';
+import { useClientOptions } from '../features/clients/hooks';
+import { useEntityPageState } from '../hooks/useEntityPageState';
 import {
   useVehicle,
   useCreateVehicle,
@@ -21,25 +20,31 @@ import {
   useUpdateVehicle,
   useVehicleMetrics,
   useVehicles,
-  type NewVehicle,
-} from '../lib/vehicles';
+} from '../features/vehicles/hooks';
+import type { NewVehicle } from '../features/vehicles/types';
 
 export const VehiclesPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const {
+    selectedEntityId: selectedVehicleId,
+    setSelectedEntityId: setSelectedVehicleId,
+    query,
+    setQuery,
+    isModalOpen,
+    modalMode,
+    isDeleteDialogOpen,
     isDesktopDetailsLayout,
     isMobileDetailsOpen,
-    setIsMobileDetailsOpen,
-    openDetailsForCurrentLayout,
-    closeMobileDetails,
-  } = useResponsiveDetailsPanel();
-  const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(
-    null,
-  );
-  const [query, setQuery] = useState('');
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalMode, setModalMode] = useState<'create' | 'edit'>('create');
-  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+    openEntityDetails,
+    closeEntityDetails,
+    handleDetailsSheetOpenChange,
+    openCreateModal,
+    openEditModal,
+    openDeleteDialog,
+    closeModal,
+    closeDeleteDialog,
+    completeDelete,
+  } = useEntityPageState();
 
   const deferredQuery = useDeferredValue(query);
 
@@ -58,14 +63,12 @@ export const VehiclesPage = () => {
       return;
     }
 
-    setSelectedVehicleId(vehicleIdFromQuery);
-    openDetailsForCurrentLayout();
-    scrollPageToTop();
+    openEntityDetails(vehicleIdFromQuery);
 
     const nextParams = new URLSearchParams(searchParams);
     nextParams.delete('vehicle');
     setSearchParams(nextParams, { replace: true });
-  }, [openDetailsForCurrentLayout, searchParams, setSearchParams]);
+  }, [openEntityDetails, searchParams, setSearchParams]);
 
   const vehicles =
     vehiclesQuery.data?.pages.flatMap((page) => page.items) ?? [];
@@ -98,29 +101,6 @@ export const VehiclesPage = () => {
     [metricsData, totalVehicles],
   );
 
-  const handleCreateClick = () => {
-    setModalMode('create');
-    setIsModalOpen(true);
-  };
-
-  const handleEditClick = () => {
-    if (!selectedVehicleId) {
-      return;
-    }
-
-    closeMobileDetails();
-    setModalMode('edit');
-    setIsModalOpen(true);
-  };
-
-  const handleDeleteClick = () => {
-    if (!selectedVehicleId) {
-      return;
-    }
-
-    setIsDeleteDialogOpen(true);
-  };
-
   const handleModalSubmit = async (data: NewVehicle) => {
     try {
       if (modalMode === 'edit' && selectedVehicleId) {
@@ -132,7 +112,7 @@ export const VehiclesPage = () => {
         toast.success('Nowy pojazd został dodany');
       }
 
-      setIsModalOpen(false);
+      closeModal();
     } catch {
       toast.error('Wystąpił błąd podczas zapisywania pojazdu');
     }
@@ -145,26 +125,13 @@ export const VehiclesPage = () => {
 
     try {
       await deleteMutation.mutateAsync(selectedVehicleId);
-      setSelectedVehicleId(null);
-      setIsDeleteDialogOpen(false);
-      closeMobileDetails();
+      completeDelete();
       toast.success('Pojazd został usunięty');
     } catch {
       toast.error(
         'Nie można usunąć pojazdu, ponieważ prawdopodobnie ma przypisane rezerwacje.',
       );
     }
-  };
-
-  const handleSelectVehicle = (id: string) => {
-    setSelectedVehicleId(id);
-    openDetailsForCurrentLayout();
-    scrollPageToTop();
-  };
-
-  const closeVehicleDetails = () => {
-    setSelectedVehicleId(null);
-    closeMobileDetails();
   };
 
   const shouldShowVehicleDetails = selectedVehicleId !== null;
@@ -190,7 +157,7 @@ export const VehiclesPage = () => {
       <VehicleToolbar
         query={query}
         onQueryChange={setQuery}
-        onCreateClick={handleCreateClick}
+        onCreateClick={openCreateModal}
       />
 
       <MasterDetailLayout
@@ -202,7 +169,7 @@ export const VehiclesPage = () => {
             <VehicleList
               vehicles={vehicles}
               selectedVehicleId={selectedVehicleId}
-              onSelect={handleSelectVehicle}
+              onSelect={openEntityDetails}
               totalCount={totalVehicles}
               hasNextPage={vehiclesQuery.hasNextPage ?? false}
               isFetchingNextPage={vehiclesQuery.isFetchingNextPage}
@@ -216,9 +183,9 @@ export const VehiclesPage = () => {
           <VehicleDetails
             vehicle={selectedVehicle}
             isLoading={isDetailsLoading}
-            onEditClick={handleEditClick}
-            onDeleteClick={handleDeleteClick}
-            onCloseClick={closeVehicleDetails}
+            onEditClick={openEditModal}
+            onDeleteClick={openDeleteDialog}
+            onCloseClick={closeEntityDetails}
           />
         }
       />
@@ -227,7 +194,7 @@ export const VehiclesPage = () => {
         open={
           !isDesktopDetailsLayout && isMobileDetailsOpen && !!selectedVehicleId
         }
-        onOpenChange={setIsMobileDetailsOpen}
+        onOpenChange={handleDetailsSheetOpenChange}
         eyebrow="Szczegoly pojazdu"
         title={
           selectedVehicle
@@ -239,15 +206,15 @@ export const VehiclesPage = () => {
         <VehicleDetails
           vehicle={selectedVehicle}
           isLoading={isDetailsLoading}
-          onEditClick={handleEditClick}
-          onDeleteClick={handleDeleteClick}
+          onEditClick={openEditModal}
+          onDeleteClick={openDeleteDialog}
           variant="sheet"
         />
       </MobileDetailSheet>
 
       <VehicleModal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={closeModal}
         onSubmit={handleModalSubmit}
         initialData={modalMode === 'edit' ? selectedVehicle : null}
         clients={clients}
@@ -256,7 +223,7 @@ export const VehiclesPage = () => {
 
       {isDeleteDialogOpen && selectedVehicle ? (
         <ConfirmDialog
-          onCancel={() => setIsDeleteDialogOpen(false)}
+          onCancel={closeDeleteDialog}
           onConfirm={() => {
             void confirmDelete();
           }}

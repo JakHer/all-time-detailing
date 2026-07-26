@@ -4,16 +4,12 @@ import { useNavigate } from 'react-router-dom';
 import type { Booking } from '../../data/bookings';
 import { useGalleryImages } from '../../lib/gallery';
 import { GalleryUploadModal } from '../gallery/GalleryUploadModal';
-import { CollapsibleDetailSection } from '../details/CollapsibleDetailSection';
+import { CollapsibleDetailSection } from '../details';
 import { ActionButton } from '../primitives/ActionButton';
-import { DetailActionIconButton } from '../details/DetailActionIconButton';
-import { DetailLinkRow } from '../details/DetailLinkRow';
-import {
-  DetailCloseButton,
-  DetailPanel,
-  DetailPlaceholder,
-} from '../details/DetailPanel';
-import { DetailSummaryChip } from '../details/DetailSummaryChip';
+import { DetailActionIconButton } from '../details';
+import { DetailLinkRow } from '../details';
+import { DetailCloseButton, DetailPanel, DetailPlaceholder } from '../details';
+import { DetailSummaryChip } from '../details';
 import { StatusBadge } from '../primitives/StatusBadge';
 
 type BookingDetailsProps = {

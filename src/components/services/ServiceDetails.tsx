@@ -1,13 +1,9 @@
 import { Info, Pencil, Tag, Trash2 } from 'lucide-react';
-import type { Service } from '../../lib/services';
-import { CollapsibleDetailSection } from '../details/CollapsibleDetailSection';
-import { DetailActionIconButton } from '../details/DetailActionIconButton';
-import {
-  DetailCloseButton,
-  DetailPanel,
-  DetailPlaceholder,
-} from '../details/DetailPanel';
-import { DetailSummaryChip } from '../details/DetailSummaryChip';
+import type { Service } from '../../features/services/types';
+import { CollapsibleDetailSection } from '../details';
+import { DetailActionIconButton } from '../details';
+import { DetailCloseButton, DetailPanel, DetailPlaceholder } from '../details';
+import { DetailSummaryChip } from '../details';
 import { Skeleton } from '../primitives/Skeleton';
 
 type ServiceDetailsProps = {

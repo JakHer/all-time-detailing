@@ -3,7 +3,7 @@ import { Wrench, Info, MessageSquare, CheckCircle2 } from 'lucide-react';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import type { NewService, Service } from '../../lib/services';
+import type { NewService, Service } from '../../features/services/types';
 import { Field, SectionTitle, inputClassName } from '../forms/FormElements';
 import { FormModal } from '../forms/FormModal';
 import { buttonStyles } from '../design/styles';
