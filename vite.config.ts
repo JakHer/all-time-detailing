@@ -8,40 +8,42 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         manualChunks(id) {
-          if (!id.includes('node_modules')) {
+          const has = (value: string) => id.indexOf(value) !== -1;
+
+          if (!has('node_modules')) {
             return;
           }
 
           if (
-            id.includes('/react/') ||
-            id.includes('/react-dom/') ||
-            id.includes('/react-router-dom/')
+            has('/react/') ||
+            has('/react-dom/') ||
+            has('/react-router-dom/')
           ) {
             return 'react';
           }
 
-          if (id.includes('/@tanstack/react-query/')) {
+          if (has('/@tanstack/react-query/')) {
             return 'query';
           }
 
           if (
-            id.includes('/react-hook-form/') ||
-            id.includes('/@hookform/resolvers/') ||
-            id.includes('/zod/')
+            has('/react-hook-form/') ||
+            has('/@hookform/resolvers/') ||
+            has('/zod/')
           ) {
             return 'forms';
           }
 
           if (
-            id.includes('/@radix-ui/react-dialog/') ||
-            id.includes('/react-aria-components/') ||
-            id.includes('/react-loading-skeleton/') ||
-            id.includes('/sonner/')
+            has('/@radix-ui/react-dialog/') ||
+            has('/react-aria-components/') ||
+            has('/react-loading-skeleton/') ||
+            has('/sonner/')
           ) {
             return 'ui';
           }
 
-          if (id.includes('/lucide-react/')) {
+          if (has('/lucide-react/')) {
             return 'icons';
           }
 

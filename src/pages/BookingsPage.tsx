@@ -1,82 +1,36 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
-import { BookingDetails } from '../components/bookings/BookingDetails';
-import { BookingList } from '../components/bookings/BookingList';
-import { BookingModal } from '../components/bookings/BookingModal';
-import {
-  BookingToolbar,
-  type BookingCalendarView,
-} from '../components/bookings/BookingToolbar';
-import { BookingMonthView } from '../components/bookings/BookingMonthView';
-import { BookingWeekView } from '../components/bookings/BookingWeekView';
-import { PageIntro } from '../components/common/PageIntro';
-import { ConfirmDialog } from '../components/primitives/ConfirmDialog';
-import { ListSkeleton } from '../components/entity/ListSkeleton';
-import { MasterDetailLayout } from '../components/layout/MasterDetailLayout';
-import { MobileDetailSheet } from '../components/layout/MobileDetailSheet';
-import { MobilePageHeader } from '../components/common/MobilePageHeader';
-import { Skeleton } from '../components/primitives/Skeleton';
+import { type BookingCalendarView } from '../components/bookings/BookingToolbar';
 import { useResponsiveDetailsPanel } from '../components/layout/useResponsiveDetailsPanel';
-import { type Booking, type BookingStatus } from '../data/bookings';
+import { type Booking } from '../data/bookings';
 import { scrollPageToTop } from '../lib/scroll';
+import { fetchBookingFormOptions, fetchBookings } from '../lib/bookings';
 import {
-  createBooking,
-  deleteBooking,
-  fetchBookingFormOptions,
-  fetchBookings,
-  restoreBooking,
-  updateBooking,
-  updateBookingStatus,
-  type BookingFormOptions,
-} from '../lib/bookings';
-import {
-  formatMonthLabel,
-  formatWeekdayLabel,
   getTodayDateString,
-  getWeekDateStrings,
-  isSameMonth,
   shiftDateByDays,
   shiftDateByMonths,
 } from '../lib/dateUtils';
-
-const bookingsQueryKey = ['bookings'] as const;
-const bookingFormOptionsQueryKey = ['booking-form-options'] as const;
-const emptyBookings: Booking[] = [];
-const emptyBookingFormOptions: BookingFormOptions = {
-  clients: [],
-  vehicles: [],
-  services: [],
-};
+import {
+  bookingFormOptionsQueryKey,
+  bookingsQueryKey,
+  emptyBookingFormOptions,
+  emptyBookings,
+  getBookingMetrics,
+  getRangeLabelEyebrow,
+  getSelectedRangeLabel,
+  getVisibleBookings,
+  reportBookingError,
+} from './bookingsPageUtils';
+import { BookingsPageView } from './BookingsPageView';
+import { useBookingMutations } from './useBookingMutations';
 
 type ModalMode = 'create' | 'edit' | null;
 type NewBookingPayload = Omit<Booking, 'id'>;
-type SaveBookingResult = {
-  booking: Booking;
-  mode: 'create' | 'edit';
-};
-type BookingMutationVariables = {
-  bookingId: string;
-};
-type RestoreStatusVariables = {
-  bookingId: string;
-  status: BookingStatus;
-};
-
-type MutationContext = {
-  previousBookings?: Booking[];
-};
-
-function reportBookingError(error: unknown) {
-  if (import.meta.env.DEV) {
-    window.dispatchEvent(new CustomEvent('booking-error', { detail: error }));
-  }
-}
 
 export function BookingsPage() {
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();
   const today = getTodayDateString();
   const {
@@ -185,20 +139,10 @@ export function BookingsPage() {
     }
   }, [bookingFormOptionsQuery.error]);
 
-  const visibleBookings = useMemo(() => {
-    if (calendarView === 'week') {
-      const weekDates = new Set(getWeekDateStrings(selectedDate));
-      return bookings.filter((booking) => weekDates.has(booking.date));
-    }
-
-    if (calendarView === 'month') {
-      return bookings.filter((booking) =>
-        isSameMonth(booking.date, selectedDate),
-      );
-    }
-
-    return bookings.filter((booking) => booking.date === selectedDate);
-  }, [bookings, calendarView, selectedDate]);
+  const visibleBookings = useMemo(
+    () => getVisibleBookings(bookings, calendarView, selectedDate),
+    [bookings, calendarView, selectedDate],
+  );
 
   useEffect(() => {
     setSelectedBookingId((current) => {
@@ -219,30 +163,18 @@ export function BookingsPage() {
     }
   }, [calendarView, closeMobileDetails]);
 
-  const saveBookingMutation = useMutation<
-    SaveBookingResult,
-    Error,
-    Booking | NewBookingPayload
-  >({
-    mutationFn: async (payload) => {
-      if ('id' in payload) {
-        return {
-          booking: await updateBooking(payload),
-          mode: 'edit' as const,
-        };
-      }
+  const selectedBooking =
+    visibleBookings.find((booking) => booking.id === selectedBookingId) ?? null;
 
-      return {
-        booking: await createBooking(payload),
-        mode: 'create' as const,
-      };
-    },
-    onSuccess: async ({ booking, mode }) => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: bookingsQueryKey }),
-        queryClient.invalidateQueries({ queryKey: bookingFormOptionsQueryKey }),
-      ]);
-
+  const {
+    saveBookingMutation,
+    cancelBookingMutation,
+    restoreStatusMutation,
+    deleteBookingMutation,
+    restoreBookingMutation,
+  } = useBookingMutations({
+    normalizedQuery,
+    onBookingSaved: ({ booking, mode }) => {
       setSelectedDate(booking.date);
       setSelectedBookingId(booking.id);
       setCalendarView('day');
@@ -260,182 +192,21 @@ export function BookingsPage() {
         description: `${booking.vehicle} zostala dodana do harmonogramu.`,
       });
     },
-    onError: (error) => {
-      reportBookingError(error);
-      toast.error('Nie udalo sie zapisac rezerwacji', {
-        description: 'Sprawdz polaczenie z Supabase i strukture tabel.',
-      });
-    },
-  });
-
-  const cancelBookingMutation = useMutation<
-    Booking,
-    Error,
-    BookingMutationVariables,
-    MutationContext
-  >({
-    mutationFn: ({ bookingId }) => updateBookingStatus(bookingId, 'Anulowana'),
-    onMutate: async ({ bookingId }) => {
-      await queryClient.cancelQueries({
-        queryKey: [...bookingsQueryKey, normalizedQuery],
-      });
-      const previousBookings = queryClient.getQueryData<Booking[]>([
-        ...bookingsQueryKey,
-        normalizedQuery,
-      ]);
-
-      queryClient.setQueryData<Booking[]>(
-        [...bookingsQueryKey, normalizedQuery],
-        (old) =>
-          old?.map((item) =>
-            item.id === bookingId
-              ? { ...item, status: 'Anulowana' as const }
-              : item,
-          ),
-      );
-
-      return { previousBookings };
-    },
-    onError: (error, _variables, context) => {
-      if (context?.previousBookings) {
-        queryClient.setQueryData(
-          [...bookingsQueryKey, normalizedQuery],
-          context.previousBookings,
-        );
-      }
-      reportBookingError(error);
-      toast.error('Nie udalo sie anulowac wizyty');
-    },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: bookingsQueryKey });
-    },
-  });
-
-  const restoreStatusMutation = useMutation<
-    Booking,
-    Error,
-    RestoreStatusVariables,
-    MutationContext
-  >({
-    mutationFn: ({ bookingId, status }) =>
-      updateBookingStatus(bookingId, status),
-    onMutate: async ({ bookingId, status }) => {
-      await queryClient.cancelQueries({
-        queryKey: [...bookingsQueryKey, normalizedQuery],
-      });
-      const previousBookings = queryClient.getQueryData<Booking[]>([
-        ...bookingsQueryKey,
-        normalizedQuery,
-      ]);
-
-      queryClient.setQueryData<Booking[]>(
-        [...bookingsQueryKey, normalizedQuery],
-        (old) =>
-          old?.map((item) =>
-            item.id === bookingId ? { ...item, status } : item,
-          ),
-      );
-
-      return { previousBookings };
-    },
-    onError: (error, _variables, context) => {
-      if (context?.previousBookings) {
-        queryClient.setQueryData(
-          [...bookingsQueryKey, normalizedQuery],
-          context.previousBookings,
-        );
-      }
-      reportBookingError(error);
-      toast.error('Nie udalo sie cofnac anulowania');
-    },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: bookingsQueryKey });
-    },
-  });
-
-  const deleteBookingMutation = useMutation<
-    void,
-    Error,
-    BookingMutationVariables
-  >({
-    mutationFn: ({ bookingId }) => deleteBooking(bookingId),
-    onError: (error) => {
-      reportBookingError(error);
-      toast.error('Nie udalo sie usunac wizyty');
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: bookingsQueryKey });
-    },
-  });
-
-  const restoreBookingMutation = useMutation<Booking, Error, Booking>({
-    mutationFn: (booking) => restoreBooking(booking),
-    onSuccess: (restoredBooking) => {
-      queryClient.invalidateQueries({ queryKey: bookingsQueryKey });
+    onBookingRestored: (restoredBooking) => {
       setSelectedDate(restoredBooking.date);
       setSelectedBookingId(restoredBooking.id);
       setCalendarView('day');
     },
-    onError: (error) => {
-      reportBookingError(error);
-      toast.error('Nie udalo sie przywrocic wizyty');
-    },
   });
 
-  const selectedBooking =
-    visibleBookings.find((booking) => booking.id === selectedBookingId) ?? null;
-
-  const selectedRangeLabel = useMemo(() => {
-    if (calendarView === 'week') {
-      const weekDates = getWeekDateStrings(selectedDate);
-      return `${formatWeekdayLabel(weekDates[0], {
-        day: '2-digit',
-        month: 'short',
-      })} - ${formatWeekdayLabel(weekDates[6], {
-        day: '2-digit',
-        month: 'short',
-      })}`;
-    }
-
-    if (calendarView === 'month') {
-      return formatMonthLabel(selectedDate);
-    }
-
-    return formatSelectedDate(selectedDate, today);
-  }, [calendarView, selectedDate, today]);
-
-  const rangeLabelEyebrow =
-    calendarView === 'week'
-      ? 'Wybrany tydzien'
-      : calendarView === 'month'
-        ? 'Wybrany miesiac'
-        : 'Wybrany dzien';
+  const selectedRangeLabel = useMemo(
+    () => getSelectedRangeLabel(calendarView, selectedDate, today),
+    [calendarView, selectedDate, today],
+  );
+  const rangeLabelEyebrow = getRangeLabelEyebrow(calendarView);
   const shouldShowBookingDetails =
     calendarView === 'day' && selectedBooking !== null;
-
-  const metrics = [
-    {
-      label:
-        calendarView === 'month'
-          ? 'Wybrany miesiac'
-          : calendarView === 'week'
-            ? 'Wybrany tydzien'
-            : 'Wybrany dzien',
-      value: `${visibleBookings.length} wizyt`,
-    },
-    {
-      label: 'Potwierdzone',
-      value: `${visibleBookings.filter((booking) => booking.status === 'Potwierdzona').length}`,
-    },
-    {
-      label: 'W realizacji',
-      value: `${visibleBookings.filter((booking) => booking.status === 'W realizacji').length}`,
-    },
-    {
-      label: 'Do kontaktu',
-      value: `${visibleBookings.filter((booking) => booking.status === 'Nowa').length}`,
-    },
-  ];
+  const metrics = getBookingMetrics(visibleBookings, calendarView);
 
   function handleSaveBooking(payload: Booking | NewBookingPayload) {
     saveBookingMutation.mutate(payload);
@@ -585,166 +356,48 @@ export function BookingsPage() {
   }
 
   return (
-    <>
-      <div className="hidden sm:block">
-        <PageIntro eyebrow="Rezerwacje" title="Kalendarz" metrics={metrics} />
-      </div>
-
-      <MobilePageHeader
-        eyebrow="Rezerwacje"
-        title={getMobileTitle(calendarView)}
-        chips={[
-          `${visibleBookings.length} wizyt`,
-          `${
-            visibleBookings.filter(
-              (booking) => booking.status === 'W realizacji',
-            ).length
-          } w realizacji`,
-        ]}
-      />
-
-      <BookingToolbar
-        query={query}
-        onQueryChange={handleQueryChange}
-        calendarView={calendarView}
-        onCalendarViewChange={setCalendarView}
-        selectedDate={selectedDate}
-        selectedRangeLabel={selectedRangeLabel}
-        rangeLabelEyebrow={rangeLabelEyebrow}
-        onSelectedDateChange={handleSelectedDateChange}
-        onPreviousPeriod={() => shiftSelectedPeriod(-1)}
-        onNextPeriod={() => shiftSelectedPeriod(1)}
-        onToday={() => setSelectedDate(today)}
-        onCreateClick={openCreateModal}
-      />
-
-      <MasterDetailLayout
-        showDetails={shouldShowBookingDetails}
-        list={
-          isLoading && bookings.length === 0 ? (
-            <ListSkeleton count={4} itemClassName="h-30 rounded-[26px]" />
-          ) : calendarView === 'week' ? (
-            <BookingWeekView
-              bookings={visibleBookings}
-              selectedBookingId={selectedBooking?.id ?? null}
-              selectedDate={selectedDate}
-              onSelect={handleSelectBooking}
-              onDaySelect={handleSelectCalendarDate}
-            />
-          ) : calendarView === 'month' ? (
-            <BookingMonthView
-              bookings={visibleBookings}
-              selectedDate={selectedDate}
-              onDaySelect={handleSelectCalendarDate}
-            />
-          ) : (
-            <BookingList
-              bookings={visibleBookings}
-              selectedBookingId={selectedBooking?.id ?? null}
-              onSelect={handleSelectBooking}
-            />
-          )
+    <BookingsPageView
+      metrics={metrics}
+      visibleBookings={visibleBookings}
+      bookings={bookings}
+      selectedBooking={selectedBooking}
+      selectedDate={selectedDate}
+      selectedRangeLabel={selectedRangeLabel}
+      rangeLabelEyebrow={rangeLabelEyebrow}
+      query={query}
+      calendarView={calendarView}
+      modalMode={modalMode}
+      bookingFormOptions={bookingFormOptions}
+      isLoading={isLoading}
+      shouldShowBookingDetails={shouldShowBookingDetails}
+      isDesktopDetailsLayout={isDesktopDetailsLayout}
+      isMobileDetailsOpen={isMobileDetailsOpen}
+      isDeleteConfirmOpen={isDeleteConfirmOpen}
+      onQueryChange={handleQueryChange}
+      onCalendarViewChange={setCalendarView}
+      onSelectedDateChange={handleSelectedDateChange}
+      onPreviousPeriod={() => shiftSelectedPeriod(-1)}
+      onNextPeriod={() => shiftSelectedPeriod(1)}
+      onToday={() => setSelectedDate(today)}
+      onCreateClick={openCreateModal}
+      onSelectBooking={handleSelectBooking}
+      onSelectCalendarDate={handleSelectCalendarDate}
+      onEditClick={openEditModal}
+      onCancelClick={handleCancelBooking}
+      onDeleteClick={openDeleteConfirm}
+      onCloseDetails={closeBookingDetails}
+      onMobileDetailsOpenChange={(open) => {
+        if (open) {
+          setIsMobileDetailsOpen(true);
+          return;
         }
-        details={
-          isLoading ? (
-            <Skeleton className="h-100 rounded-4xl" />
-          ) : (
-            <BookingDetails
-              booking={selectedBooking ?? undefined}
-              onEditClick={openEditModal}
-              onCancelClick={handleCancelBooking}
-              onDeleteClick={openDeleteConfirm}
-              onCloseClick={closeBookingDetails}
-            />
-          )
-        }
-      />
 
-      <MobileDetailSheet
-        open={
-          !isDesktopDetailsLayout &&
-          calendarView === 'day' &&
-          isMobileDetailsOpen &&
-          !!selectedBooking
-        }
-        onOpenChange={(open) => {
-          if (open) {
-            setIsMobileDetailsOpen(true);
-            return;
-          }
-
-          closeBookingDetails();
-        }}
-        eyebrow="Szczegoly wizyty"
-        title={selectedBooking?.vehicle ?? 'Wybrana rezerwacja'}
-        closeLabel="Zamknij szczegoly wizyty"
-      >
-        <BookingDetails
-          booking={selectedBooking ?? undefined}
-          onEditClick={openEditModal}
-          onCancelClick={handleCancelBooking}
-          onDeleteClick={openDeleteConfirm}
-          onCloseClick={closeBookingDetails}
-          variant="sheet"
-        />
-      </MobileDetailSheet>
-
-      {modalMode ? (
-        <BookingModal
-          mode={modalMode}
-          booking={
-            modalMode === 'edit' ? (selectedBooking ?? undefined) : undefined
-          }
-          clients={bookingFormOptions.clients}
-          vehicles={bookingFormOptions.vehicles}
-          services={bookingFormOptions.services}
-          onClose={closeModal}
-          onSave={handleSaveBooking}
-        />
-      ) : null}
-
-      {isDeleteConfirmOpen && selectedBooking ? (
-        <ConfirmDialog
-          title="Usunac te wizyte?"
-          description={`Ta akcja usunie z harmonogramu wizyte dla ${selectedBooking.vehicle}. Nadal bedzie mozna ja cofnac z toastu przez krotki moment.`}
-          confirmLabel="Usun wizyte"
-          tone="danger"
-          onCancel={closeDeleteConfirm}
-          onConfirm={handleDeleteBooking}
-        />
-      ) : null}
-    </>
+        closeBookingDetails();
+      }}
+      onModalClose={closeModal}
+      onSaveBooking={handleSaveBooking}
+      onDeleteConfirmCancel={closeDeleteConfirm}
+      onDeleteConfirm={handleDeleteBooking}
+    />
   );
-}
-
-function getMobileTitle(calendarView: BookingCalendarView) {
-  switch (calendarView) {
-    case 'week':
-      return 'Plan tygodnia';
-    case 'month':
-      return 'Przeglad miesiaca';
-    default:
-      return 'Plan dnia';
-  }
-}
-
-function formatSelectedDate(value: string, today: string) {
-  const [year, month, day] = value.split('-').map(Number);
-
-  if (!year || !month || !day) {
-    return 'Nieprawidlowa data';
-  }
-
-  const formatted = new Intl.DateTimeFormat('pl-PL', {
-    weekday: 'short',
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric',
-  }).format(new Date(year, month - 1, day));
-
-  if (value === today) {
-    return `Dzis | ${formatted}`;
-  }
-
-  return formatted;
 }

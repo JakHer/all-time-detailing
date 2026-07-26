@@ -95,14 +95,18 @@ export async function getService(id: string): Promise<Service> {
 }
 
 export async function getServiceMetrics(): Promise<ServiceMetrics> {
-  const { data: services = [], error } = await supabase
+  const { data, error } = await supabase
     .from('services')
     .select('id, base_price, is_active');
 
   if (error) throw error;
 
-  const activeServices = services.filter((s) => s.is_active).length;
-  const totalPrice = services.reduce((sum, s) => sum + Number(s.base_price), 0);
+  const services = data ?? [];
+  const activeServices = services.filter((service) => service.is_active).length;
+  const totalPrice = services.reduce(
+    (sum, service) => sum + Number(service.base_price),
+    0,
+  );
   const averagePrice = services.length > 0 ? totalPrice / services.length : 0;
 
   return {
