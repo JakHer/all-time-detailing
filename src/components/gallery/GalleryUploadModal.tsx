@@ -9,7 +9,8 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { fetchBookings, type Booking } from '../../lib/bookings';
+import type { Booking } from '../../data/bookings';
+import { fetchBookings } from '../../lib/bookings';
 import { useUploadGalleryImage, type GalleryImage } from '../../lib/gallery';
 import { useVehicleOptions } from '../../lib/vehicles';
 import { Select } from '../primitives/Select';

@@ -8,6 +8,12 @@ export type Realization = {
   isIndependent: boolean;
 };
 
+export type RealizationImageBuckets = {
+  beforeImages: GalleryImageWithRelations[];
+  afterImages: GalleryImageWithRelations[];
+  otherImages: GalleryImageWithRelations[];
+};
+
 export type VehicleGallery = {
   id: string;
   make: string;
