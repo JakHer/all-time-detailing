@@ -1,4 +1,4 @@
-import type { VehicleListItem } from '../../lib/vehicles';
+import type { VehicleListItem } from '../../features/vehicles/types';
 import { ActionButton } from '../primitives/ActionButton';
 import { layoutStyles, surfaceStyles, textStyles } from '../design/styles';
 import { VehicleListEntry } from './VehicleListEntry';

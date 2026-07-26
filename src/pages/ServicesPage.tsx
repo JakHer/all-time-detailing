@@ -1,17 +1,16 @@
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useMemo } from 'react';
 import { toast } from 'sonner';
 import { PageIntro } from '../components/common/PageIntro';
 import { ServiceDetails } from '../components/services/ServiceDetails';
 import { ServiceList } from '../components/services/ServiceList';
 import { ServiceModal } from '../components/services/ServiceModal';
 import { ServiceToolbar } from '../components/services/ServiceToolbar';
-import { ConfirmDialog } from '../components/primitives/ConfirmDialog';
+import { ConfirmDialog } from '../components/primitives';
 import { ListSkeleton } from '../components/entity/ListSkeleton';
 import { MasterDetailLayout } from '../components/layout/MasterDetailLayout';
 import { MobileDetailSheet } from '../components/layout/MobileDetailSheet';
 import { MobilePageHeader } from '../components/common/MobilePageHeader';
-import { useResponsiveDetailsPanel } from '../components/layout/useResponsiveDetailsPanel';
-import { scrollPageToTop } from '../lib/scroll';
+import { useEntityPageState } from '../hooks/useEntityPageState';
 import {
   useCreateService,
   useDeleteService,
@@ -19,24 +18,30 @@ import {
   useServiceMetrics,
   useServices,
   useUpdateService,
-  type NewService,
-} from '../lib/services';
+} from '../features/services/hooks';
+import type { NewService } from '../features/services/types';
 
 export const ServicesPage = () => {
   const {
+    selectedEntityId: selectedServiceId,
+    setSelectedEntityId: setSelectedServiceId,
+    query,
+    setQuery,
+    isModalOpen,
+    modalMode,
+    isDeleteDialogOpen,
     isDesktopDetailsLayout,
     isMobileDetailsOpen,
-    setIsMobileDetailsOpen,
-    openDetailsForCurrentLayout,
-    closeMobileDetails,
-  } = useResponsiveDetailsPanel();
-  const [selectedServiceId, setSelectedServiceId] = useState<string | null>(
-    null,
-  );
-  const [query, setQuery] = useState('');
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalMode, setModalMode] = useState<'create' | 'edit'>('create');
-  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+    openEntityDetails,
+    closeEntityDetails,
+    handleDetailsSheetOpenChange,
+    openCreateModal,
+    openEditModal,
+    openDeleteDialog,
+    closeModal,
+    closeDeleteDialog,
+    completeDelete,
+  } = useEntityPageState();
 
   const deferredQuery = useDeferredValue(query);
 
@@ -74,29 +79,6 @@ export const ServicesPage = () => {
     [metricsData, totalServices],
   );
 
-  const handleCreateClick = () => {
-    setModalMode('create');
-    setIsModalOpen(true);
-  };
-
-  const handleEditClick = () => {
-    if (!selectedServiceId) {
-      return;
-    }
-
-    closeMobileDetails();
-    setModalMode('edit');
-    setIsModalOpen(true);
-  };
-
-  const handleDeleteClick = () => {
-    if (!selectedServiceId) {
-      return;
-    }
-
-    setIsDeleteDialogOpen(true);
-  };
-
   const handleModalSubmit = async (data: NewService) => {
     try {
       if (modalMode === 'edit' && selectedServiceId) {
@@ -108,7 +90,7 @@ export const ServicesPage = () => {
         toast.success('Nowa usluga zostala dodana');
       }
 
-      setIsModalOpen(false);
+      closeModal();
     } catch {
       toast.error('Wystapil blad podczas zapisywania uslugi');
     }
@@ -121,26 +103,13 @@ export const ServicesPage = () => {
 
     try {
       await deleteMutation.mutateAsync(selectedServiceId);
-      setSelectedServiceId(null);
-      setIsDeleteDialogOpen(false);
-      closeMobileDetails();
+      completeDelete();
       toast.success('Usluga zostala usunieta');
     } catch {
       toast.error(
         'Nie mozna usunac uslugi, poniewaz prawdopodobnie jest powiazana z rezerwacjami.',
       );
     }
-  };
-
-  const handleSelectService = (id: string) => {
-    setSelectedServiceId(id);
-    openDetailsForCurrentLayout();
-    scrollPageToTop();
-  };
-
-  const closeServiceDetails = () => {
-    setSelectedServiceId(null);
-    closeMobileDetails();
   };
 
   const shouldShowServiceDetails = selectedServiceId !== null;
@@ -167,7 +136,7 @@ export const ServicesPage = () => {
       <ServiceToolbar
         query={query}
         onQueryChange={setQuery}
-        onCreateClick={handleCreateClick}
+        onCreateClick={openCreateModal}
       />
 
       <MasterDetailLayout
@@ -179,7 +148,7 @@ export const ServicesPage = () => {
             <ServiceList
               services={services}
               selectedServiceId={selectedServiceId}
-              onSelect={handleSelectService}
+              onSelect={openEntityDetails}
               totalCount={totalServices}
               hasNextPage={servicesQuery.hasNextPage ?? false}
               isFetchingNextPage={servicesQuery.isFetchingNextPage}
@@ -193,9 +162,9 @@ export const ServicesPage = () => {
           <ServiceDetails
             service={selectedService}
             isLoading={isDetailsLoading}
-            onEditClick={handleEditClick}
-            onDeleteClick={handleDeleteClick}
-            onCloseClick={closeServiceDetails}
+            onEditClick={openEditModal}
+            onDeleteClick={openDeleteDialog}
+            onCloseClick={closeEntityDetails}
           />
         }
       />
@@ -204,7 +173,7 @@ export const ServicesPage = () => {
         open={
           !isDesktopDetailsLayout && isMobileDetailsOpen && !!selectedServiceId
         }
-        onOpenChange={setIsMobileDetailsOpen}
+        onOpenChange={handleDetailsSheetOpenChange}
         eyebrow="Szczegoly uslugi"
         title={selectedService?.name ?? 'Wybrana usluga'}
         closeLabel="Zamknij szczegoly uslugi"
@@ -212,15 +181,15 @@ export const ServicesPage = () => {
         <ServiceDetails
           service={selectedService}
           isLoading={isDetailsLoading}
-          onEditClick={handleEditClick}
-          onDeleteClick={handleDeleteClick}
+          onEditClick={openEditModal}
+          onDeleteClick={openDeleteDialog}
           variant="sheet"
         />
       </MobileDetailSheet>
 
       <ServiceModal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={closeModal}
         onSubmit={handleModalSubmit}
         initialData={modalMode === 'edit' ? selectedService : null}
         title={modalMode === 'edit' ? 'Edytuj usluge' : 'Dodaj nowa usluge'}
@@ -228,7 +197,7 @@ export const ServicesPage = () => {
 
       {isDeleteDialogOpen ? (
         <ConfirmDialog
-          onCancel={() => setIsDeleteDialogOpen(false)}
+          onCancel={closeDeleteDialog}
           onConfirm={() => {
             void confirmDelete();
           }}

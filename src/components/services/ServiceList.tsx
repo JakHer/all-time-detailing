@@ -1,4 +1,4 @@
-import type { Service } from '../../lib/services';
+import type { Service } from '../../features/services/types';
 import { SelectableListItem } from '../entity/SelectableListItem';
 import { ActionButton } from '../primitives/ActionButton';
 import { layoutStyles, surfaceStyles, textStyles } from '../design/styles';

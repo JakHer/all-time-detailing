@@ -1,19 +1,15 @@
 import { Calendar, Car, Pencil, Trash2, User } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import type { ClientWithRelations } from '../../lib/clients';
+import type { ClientWithRelations } from '../../features/clients/types';
 import {
   BookingHistoryList,
   type BookingHistoryListItem,
 } from '../bookings/BookingHistoryList';
-import { CollapsibleDetailSection } from '../details/CollapsibleDetailSection';
-import { DetailActionIconButton } from '../details/DetailActionIconButton';
-import { DetailEmptyPanelMessage } from '../details/DetailEmptyPanelMessage';
-import {
-  DetailCloseButton,
-  DetailPanel,
-  DetailPlaceholder,
-} from '../details/DetailPanel';
-import { DetailSummaryChip } from '../details/DetailSummaryChip';
+import { CollapsibleDetailSection } from '../details';
+import { DetailActionIconButton } from '../details';
+import { DetailEmptyPanelMessage } from '../details';
+import { DetailCloseButton, DetailPanel, DetailPlaceholder } from '../details';
+import { DetailSummaryChip } from '../details';
 import { Skeleton } from '../primitives/Skeleton';
 import { VehicleListEntry } from '../vehicles/VehicleListEntry';
 

@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { PageIntro } from '../components/common/PageIntro';
 import { GalleryGrid } from '../components/gallery/GalleryGrid';
 import { GalleryUploadModal } from '../components/gallery/GalleryUploadModal';
-import { ActionButton } from '../components/primitives/ActionButton';
+import { ActionButton } from '../components/primitives';
 import { MobilePageHeader } from '../components/common/MobilePageHeader';
-import { SearchField } from '../components/primitives/SearchField';
+import { SearchField } from '../components/primitives';
 import { ToolbarPanel } from '../components/layout/ToolbarPanel';
 import { useGalleryImages } from '../lib/gallery';
 

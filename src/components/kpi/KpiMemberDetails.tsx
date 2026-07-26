@@ -5,8 +5,8 @@ import {
   type KpiCategory,
   type TeamMember,
 } from '../../data/kpi';
-import { DetailCloseButton, DetailPanel } from '../details/DetailPanel';
-import { DetailSummaryChip } from '../details/DetailSummaryChip';
+import { DetailCloseButton, DetailPanel } from '../details';
+import { DetailSummaryChip } from '../details';
 
 type KpiMemberDetailsProps = {
   member: TeamMember;

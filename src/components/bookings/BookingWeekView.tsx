@@ -4,7 +4,7 @@ import {
   getTodayDateString,
   getWeekDateStrings,
 } from '../../lib/dateUtils';
-import { CollapsibleDetailSection } from '../details/CollapsibleDetailSection';
+import { CollapsibleDetailSection } from '../details';
 import { SelectableListItem } from '../entity/SelectableListItem';
 import { StatusBadge } from '../primitives/StatusBadge';
 import { layoutStyles, surfaceStyles, textStyles } from '../design/styles';

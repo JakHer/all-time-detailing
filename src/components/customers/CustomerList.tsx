@@ -1,4 +1,4 @@
-import type { ClientListItem } from '../../lib/clients';
+import type { ClientListItem } from '../../features/clients/types';
 import { SelectableListItem } from '../entity/SelectableListItem';
 import { ActionButton } from '../primitives/ActionButton';
 import { layoutStyles, surfaceStyles, textStyles } from '../design/styles';

@@ -1,5 +1,5 @@
 import { ChevronRight, Clock, X } from 'lucide-react';
-import { CollapsibleDetailSection } from '../details/CollapsibleDetailSection';
+import { CollapsibleDetailSection } from '../details';
 import type { VehicleGallery } from './galleryTypes';
 
 type GalleryVehicleDetailsProps = {

@@ -12,7 +12,7 @@ import { toast } from 'sonner';
 import type { Booking } from '../../data/bookings';
 import { fetchBookings } from '../../lib/bookings';
 import { useUploadGalleryImage, type GalleryImage } from '../../lib/gallery';
-import { useVehicleOptions } from '../../lib/vehicles';
+import { useVehicleOptions } from '../../features/vehicles/hooks';
 import { Select } from '../primitives/Select';
 import { inputClassName } from '../forms/FormElements';
 import { FormModal } from '../forms/FormModal';

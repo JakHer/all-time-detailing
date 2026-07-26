@@ -3,7 +3,7 @@ import { User, Info, MessageSquare } from 'lucide-react';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import type { Client, NewClient } from '../../lib/clients';
+import type { Client, NewClient } from '../../features/clients/types';
 import { Field, SectionTitle, inputClassName } from '../forms/FormElements';
 import { FormModal } from '../forms/FormModal';
 import { buttonStyles } from '../design/styles';

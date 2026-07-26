@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { CustomerDetails } from '../components/customers/CustomerDetails';
@@ -6,13 +6,12 @@ import { CustomerList } from '../components/customers/CustomerList';
 import { CustomerModal } from '../components/customers/CustomerModal';
 import { CustomerToolbar } from '../components/customers/CustomerToolbar';
 import { PageIntro } from '../components/common/PageIntro';
-import { ConfirmDialog } from '../components/primitives/ConfirmDialog';
+import { ConfirmDialog } from '../components/primitives';
 import { ListSkeleton } from '../components/entity/ListSkeleton';
 import { MasterDetailLayout } from '../components/layout/MasterDetailLayout';
 import { MobileDetailSheet } from '../components/layout/MobileDetailSheet';
 import { MobilePageHeader } from '../components/common/MobilePageHeader';
-import { useResponsiveDetailsPanel } from '../components/layout/useResponsiveDetailsPanel';
-import { scrollPageToTop } from '../lib/scroll';
+import { useEntityPageState } from '../hooks/useEntityPageState';
 import {
   useClients,
   useClient,
@@ -20,27 +19,32 @@ import {
   useCustomerMetrics,
   useDeleteClient,
   useUpdateClient,
-  type ClientWithRelations,
-  type NewClient,
-} from '../lib/clients';
+} from '../features/clients/hooks';
+import type { ClientWithRelations, NewClient } from '../features/clients/types';
 
 export const CustomersPage = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const {
+    selectedEntityId: selectedCustomerId,
+    setSelectedEntityId: setSelectedCustomerId,
+    query,
+    setQuery,
+    isModalOpen,
+    modalMode,
+    isDeleteDialogOpen,
     isDesktopDetailsLayout,
     isMobileDetailsOpen,
-    setIsMobileDetailsOpen,
-    openDetailsForCurrentLayout,
-    closeMobileDetails,
-  } = useResponsiveDetailsPanel();
-  const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(
-    null,
-  );
-  const [query, setQuery] = useState('');
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalMode, setModalMode] = useState<'create' | 'edit'>('create');
-  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+    openEntityDetails,
+    closeEntityDetails,
+    handleDetailsSheetOpenChange,
+    openCreateModal,
+    openEditModal,
+    openDeleteDialog,
+    closeModal,
+    closeDeleteDialog,
+    completeDelete,
+  } = useEntityPageState();
 
   const deferredQuery = useDeferredValue(query);
 
@@ -58,14 +62,12 @@ export const CustomersPage = () => {
       return;
     }
 
-    setSelectedCustomerId(customerIdFromQuery);
-    openDetailsForCurrentLayout();
-    scrollPageToTop();
+    openEntityDetails(customerIdFromQuery);
 
     const nextParams = new URLSearchParams(searchParams);
     nextParams.delete('customer');
     setSearchParams(nextParams, { replace: true });
-  }, [openDetailsForCurrentLayout, searchParams, setSearchParams]);
+  }, [openEntityDetails, searchParams, setSearchParams]);
 
   const clients = clientsQuery.data?.pages.flatMap((page) => page.items) ?? [];
   const totalClients = clientsQuery.data?.pages[0]?.totalCount ?? 0;
@@ -98,29 +100,6 @@ export const CustomersPage = () => {
     [metricsData, totalClients],
   );
 
-  const handleCreateClick = () => {
-    setModalMode('create');
-    setIsModalOpen(true);
-  };
-
-  const handleEditClick = () => {
-    if (!selectedCustomerId) {
-      return;
-    }
-
-    closeMobileDetails();
-    setModalMode('edit');
-    setIsModalOpen(true);
-  };
-
-  const handleDeleteClick = () => {
-    if (!selectedCustomerId) {
-      return;
-    }
-
-    setIsDeleteDialogOpen(true);
-  };
-
   const handleModalSubmit = async (data: NewClient) => {
     try {
       if (modalMode === 'edit' && selectedCustomerId) {
@@ -132,7 +111,7 @@ export const CustomersPage = () => {
         toast.success('Nowy klient zostal dodany');
       }
 
-      setIsModalOpen(false);
+      closeModal();
     } catch {
       toast.error('Wystapil blad podczas zapisywania klienta');
     }
@@ -145,9 +124,7 @@ export const CustomersPage = () => {
 
     try {
       await deleteMutation.mutateAsync(selectedCustomerId);
-      setSelectedCustomerId(null);
-      setIsDeleteDialogOpen(false);
-      closeMobileDetails();
+      completeDelete();
       toast.success('Klient zostal usuniety');
     } catch {
       toast.error(
@@ -156,20 +133,22 @@ export const CustomersPage = () => {
     }
   };
 
-  const handleSelectCustomer = (id: string) => {
-    setSelectedCustomerId(id);
-    openDetailsForCurrentLayout();
-    scrollPageToTop();
-  };
-
   const closeCustomerDetails = () => {
     if (returnTo) {
       navigate(returnTo);
       return;
     }
 
-    setSelectedCustomerId(null);
-    closeMobileDetails();
+    closeEntityDetails();
+  };
+
+  const handleCustomerDetailsSheetOpenChange = (open: boolean) => {
+    if (open) {
+      handleDetailsSheetOpenChange(true);
+      return;
+    }
+
+    closeCustomerDetails();
   };
 
   const shouldShowCustomerDetails = selectedCustomerId !== null;
@@ -195,7 +174,7 @@ export const CustomersPage = () => {
       <CustomerToolbar
         query={query}
         onQueryChange={setQuery}
-        onCreateClick={handleCreateClick}
+        onCreateClick={openCreateModal}
       />
 
       <MasterDetailLayout
@@ -207,7 +186,7 @@ export const CustomersPage = () => {
             <CustomerList
               customers={clients}
               selectedCustomerId={selectedCustomerId}
-              onSelect={handleSelectCustomer}
+              onSelect={openEntityDetails}
               totalCount={totalClients}
               hasNextPage={clientsQuery.hasNextPage ?? false}
               isFetchingNextPage={clientsQuery.isFetchingNextPage}
@@ -221,8 +200,8 @@ export const CustomersPage = () => {
           <CustomerDetails
             customer={selectedCustomer}
             isLoading={isInitialLoading}
-            onEditClick={handleEditClick}
-            onDeleteClick={handleDeleteClick}
+            onEditClick={openEditModal}
+            onDeleteClick={openDeleteDialog}
             onCloseClick={closeCustomerDetails}
           />
         }
@@ -232,14 +211,7 @@ export const CustomersPage = () => {
         open={
           !isDesktopDetailsLayout && isMobileDetailsOpen && !!selectedCustomerId
         }
-        onOpenChange={(open) => {
-          if (open) {
-            setIsMobileDetailsOpen(true);
-            return;
-          }
-
-          closeCustomerDetails();
-        }}
+        onOpenChange={handleCustomerDetailsSheetOpenChange}
         eyebrow="Szczegoly klienta"
         title={selectedCustomer?.full_name ?? 'Wybrany klient'}
         closeLabel="Zamknij szczegoly klienta"
@@ -247,15 +219,15 @@ export const CustomersPage = () => {
         <CustomerDetails
           customer={selectedCustomer}
           isLoading={isInitialLoading}
-          onEditClick={handleEditClick}
-          onDeleteClick={handleDeleteClick}
+          onEditClick={openEditModal}
+          onDeleteClick={openDeleteDialog}
           variant="sheet"
         />
       </MobileDetailSheet>
 
       <CustomerModal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={closeModal}
         onSubmit={handleModalSubmit}
         initialData={
           modalMode === 'edit'
@@ -269,7 +241,7 @@ export const CustomersPage = () => {
 
       {isDeleteDialogOpen ? (
         <ConfirmDialog
-          onCancel={() => setIsDeleteDialogOpen(false)}
+          onCancel={closeDeleteDialog}
           onConfirm={() => {
             void confirmDelete();
           }}
