@@ -4,7 +4,11 @@ type SectionCardProps = {
   items: string[];
 };
 
-export const SectionCard = ({ title, description, items }: SectionCardProps) => {
+export const SectionCard = ({
+  title,
+  description,
+  items,
+}: SectionCardProps) => {
   return (
     <article className="rounded-3xl border border-white/10 bg-white/6 p-4 shadow-lg sm:rounded-4xl sm:p-6 md:p-7">
       <h3 className="text-2xl font-semibold tracking-[-0.04em] text-white sm:text-3xl">

@@ -16,7 +16,10 @@ const getJobsLabel = (count: number) => {
   return 'zleceń dziś';
 };
 
-export const LiveQueueSection = ({ queue, isLoading }: LiveQueueSectionProps) => {
+export const LiveQueueSection = ({
+  queue,
+  isLoading,
+}: LiveQueueSectionProps) => {
   const navigate = useNavigate();
   const jobs = queue ?? [];
   const todayDate = formatShortDate(getTodayDateString());

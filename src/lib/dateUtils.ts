@@ -30,7 +30,10 @@ export const shiftDateByDays = (dateString: string, days: number): string => {
   return formatDateForInput(nextDate);
 };
 
-export const shiftDateByMonths = (dateString: string, months: number): string => {
+export const shiftDateByMonths = (
+  dateString: string,
+  months: number,
+): string => {
   const nextDate = parseInputDate(dateString);
   nextDate.setMonth(nextDate.getMonth() + months);
   return formatDateForInput(nextDate);
@@ -95,7 +98,10 @@ export const getMonthMatrix = (dateString: string): string[][] => {
   );
 };
 
-export const isSameMonth = (leftDateString: string, rightDateString: string) => {
+export const isSameMonth = (
+  leftDateString: string,
+  rightDateString: string,
+) => {
   const leftDate = parseInputDate(leftDateString);
   const rightDate = parseInputDate(rightDateString);
 

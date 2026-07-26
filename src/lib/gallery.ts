@@ -36,7 +36,9 @@ export const galleryKeys = {
   detail: (id: string) => [...galleryKeys.details(), id] as const,
 };
 
-export const getGalleryImages = async (): Promise<GalleryImageWithRelations[]> => {
+export const getGalleryImages = async (): Promise<
+  GalleryImageWithRelations[]
+> => {
   const { data, error } = await supabase
     .from('gallery_images')
     .select(
