@@ -12,15 +12,15 @@ type SidebarContentProps = {
 
 const appLabel = 'All Time Detailing';
 
-export function Sidebar() {
+export const Sidebar = () => {
   return (
     <aside className="hidden xl:flex xl:flex-col">
       <SidebarCard />
     </aside>
   );
-}
+};
 
-export function MobileSidebar() {
+export const MobileSidebar = () => {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const openBookingModal = useOpenGlobalBookingModal();
@@ -100,9 +100,9 @@ export function MobileSidebar() {
       </div>
     </Dialog.Root>
   );
-}
+};
 
-function SidebarCard({
+const SidebarCard = ({
   className = '',
   onNavigate,
   closeButton,
@@ -112,7 +112,7 @@ function SidebarCard({
   onNavigate?: () => void;
   closeButton?: ReactNode;
   headerAction?: ReactNode;
-}) {
+}) => {
   return (
     <div
       className={`flex flex-col overflow-y-auto rounded-4xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.04))] p-5 shadow-[0_30px_120px_rgba(0,0,0,0.35)] backdrop-blur-2xl lg:p-6 ${className}`.trim()}
@@ -138,9 +138,9 @@ function SidebarCard({
       </nav>
     </div>
   );
-}
+};
 
-function SidebarContent({ onNavigate }: SidebarContentProps) {
+const SidebarContent = ({ onNavigate }: SidebarContentProps) => {
   return (
     <>
       {navigationItems.map((item) => (
@@ -163,12 +163,12 @@ function SidebarContent({ onNavigate }: SidebarContentProps) {
       ))}
     </>
   );
-}
+};
 
-function getCurrentNavigationItem(pathname: string) {
+const getCurrentNavigationItem = (pathname: string) => {
   return (
     navigationItems.find((item) =>
       item.to === '/' ? pathname === '/' : pathname.startsWith(item.to),
     ) ?? navigationItems[0]
   );
-}
+};

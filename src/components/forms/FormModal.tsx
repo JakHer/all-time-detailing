@@ -22,7 +22,7 @@ type FormModalProps = {
   bodyClassName?: string;
 };
 
-export function FormModal({
+export const FormModal = ({
   open,
   onClose,
   onSubmit,
@@ -33,7 +33,7 @@ export function FormModal({
   children,
   footer,
   bodyClassName = '',
-}: FormModalProps) {
+}: FormModalProps) => {
   return (
     <Dialog.Root
       open={open}
@@ -80,4 +80,4 @@ export function FormModal({
       </Dialog.Portal>
     </Dialog.Root>
   );
-}
+};

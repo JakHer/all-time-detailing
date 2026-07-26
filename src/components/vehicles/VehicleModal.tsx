@@ -40,14 +40,14 @@ type VehicleModalProps = {
   title: string;
 };
 
-export function VehicleModal({
+export const VehicleModal = ({
   isOpen,
   onClose,
   onSubmit,
   initialData,
   clients,
   title,
-}: VehicleModalProps) {
+}: VehicleModalProps) => {
   const {
     register,
     handleSubmit,
@@ -215,4 +215,4 @@ export function VehicleModal({
       </section>
     </FormModal>
   );
-}
+};

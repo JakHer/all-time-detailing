@@ -3,7 +3,7 @@ import { isSupabaseConfigured, supabase } from '../../lib/supabase';
 
 type ConnectionState = 'checking' | 'ready' | 'misconfigured' | 'error';
 
-export function SupabaseStatusCard() {
+export const SupabaseStatusCard = () => {
   const [connectionState, setConnectionState] = useState<ConnectionState>(
     isSupabaseConfigured ? 'checking' : 'misconfigured',
   );
@@ -15,7 +15,7 @@ export function SupabaseStatusCard() {
 
     let isMounted = true;
 
-    async function checkConnection() {
+    const checkConnection = async () => {
       const { error } = await supabase.auth.getSession();
 
       if (!isMounted) {
@@ -28,7 +28,7 @@ export function SupabaseStatusCard() {
       }
 
       setConnectionState('ready');
-    }
+    };
 
     void checkConnection();
 
@@ -68,9 +68,9 @@ export function SupabaseStatusCard() {
       </div>
     </article>
   );
-}
+};
 
-function getContent(connectionState: ConnectionState) {
+const getContent = (connectionState: ConnectionState) => {
   switch (connectionState) {
     case 'ready':
       return {
@@ -106,4 +106,4 @@ function getContent(connectionState: ConnectionState) {
         tone: 'border-sky-300/20 bg-sky-300/12 text-sky-100',
       };
   }
-}
+};

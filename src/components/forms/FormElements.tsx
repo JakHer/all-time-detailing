@@ -9,7 +9,7 @@ type SectionTitleProps = {
   title: string;
 };
 
-export function SectionTitle({ icon: Icon, title }: SectionTitleProps) {
+export const SectionTitle = ({ icon: Icon, title }: SectionTitleProps) => {
   return (
     <div className="flex items-center gap-2.5">
       <Icon className="h-4 w-4 text-amber-400" />
@@ -18,7 +18,7 @@ export function SectionTitle({ icon: Icon, title }: SectionTitleProps) {
       </h3>
     </div>
   );
-}
+};
 
 type FieldProps = {
   label: string;
@@ -26,7 +26,7 @@ type FieldProps = {
   error?: string;
 };
 
-export function Field({ label, children, error }: FieldProps) {
+export const Field = ({ label, children, error }: FieldProps) => {
   return (
     <label className="block">
       <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-widest text-stone-500 ml-1">
@@ -40,4 +40,4 @@ export function Field({ label, children, error }: FieldProps) {
       )}
     </label>
   );
-}
+};

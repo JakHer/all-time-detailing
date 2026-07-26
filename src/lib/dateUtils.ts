@@ -2,58 +2,61 @@
  * Centralized date helpers for the application.
  */
 
-export function getTodayDateString(): string {
+export const getTodayDateString = (): string => {
   return formatDateForInput(new Date());
-}
+};
 
-export function formatDateForInput(value: Date): string {
+export const formatDateForInput = (value: Date): string => {
   const year = value.getFullYear();
   const month = String(value.getMonth() + 1).padStart(2, '0');
   const day = String(value.getDate()).padStart(2, '0');
 
   return `${year}-${month}-${day}`;
-}
+};
 
-export function formatShortDate(dateString: string): string {
+export const formatShortDate = (dateString: string): string => {
   const parts = dateString.split('-');
   return `${parts[2]}.${parts[1]}`;
-}
+};
 
-export function parseInputDate(dateString: string): Date {
+export const parseInputDate = (dateString: string): Date => {
   const [year, month, day] = dateString.split('-').map(Number);
   return new Date(year, month - 1, day, 12, 0, 0, 0);
-}
+};
 
-export function shiftDateByDays(dateString: string, days: number): string {
+export const shiftDateByDays = (dateString: string, days: number): string => {
   const nextDate = parseInputDate(dateString);
   nextDate.setDate(nextDate.getDate() + days);
   return formatDateForInput(nextDate);
-}
+};
 
-export function shiftDateByMonths(dateString: string, months: number): string {
+export const shiftDateByMonths = (
+  dateString: string,
+  months: number,
+): string => {
   const nextDate = parseInputDate(dateString);
   nextDate.setMonth(nextDate.getMonth() + months);
   return formatDateForInput(nextDate);
-}
+};
 
-export function getStartOfWeek(dateString: string): string {
+export const getStartOfWeek = (dateString: string): string => {
   const date = parseInputDate(dateString);
   const day = date.getDay();
   const diff = day === 0 ? -6 : 1 - day;
   date.setDate(date.getDate() + diff);
   return formatDateForInput(date);
-}
+};
 
-export function getWeekDateStrings(dateString: string): string[] {
+export const getWeekDateStrings = (dateString: string): string[] => {
   const weekStart = parseInputDate(getStartOfWeek(dateString));
   return Array.from({ length: 7 }, (_, index) => {
     const nextDate = new Date(weekStart);
     nextDate.setDate(weekStart.getDate() + index);
     return formatDateForInput(nextDate);
   });
-}
+};
 
-export function getMonthMatrix(dateString: string): string[][] {
+export const getMonthMatrix = (dateString: string): string[][] => {
   const anchorDate = parseInputDate(dateString);
   const monthStart = new Date(
     anchorDate.getFullYear(),
@@ -93,9 +96,12 @@ export function getMonthMatrix(dateString: string): string[][] {
       return formatDateForInput(nextDate);
     }),
   );
-}
+};
 
-export function isSameMonth(leftDateString: string, rightDateString: string) {
+export const isSameMonth = (
+  leftDateString: string,
+  rightDateString: string,
+) => {
   const leftDate = parseInputDate(leftDateString);
   const rightDate = parseInputDate(rightDateString);
 
@@ -103,29 +109,29 @@ export function isSameMonth(leftDateString: string, rightDateString: string) {
     leftDate.getFullYear() === rightDate.getFullYear() &&
     leftDate.getMonth() === rightDate.getMonth()
   );
-}
+};
 
-export function formatWeekdayLabel(
+export const formatWeekdayLabel = (
   dateString: string,
   options: Intl.DateTimeFormatOptions = {
     weekday: 'short',
     day: '2-digit',
     month: '2-digit',
   },
-) {
+) => {
   return new Intl.DateTimeFormat('pl-PL', options).format(
     parseInputDate(dateString),
   );
-}
+};
 
-export function formatMonthLabel(dateString: string) {
+export const formatMonthLabel = (dateString: string) => {
   return new Intl.DateTimeFormat('pl-PL', {
     month: 'long',
     year: 'numeric',
   }).format(parseInputDate(dateString));
-}
+};
 
-export function getStartAndEndOfDay(dateString: string) {
+export const getStartAndEndOfDay = (dateString: string) => {
   const [year, month, day] = dateString.split('-').map(Number);
   const start = new Date(year, month - 1, day, 0, 0, 0, 0);
   const end = new Date(year, month - 1, day, 23, 59, 59, 999);
@@ -134,4 +140,4 @@ export function getStartAndEndOfDay(dateString: string) {
     start: start.toISOString(),
     end: end.toISOString(),
   };
-}
+};

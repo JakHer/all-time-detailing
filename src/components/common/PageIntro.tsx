@@ -23,13 +23,13 @@ type ParsedMetricValue = {
   hasNumericParts: boolean;
 };
 
-export function PageIntro({
+export const PageIntro = ({
   eyebrow,
   title,
   description,
   metrics = [],
   action,
-}: PageIntroProps) {
+}: PageIntroProps) => {
   return (
     <section className="w-full max-w-full overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.11),rgba(255,255,255,0.03)_45%,rgba(214,158,46,0.12)_100%)] p-4 shadow-[0_30px_120px_rgba(0,0,0,0.35)] sm:p-5 md:min-h-80 md:rounded-[36px] md:p-8 xl:min-h-68 xl:p-10">
       <div className="grid gap-5 sm:gap-6 xl:h-full xl:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] xl:items-start xl:gap-8">
@@ -73,9 +73,9 @@ export function PageIntro({
       </div>
     </section>
   );
-}
+};
 
-function AnimatedMetricValue({ value }: { value: string }) {
+const AnimatedMetricValue = ({ value }: { value: string }) => {
   const parsedValue = useMemo(() => parseMetricValue(value), [value]);
   const [progress, setProgress] = useState(parsedValue.hasNumericParts ? 0 : 1);
 
@@ -99,7 +99,7 @@ function AnimatedMetricValue({ value }: { value: string }) {
     const start = performance.now();
     let frameId = 0;
 
-    function tick(now: number) {
+    const tick = (now: number) => {
       const elapsed = now - start;
       const nextProgress = Math.min(elapsed / duration, 1);
       const easedProgress = 1 - Math.pow(1 - nextProgress, 3);
@@ -109,7 +109,7 @@ function AnimatedMetricValue({ value }: { value: string }) {
       if (nextProgress < 1) {
         frameId = window.requestAnimationFrame(tick);
       }
-    }
+    };
 
     frameId = window.requestAnimationFrame(tick);
 
@@ -131,9 +131,9 @@ function AnimatedMetricValue({ value }: { value: string }) {
       return formatAnimatedNumber(part.numericValue * progress, part.decimals);
     })
     .join('');
-}
+};
 
-function parseMetricValue(value: string): ParsedMetricValue {
+const parseMetricValue = (value: string): ParsedMetricValue => {
   const numberPattern = /\d(?:[\d\s,.]*\d)?|\d/g;
   const parts: ParsedMetricValue['parts'] = [];
   let currentIndex = 0;
@@ -178,11 +178,11 @@ function parseMetricValue(value: string): ParsedMetricValue {
     parts,
     hasNumericParts: parts.some((part) => part.type === 'number'),
   };
-}
+};
 
-function formatAnimatedNumber(value: number, decimals: number) {
+const formatAnimatedNumber = (value: number, decimals: number) => {
   return new Intl.NumberFormat('pl-PL', {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   }).format(value);
-}
+};

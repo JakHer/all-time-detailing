@@ -36,7 +36,7 @@ const secondaryActions = [
   },
 ] as const;
 
-export function DashboardHero() {
+export const DashboardHero = () => {
   const navigate = useNavigate();
   const openBookingModal = useOpenGlobalBookingModal();
 
@@ -95,4 +95,4 @@ export function DashboardHero() {
       </div>
     </section>
   );
-}
+};

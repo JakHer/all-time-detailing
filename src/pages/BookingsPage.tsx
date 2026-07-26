@@ -29,7 +29,7 @@ import { useBookingMutations } from './useBookingMutations';
 type ModalMode = 'create' | 'edit' | null;
 type NewBookingPayload = Omit<Booking, 'id'>;
 
-export function BookingsPage() {
+export const BookingsPage = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const today = getTodayDateString();
@@ -208,11 +208,11 @@ export function BookingsPage() {
     calendarView === 'day' && selectedBooking !== null;
   const metrics = getBookingMetrics(visibleBookings, calendarView);
 
-  function handleSaveBooking(payload: Booking | NewBookingPayload) {
+  const handleSaveBooking = (payload: Booking | NewBookingPayload) => {
     saveBookingMutation.mutate(payload);
-  }
+  };
 
-  function handleCancelBooking() {
+  const handleCancelBooking = () => {
     if (!selectedBooking || selectedBooking.status === 'Anulowana') {
       return;
     }
@@ -239,21 +239,21 @@ export function BookingsPage() {
         },
       },
     );
-  }
+  };
 
-  function openDeleteConfirm() {
+  const openDeleteConfirm = () => {
     if (!selectedBooking) {
       return;
     }
 
     setIsDeleteConfirmOpen(true);
-  }
+  };
 
-  function closeDeleteConfirm() {
+  const closeDeleteConfirm = () => {
     setIsDeleteConfirmOpen(false);
-  }
+  };
 
-  function handleDeleteBooking() {
+  const handleDeleteBooking = () => {
     if (!selectedBooking) {
       return;
     }
@@ -280,21 +280,21 @@ export function BookingsPage() {
         },
       },
     );
-  }
+  };
 
-  function handleQueryChange(value: string) {
+  const handleQueryChange = (value: string) => {
     setQuery(value);
-  }
+  };
 
-  function handleSelectedDateChange(value: string) {
+  const handleSelectedDateChange = (value: string) => {
     if (!value) {
       return;
     }
 
     setSelectedDate(value);
-  }
+  };
 
-  function shiftSelectedPeriod(direction: -1 | 1) {
+  const shiftSelectedPeriod = (direction: -1 | 1) => {
     setSelectedDate((current) => {
       if (calendarView === 'month') {
         return shiftDateByMonths(current, direction);
@@ -306,26 +306,26 @@ export function BookingsPage() {
 
       return shiftDateByDays(current, direction);
     });
-  }
+  };
 
-  function openCreateModal() {
+  const openCreateModal = () => {
     setModalMode('create');
-  }
+  };
 
-  function openEditModal() {
+  const openEditModal = () => {
     if (!selectedBooking) {
       return;
     }
 
     closeMobileDetails();
     setModalMode('edit');
-  }
+  };
 
-  function closeModal() {
+  const closeModal = () => {
     setModalMode(null);
-  }
+  };
 
-  function closeBookingDetails() {
+  const closeBookingDetails = () => {
     if (returnTo) {
       navigate(returnTo);
       return;
@@ -333,9 +333,9 @@ export function BookingsPage() {
 
     setSelectedBookingId(null);
     closeMobileDetails();
-  }
+  };
 
-  function handleSelectBooking(bookingId: string) {
+  const handleSelectBooking = (bookingId: string) => {
     const nextBooking = bookings.find((booking) => booking.id === bookingId);
 
     setSelectedBookingId(bookingId);
@@ -347,13 +347,13 @@ export function BookingsPage() {
 
     openDetailsForCurrentLayout();
     scrollPageToTop();
-  }
+  };
 
-  function handleSelectCalendarDate(dateString: string) {
+  const handleSelectCalendarDate = (dateString: string) => {
     setSelectedDate(dateString);
     setCalendarView('day');
     scrollPageToTop();
-  }
+  };
 
   return (
     <BookingsPageView
@@ -400,4 +400,4 @@ export function BookingsPage() {
       onDeleteConfirm={handleDeleteBooking}
     />
   );
-}
+};

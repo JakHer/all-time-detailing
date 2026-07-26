@@ -36,7 +36,9 @@ export const galleryKeys = {
   detail: (id: string) => [...galleryKeys.details(), id] as const,
 };
 
-export async function getGalleryImages(): Promise<GalleryImageWithRelations[]> {
+export const getGalleryImages = async (): Promise<
+  GalleryImageWithRelations[]
+> => {
   const { data, error } = await supabase
     .from('gallery_images')
     .select(
@@ -67,16 +69,16 @@ export async function getGalleryImages(): Promise<GalleryImageWithRelations[]> {
   }
 
   return (data ?? []) as unknown as GalleryImageWithRelations[];
-}
+};
 
-export async function uploadGalleryImage(
+export const uploadGalleryImage = async (
   file: File,
   metadata: {
     booking_id?: string | null;
     vehicle_id?: string | null;
     type: GalleryImage['type'];
   },
-): Promise<GalleryImage> {
+): Promise<GalleryImage> => {
   const fileExt = file.name.split('.').pop();
   const fileName = `${Math.random().toString(36).substring(2)}.${fileExt}`;
   const filePath = `${fileName}`;
@@ -111,12 +113,12 @@ export async function uploadGalleryImage(
   }
 
   return data;
-}
+};
 
-export async function deleteGalleryImage(
+export const deleteGalleryImage = async (
   id: string,
   storagePath: string,
-): Promise<void> {
+): Promise<void> => {
   const { error: storageError } = await supabase.storage
     .from('gallery')
     .remove([storagePath]);
@@ -133,16 +135,16 @@ export async function deleteGalleryImage(
   if (dbError) {
     throw dbError;
   }
-}
+};
 
-export function useGalleryImages() {
+export const useGalleryImages = () => {
   return useQuery({
     queryKey: galleryKeys.lists(),
     queryFn: getGalleryImages,
   });
-}
+};
 
-export function useUploadGalleryImage() {
+export const useUploadGalleryImage = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -161,9 +163,9 @@ export function useUploadGalleryImage() {
       queryClient.invalidateQueries({ queryKey: galleryKeys.all });
     },
   });
-}
+};
 
-export function useDeleteGalleryImage() {
+export const useDeleteGalleryImage = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -173,9 +175,9 @@ export function useDeleteGalleryImage() {
       queryClient.invalidateQueries({ queryKey: galleryKeys.all });
     },
   });
-}
+};
 
-export function useUpdateGalleryImage() {
+export const useUpdateGalleryImage = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -234,4 +236,4 @@ export function useUpdateGalleryImage() {
       queryClient.invalidateQueries({ queryKey: ['vehicles'] });
     },
   });
-}
+};

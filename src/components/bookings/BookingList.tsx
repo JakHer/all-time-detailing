@@ -9,11 +9,11 @@ type BookingListProps = {
   onSelect: (bookingId: string) => void;
 };
 
-export function BookingList({
+export const BookingList = ({
   bookings,
   selectedBookingId,
   onSelect,
-}: BookingListProps) {
+}: BookingListProps) => {
   return (
     <article className={surfaceStyles.entityList}>
       <div className={layoutStyles.listHeaderDesktop}>
@@ -97,9 +97,9 @@ export function BookingList({
       </div>
     </article>
   );
-}
+};
 
-function getStatusDotClassName(status: Booking['status']) {
+const getStatusDotClassName = (status: Booking['status']) => {
   switch (status) {
     case 'Nowa':
       return 'bg-sky-300';
@@ -114,4 +114,4 @@ function getStatusDotClassName(status: Booking['status']) {
     default:
       return 'bg-stone-400';
   }
-}
+};

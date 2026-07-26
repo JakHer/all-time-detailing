@@ -12,7 +12,7 @@ type SelectableListItemProps = {
   desktopTrailing: ReactNode;
 };
 
-export function SelectableListItem({
+export const SelectableListItem = ({
   onClick,
   isActive,
   mobileLeading,
@@ -21,7 +21,7 @@ export function SelectableListItem({
   desktopLeading,
   desktopBody,
   desktopTrailing,
-}: SelectableListItemProps) {
+}: SelectableListItemProps) => {
   const buttonClassName = isActive
     ? selectableItemStyles.active
     : selectableItemStyles.inactive;
@@ -49,4 +49,4 @@ export function SelectableListItem({
       </button>
     </>
   );
-}
+};

@@ -24,7 +24,7 @@ import {
   type NewClient,
 } from '../lib/clients';
 
-export function CustomersPage() {
+export const CustomersPage = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const {
@@ -98,12 +98,12 @@ export function CustomersPage() {
     [metricsData, totalClients],
   );
 
-  function handleCreateClick() {
+  const handleCreateClick = () => {
     setModalMode('create');
     setIsModalOpen(true);
-  }
+  };
 
-  function handleEditClick() {
+  const handleEditClick = () => {
     if (!selectedCustomerId) {
       return;
     }
@@ -111,17 +111,17 @@ export function CustomersPage() {
     closeMobileDetails();
     setModalMode('edit');
     setIsModalOpen(true);
-  }
+  };
 
-  function handleDeleteClick() {
+  const handleDeleteClick = () => {
     if (!selectedCustomerId) {
       return;
     }
 
     setIsDeleteDialogOpen(true);
-  }
+  };
 
-  async function handleModalSubmit(data: NewClient) {
+  const handleModalSubmit = async (data: NewClient) => {
     try {
       if (modalMode === 'edit' && selectedCustomerId) {
         await updateMutation.mutateAsync({ ...data, id: selectedCustomerId });
@@ -136,9 +136,9 @@ export function CustomersPage() {
     } catch {
       toast.error('Wystapil blad podczas zapisywania klienta');
     }
-  }
+  };
 
-  async function confirmDelete() {
+  const confirmDelete = async () => {
     if (!selectedCustomerId) {
       return;
     }
@@ -154,15 +154,15 @@ export function CustomersPage() {
         'Nie mozna usunac klienta, poniewaz prawdopodobnie ma przypisane rezerwacje.',
       );
     }
-  }
+  };
 
-  function handleSelectCustomer(id: string) {
+  const handleSelectCustomer = (id: string) => {
     setSelectedCustomerId(id);
     openDetailsForCurrentLayout();
     scrollPageToTop();
-  }
+  };
 
-  function closeCustomerDetails() {
+  const closeCustomerDetails = () => {
     if (returnTo) {
       navigate(returnTo);
       return;
@@ -170,7 +170,7 @@ export function CustomersPage() {
 
     setSelectedCustomerId(null);
     closeMobileDetails();
-  }
+  };
 
   const shouldShowCustomerDetails = selectedCustomerId !== null;
 
@@ -281,11 +281,11 @@ export function CustomersPage() {
       ) : null}
     </div>
   );
-}
+};
 
-function formatCurrency(value: number) {
+const formatCurrency = (value: number) => {
   return `${new Intl.NumberFormat('pl-PL', {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(value)} zl`;
-}
+};

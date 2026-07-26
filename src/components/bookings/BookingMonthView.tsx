@@ -13,11 +13,11 @@ type BookingMonthViewProps = {
   onDaySelect: (dateString: string) => void;
 };
 
-export function BookingMonthView({
+export const BookingMonthView = ({
   bookings,
   selectedDate,
   onDaySelect,
-}: BookingMonthViewProps) {
+}: BookingMonthViewProps) => {
   const today = getTodayDateString();
   const monthMatrix = getMonthMatrix(selectedDate);
 
@@ -108,9 +108,9 @@ export function BookingMonthView({
       </div>
     </article>
   );
-}
+};
 
-function getDayLoadClassName(count: number, isSelected = false) {
+const getDayLoadClassName = (count: number, isSelected = false) => {
   if (count === 0) {
     return isSelected
       ? 'bg-black/18 text-black/65'
@@ -122,17 +122,17 @@ function getDayLoadClassName(count: number, isSelected = false) {
   }
 
   return 'bg-emerald-300/16 text-emerald-100';
-}
+};
 
-function getMobileMonthDotClassName(count: number) {
+const getMobileMonthDotClassName = (count: number) => {
   if (count >= 4) {
     return 'bg-rose-300/90';
   }
 
   return 'bg-emerald-300/90';
-}
+};
 
-function getMobileWeekdayLabel(day: string) {
+const getMobileWeekdayLabel = (day: string) => {
   switch (day) {
     case 'Pon':
       return 'Pn';
@@ -151,4 +151,4 @@ function getMobileWeekdayLabel(day: string) {
     default:
       return day;
   }
-}
+};

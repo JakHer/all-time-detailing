@@ -9,7 +9,7 @@ import { SearchField } from '../components/primitives/SearchField';
 import { ToolbarPanel } from '../components/layout/ToolbarPanel';
 import { useGalleryImages } from '../lib/gallery';
 
-export function GalleryPage() {
+export const GalleryPage = () => {
   const [query, setQuery] = useState('');
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   const { data: images = [] } = useGalleryImages();
@@ -74,4 +74,4 @@ export function GalleryPage() {
       />
     </div>
   );
-}
+};

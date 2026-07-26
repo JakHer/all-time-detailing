@@ -9,14 +9,14 @@ type SearchFieldProps = {
   compact?: boolean;
 };
 
-export function SearchField({
+export const SearchField = ({
   value,
   onChange,
   placeholder,
   className = '',
   inputClassName = '',
   compact = false,
-}: SearchFieldProps) {
+}: SearchFieldProps) => {
   return (
     <div
       className={`flex max-w-full flex-1 items-center gap-3 overflow-hidden rounded-2xl border border-white/10 bg-black/20 px-4 ${
@@ -34,4 +34,4 @@ export function SearchField({
       />
     </div>
   );
-}
+};

@@ -4,11 +4,11 @@ type MobilePageHeaderProps = {
   chips?: string[];
 };
 
-export function MobilePageHeader({
+export const MobilePageHeader = ({
   eyebrow,
   title,
   chips = [],
-}: MobilePageHeaderProps) {
+}: MobilePageHeaderProps) => {
   return (
     <header className="rounded-3xl border border-white/10 bg-white/4 p-3 shadow-lg sm:hidden">
       <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-200/60">
@@ -31,4 +31,4 @@ export function MobilePageHeader({
       ) : null}
     </header>
   );
-}
+};

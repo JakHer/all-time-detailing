@@ -11,7 +11,7 @@ type ActionButtonProps = {
   className?: string;
 };
 
-export function ActionButton({
+export const ActionButton = ({
   children,
   icon: Icon,
   variant = 'amber',
@@ -19,7 +19,7 @@ export function ActionButton({
   type = 'button',
   disabled = false,
   className = '',
-}: ActionButtonProps) {
+}: ActionButtonProps) => {
   const baseClassName =
     'inline-flex h-12 items-center justify-center gap-2 rounded-2xl px-5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50';
 
@@ -39,4 +39,4 @@ export function ActionButton({
       <span>{children}</span>
     </button>
   );
-}
+};

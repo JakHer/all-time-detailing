@@ -8,13 +8,13 @@ type DetailActionIconButtonProps = {
   tone?: 'default' | 'warning' | 'danger';
 };
 
-export function DetailActionIconButton({
+export const DetailActionIconButton = ({
   children,
   label,
   onClick,
   disabled = false,
   tone = 'default',
-}: DetailActionIconButtonProps) {
+}: DetailActionIconButtonProps) => {
   const toneClasses =
     tone === 'danger'
       ? 'border-rose-300/20 bg-rose-300/12 text-rose-50 hover:border-rose-300/30 hover:bg-rose-300/18'
@@ -34,4 +34,4 @@ export function DetailActionIconButton({
       {children}
     </button>
   );
-}
+};

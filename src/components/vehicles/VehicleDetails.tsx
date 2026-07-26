@@ -25,14 +25,14 @@ type VehicleDetailsProps = {
   variant?: 'card' | 'sheet';
 };
 
-export function VehicleDetails({
+export const VehicleDetails = ({
   vehicle,
   isLoading = false,
   onEditClick,
   onDeleteClick,
   onCloseClick,
   variant = 'card',
-}: VehicleDetailsProps) {
+}: VehicleDetailsProps) => {
   const navigate = useNavigate();
   const isSheet = variant === 'sheet';
 
@@ -205,15 +205,15 @@ export function VehicleDetails({
       </CollapsibleDetailSection>
     </DetailPanel>
   );
-}
+};
 
-function getBookingLabel(count: number) {
+const getBookingLabel = (count: number) => {
   if (count === 1) return 'wizyta';
   if (count >= 2 && count <= 4) return 'wizyty';
   return 'wizyt';
-}
+};
 
-function getColorPreviewClassName(color: string | null) {
+const getColorPreviewClassName = (color: string | null) => {
   const value = (color ?? '').trim().toLowerCase();
 
   if (value.includes('czarn'))
@@ -237,15 +237,15 @@ function getColorPreviewClassName(color: string | null) {
   if (value.includes('pomaran')) return 'bg-orange-500';
 
   return 'bg-stone-500';
-}
+};
 
-function formatBookingDate(value: string) {
+const formatBookingDate = (value: string) => {
   return new Date(value).toLocaleDateString('pl-PL');
-}
+};
 
-function formatBookingTime(value: string) {
+const formatBookingTime = (value: string) => {
   return new Date(value).toLocaleTimeString('pl-PL', {
     hour: '2-digit',
     minute: '2-digit',
   });
-}
+};

@@ -24,7 +24,7 @@ import {
   type NewVehicle,
 } from '../lib/vehicles';
 
-export function VehiclesPage() {
+export const VehiclesPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const {
     isDesktopDetailsLayout,
@@ -98,12 +98,12 @@ export function VehiclesPage() {
     [metricsData, totalVehicles],
   );
 
-  function handleCreateClick() {
+  const handleCreateClick = () => {
     setModalMode('create');
     setIsModalOpen(true);
-  }
+  };
 
-  function handleEditClick() {
+  const handleEditClick = () => {
     if (!selectedVehicleId) {
       return;
     }
@@ -111,17 +111,17 @@ export function VehiclesPage() {
     closeMobileDetails();
     setModalMode('edit');
     setIsModalOpen(true);
-  }
+  };
 
-  function handleDeleteClick() {
+  const handleDeleteClick = () => {
     if (!selectedVehicleId) {
       return;
     }
 
     setIsDeleteDialogOpen(true);
-  }
+  };
 
-  async function handleModalSubmit(data: NewVehicle) {
+  const handleModalSubmit = async (data: NewVehicle) => {
     try {
       if (modalMode === 'edit' && selectedVehicleId) {
         await updateMutation.mutateAsync({ ...data, id: selectedVehicleId });
@@ -136,9 +136,9 @@ export function VehiclesPage() {
     } catch {
       toast.error('Wystąpił błąd podczas zapisywania pojazdu');
     }
-  }
+  };
 
-  async function confirmDelete() {
+  const confirmDelete = async () => {
     if (!selectedVehicleId) {
       return;
     }
@@ -154,18 +154,18 @@ export function VehiclesPage() {
         'Nie można usunąć pojazdu, ponieważ prawdopodobnie ma przypisane rezerwacje.',
       );
     }
-  }
+  };
 
-  function handleSelectVehicle(id: string) {
+  const handleSelectVehicle = (id: string) => {
     setSelectedVehicleId(id);
     openDetailsForCurrentLayout();
     scrollPageToTop();
-  }
+  };
 
-  function closeVehicleDetails() {
+  const closeVehicleDetails = () => {
     setSelectedVehicleId(null);
     closeMobileDetails();
-  }
+  };
 
   const shouldShowVehicleDetails = selectedVehicleId !== null;
 
@@ -268,4 +268,4 @@ export function VehiclesPage() {
       ) : null}
     </div>
   );
-}
+};

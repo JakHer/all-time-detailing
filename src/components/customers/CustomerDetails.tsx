@@ -26,14 +26,14 @@ type CustomerDetailsProps = {
   variant?: 'card' | 'sheet';
 };
 
-export function CustomerDetails({
+export const CustomerDetails = ({
   customer,
   isLoading = false,
   onEditClick,
   onDeleteClick,
   onCloseClick,
   variant = 'card',
-}: CustomerDetailsProps) {
+}: CustomerDetailsProps) => {
   const navigate = useNavigate();
   const isSheet = variant === 'sheet';
 
@@ -189,30 +189,30 @@ export function CustomerDetails({
       </CollapsibleDetailSection>
     </DetailPanel>
   );
-}
+};
 
-function getBookingLabel(count: number) {
+const getBookingLabel = (count: number) => {
   return count === 1 ? 'rezerwacja' : 'rezerwacji';
-}
+};
 
-function getVehicleLabel(count: number) {
+const getVehicleLabel = (count: number) => {
   if (count === 1) return 'pojazd';
   if (count >= 2 && count <= 4) return 'pojazdy';
   return 'pojazdow';
-}
+};
 
-function formatBookingDate(value: string) {
+const formatBookingDate = (value: string) => {
   return new Date(value).toLocaleDateString('pl-PL');
-}
+};
 
-function formatBookingTime(value: string) {
+const formatBookingTime = (value: string) => {
   return new Date(value).toLocaleTimeString('pl-PL', {
     hour: '2-digit',
     minute: '2-digit',
   });
-}
+};
 
-function formatPrice(value: number | string) {
+const formatPrice = (value: number | string) => {
   const amount = Number(value);
 
   if (!Number.isFinite(amount)) {
@@ -223,15 +223,15 @@ function formatPrice(value: number | string) {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(amount)} zl`;
-}
+};
 
-function formatCustomerBookingMeta(
+const formatCustomerBookingMeta = (
   booking: ClientWithRelations['bookings'][number],
-) {
+) => {
   const vehicleLabel = booking.vehicles
     ? `${booking.vehicles.make} ${booking.vehicles.model} (${booking.vehicles.registration})`
     : null;
   const priceLabel = booking.price ? formatPrice(booking.price) : null;
 
   return [vehicleLabel, priceLabel].filter(Boolean).join(' | ') || undefined;
-}
+};

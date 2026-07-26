@@ -11,11 +11,11 @@ type ImageCardProps = {
   onView: (image: GalleryImageWithRelations) => void;
 };
 
-export function ImageCard({ image, onView }: ImageCardProps) {
+export const ImageCard = ({ image, onView }: ImageCardProps) => {
   const deleteMutation = useDeleteGalleryImage();
   const updateMutation = useUpdateGalleryImage();
 
-  async function handleDelete(e: React.MouseEvent) {
+  const handleDelete = async (e: React.MouseEvent) => {
     e.stopPropagation();
     try {
       await deleteMutation.mutateAsync({
@@ -26,9 +26,9 @@ export function ImageCard({ image, onView }: ImageCardProps) {
     } catch {
       toast.error('Błąd podczas usuwania zdjęcia');
     }
-  }
+  };
 
-  async function toggleFeatured(e: React.MouseEvent) {
+  const toggleFeatured = async (e: React.MouseEvent) => {
     e.stopPropagation();
     try {
       await updateMutation.mutateAsync({
@@ -43,7 +43,7 @@ export function ImageCard({ image, onView }: ImageCardProps) {
     } catch {
       toast.error('Błąd podczas aktualizacji zdjęcia');
     }
-  }
+  };
 
   const vehicleName = image.vehicles
     ? `${image.vehicles.make} ${image.vehicles.model}`
@@ -133,4 +133,4 @@ export function ImageCard({ image, onView }: ImageCardProps) {
       </div>
     </div>
   );
-}
+};

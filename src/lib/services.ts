@@ -35,13 +35,13 @@ export const servicesKeys = {
 
 const SERVICES_PAGE_SIZE = 10;
 
-export async function getServicesPage({
+export const getServicesPage = async ({
   query = '',
   offset = 0,
 }: {
   query?: string;
   offset?: number;
-}): Promise<ServicesPage> {
+}): Promise<ServicesPage> => {
   let request = supabase
     .from('services')
     .select('*', { count: 'exact' })
@@ -78,9 +78,9 @@ export async function getServicesPage({
     totalCount,
     nextOffset,
   };
-}
+};
 
-export async function getService(id: string): Promise<Service> {
+export const getService = async (id: string): Promise<Service> => {
   const { data, error } = await supabase
     .from('services')
     .select('*')
@@ -92,9 +92,9 @@ export async function getService(id: string): Promise<Service> {
   }
 
   return data;
-}
+};
 
-export async function getServiceMetrics(): Promise<ServiceMetrics> {
+export const getServiceMetrics = async (): Promise<ServiceMetrics> => {
   const { data, error } = await supabase
     .from('services')
     .select('id, base_price, is_active');
@@ -114,9 +114,9 @@ export async function getServiceMetrics(): Promise<ServiceMetrics> {
     activeServices,
     averagePrice,
   };
-}
+};
 
-export function useServices(query: string) {
+export const useServices = (query: string) => {
   return useInfiniteQuery({
     queryKey: servicesKeys.list(query),
     queryFn: ({ pageParam }) =>
@@ -127,24 +127,24 @@ export function useServices(query: string) {
     initialPageParam: 0,
     getNextPageParam: (lastPage) => lastPage.nextOffset,
   });
-}
+};
 
-export function useService(id: string) {
+export const useService = (id: string) => {
   return useQuery({
     queryKey: servicesKeys.detail(id),
     queryFn: () => getService(id),
     enabled: !!id,
   });
-}
+};
 
-export function useServiceMetrics() {
+export const useServiceMetrics = () => {
   return useQuery({
     queryKey: servicesKeys.metrics(),
     queryFn: getServiceMetrics,
   });
-}
+};
 
-export function useCreateService() {
+export const useCreateService = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -162,9 +162,9 @@ export function useCreateService() {
       queryClient.invalidateQueries({ queryKey: servicesKeys.all });
     },
   });
-}
+};
 
-export function useUpdateService() {
+export const useUpdateService = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -184,9 +184,9 @@ export function useUpdateService() {
       queryClient.invalidateQueries({ queryKey: servicesKeys.detail(data.id) });
     },
   });
-}
+};
 
-export function useDeleteService() {
+export const useDeleteService = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -198,4 +198,4 @@ export function useDeleteService() {
       queryClient.invalidateQueries({ queryKey: servicesKeys.all });
     },
   });
-}
+};

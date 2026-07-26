@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-export function useOpenGlobalBookingModal() {
+export const useOpenGlobalBookingModal = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -18,4 +18,4 @@ export function useOpenGlobalBookingModal() {
       { replace: false },
     );
   }, [location.hash, location.pathname, location.search, navigate]);
-}
+};

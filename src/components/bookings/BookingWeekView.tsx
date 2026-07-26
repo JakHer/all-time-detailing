@@ -17,13 +17,13 @@ type BookingWeekViewProps = {
   onDaySelect: (dateString: string) => void;
 };
 
-export function BookingWeekView({
+export const BookingWeekView = ({
   bookings,
   selectedBookingId,
   selectedDate,
   onSelect,
   onDaySelect,
-}: BookingWeekViewProps) {
+}: BookingWeekViewProps) => {
   const today = getTodayDateString();
   const weekDates = getWeekDateStrings(selectedDate);
   const bookingsByDate = weekDates.map((dateString) => ({
@@ -246,9 +246,9 @@ export function BookingWeekView({
       </div>
     </article>
   );
-}
+};
 
-function getCountBadgeClassName(count: number) {
+const getCountBadgeClassName = (count: number) => {
   if (count === 0) {
     return 'bg-white/6 text-stone-500';
   }
@@ -258,9 +258,9 @@ function getCountBadgeClassName(count: number) {
   }
 
   return 'bg-emerald-300/16 text-emerald-100';
-}
+};
 
-function getStatusDotClassName(status: Booking['status']) {
+const getStatusDotClassName = (status: Booking['status']) => {
   switch (status) {
     case 'Nowa':
       return 'bg-sky-300';
@@ -275,4 +275,4 @@ function getStatusDotClassName(status: Booking['status']) {
     default:
       return 'bg-stone-400';
   }
-}
+};

@@ -3,7 +3,7 @@ import { Toaster } from 'sonner';
 import { MobileSidebar, Sidebar } from './Sidebar';
 import { GlobalBookingModal } from '../components/bookings/GlobalBookingModal';
 
-export function AppShell() {
+export const AppShell = () => {
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#0b0c0d] text-stone-100">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(214,158,46,0.24),transparent_24%),radial-gradient(circle_at_85%_15%,rgba(255,255,255,0.09),transparent_18%),linear-gradient(135deg,#16120f_0%,#0d0f10_58%,#090909_100%)]" />
@@ -36,4 +36,4 @@ export function AppShell() {
       />
     </div>
   );
-}
+};
