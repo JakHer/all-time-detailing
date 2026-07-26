@@ -60,7 +60,7 @@ export const ServiceDetails = ({
       >
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-400">
               Szczegoly uslugi
             </p>
             {!service.is_active ? (

@@ -26,7 +26,7 @@ export const GalleryMobileVehicleDialog = ({
             <>
               <div className="flex items-center justify-between gap-3 border-b border-white/8 px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))]">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-400">
                     Biblioteka pojazdu
                   </p>
                   <p className="mt-1 truncate text-sm text-stone-400">

@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useOpenGlobalBookingModal } from '../../lib/useOpenGlobalBookingModal';
+import { SectionHeader } from '../common/SectionHeader';
 import { ActionButton } from '../primitives/ActionButton';
 
 const primaryAction = {
@@ -45,12 +46,10 @@ export const DashboardHero = () => {
       <div className="flex flex-col gap-4 sm:gap-6">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
           <div className="hidden sm:block">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
-              Szybkie akcje
-            </p>
-            <h3 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-white md:text-3xl">
-              Najczestsze skroty dla recepcji i zespolu
-            </h3>
+            <SectionHeader
+              eyebrow="Szybkie akcje"
+              title="Najczestsze skroty dla recepcji i zespolu"
+            />
           </div>
 
           <ActionButton

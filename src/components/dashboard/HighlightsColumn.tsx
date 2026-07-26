@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { actionCards } from '../../data/dashboard';
 import type { FeaturedService } from '../../lib/dashboard';
 import { useOpenGlobalBookingModal } from '../../lib/useOpenGlobalBookingModal';
+import { SectionHeader } from '../common/SectionHeader';
 import { Skeleton } from '../primitives/Skeleton';
 
 type HighlightsColumnProps = {
@@ -21,16 +22,12 @@ export const HighlightsColumn = ({
   return (
     <div className="grid gap-4">
       <article className="rounded-3xl border border-white/10 bg-[linear-gradient(180deg,rgba(214,158,46,0.14),rgba(255,255,255,0.04))] p-5 shadow-lg sm:rounded-4xl sm:p-7">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-200/60 sm:text-xs sm:text-amber-200">
-          Aktywne uslugi
-        </p>
-        <h3 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:mt-2 sm:text-3xl sm:tracking-[-0.04em]">
-          Katalog uslug
-        </h3>
-        <p className="mt-2 hidden text-sm leading-7 text-stone-300 sm:block sm:mt-3">
-          Szybki podglad aktywnych uslug, ktore recepcja moze od razu wybrac w
-          rezerwacji.
-        </p>
+        <SectionHeader
+          eyebrow="Aktywne uslugi"
+          title="Katalog uslug"
+          description="Szybki podglad aktywnych uslug, ktore recepcja moze od razu wybrac w rezerwacji."
+          descriptionClassName="hidden sm:block"
+        />
 
         <div className="mt-4 grid gap-2 sm:mt-6 sm:gap-3">
           {isLoading ? (
@@ -63,12 +60,10 @@ export const HighlightsColumn = ({
       </article>
 
       <article className="hidden rounded-4xl border border-white/10 bg-white/6 p-7 shadow-[0_30px_120px_rgba(0,0,0,0.35)] sm:block">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
-          Szybkie sekcje
-        </p>
-        <h3 className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-white">
-          Moduly, ktore sa juz gotowe do uzycia
-        </h3>
+        <SectionHeader
+          eyebrow="Szybkie sekcje"
+          title="Moduly, ktore sa juz gotowe do uzycia"
+        />
 
         <div className="mt-6 grid gap-3">
           {actionCards.map((card) => (

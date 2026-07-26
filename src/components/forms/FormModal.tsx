@@ -42,7 +42,7 @@ export const FormModal = ({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-80 bg-black/80 backdrop-blur-xl animate-in fade-in duration-300" />
         <Dialog.Content
-          className={`fixed inset-0 z-90 flex h-dvh flex-col overflow-hidden bg-[#0d0e10] outline-none animate-in fade-in duration-300 md:left-1/2 md:top-1/2 md:h-auto md:max-h-[92vh] md:w-[calc(100%-2rem)] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[40px] md:border md:border-white/10 md:shadow-[0_40px_120px_rgba(0,0,0,0.7)] md:zoom-in-95 ${sizeClassNames[size]}`.trim()}
+          className={`fixed inset-0 z-90 flex h-dvh flex-col overflow-hidden bg-[#0d0e10] outline-none animate-in fade-in duration-300 md:left-1/2 md:top-1/2 md:h-auto md:max-h-[92vh] md:w-[calc(100%-2rem)] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-2xl md:border md:border-white/10 md:shadow-[0_40px_120px_rgba(0,0,0,0.7)] md:zoom-in-95 ${sizeClassNames[size]}`.trim()}
         >
           <header className="flex shrink-0 items-center justify-between gap-4 border-b border-white/5 bg-white/2 px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))] md:px-8 md:py-5">
             <div className="flex min-w-0 items-center gap-4">

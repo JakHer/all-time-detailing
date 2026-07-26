@@ -42,7 +42,7 @@ export const MobileSidebar = () => {
             </Dialog.Trigger>
 
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-200/60">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">
                 Studio
               </p>
               <p className="truncate text-sm font-semibold text-white">
@@ -56,7 +56,7 @@ export const MobileSidebar = () => {
           <button
             type="button"
             onClick={openBookingModal}
-            className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-amber-400 text-black shadow-[0_20px_40px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform active:scale-95 sm:h-16 sm:w-16"
+            className="flex h-14 w-14 items-center justify-center rounded-xl border border-white/20 bg-amber-400 text-black shadow-[0_20px_40px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform active:scale-95 sm:h-16 sm:w-16"
             aria-label="Dodaj nowa rezerwacje"
           >
             <CalendarPlus2 className="h-6 w-6 sm:h-7 sm:w-7" />
@@ -115,25 +115,25 @@ const SidebarCard = ({
 }) => {
   return (
     <div
-      className={`flex flex-col overflow-y-auto rounded-4xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.04))] p-5 shadow-[0_30px_120px_rgba(0,0,0,0.35)] backdrop-blur-2xl lg:p-6 ${className}`.trim()}
+      className={`flex flex-col overflow-y-auto rounded-2xl border border-white/10 bg-white/5 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur-2xl lg:p-5 ${className}`.trim()}
     >
       <div className="flex items-start justify-between gap-4">
-        <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/20 bg-amber-300/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-amber-200">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-stone-400">
           Studio premium
         </div>
         {closeButton}
       </div>
 
-      <div className="mt-6">
+      <div className="mt-5">
         <p className="text-sm text-stone-400">Panel operacyjny</p>
-        <h1 className="mt-2 max-w-[12ch] text-4xl font-semibold leading-none tracking-[-0.04em] text-white sm:text-5xl">
+        <h1 className="mt-1 max-w-[18ch] text-2xl font-semibold leading-tight tracking-[-0.02em] text-white">
           {appLabel}
         </h1>
       </div>
 
-      {headerAction ? <div className="mt-6">{headerAction}</div> : null}
+      {headerAction ? <div className="mt-5">{headerAction}</div> : null}
 
-      <nav className="mt-8 grid gap-2.5">
+      <nav className="mt-6 grid gap-1.5">
         <SidebarContent onNavigate={onNavigate} />
       </nav>
     </div>
@@ -150,7 +150,7 @@ const SidebarContent = ({ onNavigate }: SidebarContentProps) => {
           end={item.to === '/'}
           onClick={onNavigate}
           className={({ isActive }) =>
-            `group flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-sm transition ${
+            `group flex items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-sm transition ${
               isActive
                 ? 'border border-white/10 bg-white/12 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
                 : 'border border-transparent text-stone-300 hover:border-white/10 hover:bg-white/6 hover:text-white'

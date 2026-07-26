@@ -34,7 +34,7 @@ export const PageIntro = ({
     <section className="w-full max-w-full overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.11),rgba(255,255,255,0.03)_45%,rgba(214,158,46,0.12)_100%)] p-4 shadow-[0_30px_120px_rgba(0,0,0,0.35)] sm:p-5 md:min-h-80 md:rounded-[36px] md:p-8 xl:min-h-68 xl:p-10">
       <div className="grid gap-5 sm:gap-6 xl:h-full xl:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] xl:items-start xl:gap-8">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-amber-200 sm:text-xs">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-stone-400 sm:text-xs">
             {eyebrow}
           </p>
           <h2 className="mt-3 max-w-[22ch] text-[2rem] leading-[0.98] font-semibold tracking-tighter text-white sm:mt-4 sm:max-w-[24ch] sm:text-5xl xl:min-h-44 xl:text-6xl">

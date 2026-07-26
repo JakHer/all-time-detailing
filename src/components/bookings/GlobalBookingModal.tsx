@@ -4,12 +4,13 @@ import { toast } from 'sonner';
 import {
   createBooking,
   fetchBookingFormOptions,
-  type BookingInsert,
-} from '../../lib/bookings';
+} from '../../features/bookings/api';
+import type { BookingInsert } from '../../features/bookings/types';
+import {
+  bookingFormOptionsQueryKey,
+  bookingsQueryKey,
+} from '../../features/bookings/hooks';
 import { BookingModal } from './BookingModal';
-
-const bookingsQueryKey = ['bookings'] as const;
-const bookingFormOptionsQueryKey = ['booking-form-options'] as const;
 
 export const GlobalBookingModal = () => {
   const queryClient = useQueryClient();

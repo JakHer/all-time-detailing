@@ -1,5 +1,6 @@
 import type { Service } from '../../features/services/types';
 import { SelectableListItem } from '../entity/SelectableListItem';
+import { OperationalState } from '../common/OperationalState';
 import { ActionButton } from '../primitives/ActionButton';
 import { layoutStyles, surfaceStyles, textStyles } from '../design/styles';
 
@@ -43,9 +44,12 @@ export const ServiceList = ({
 
       <div className={layoutStyles.listItems}>
         {services.length === 0 ? (
-          <div className={surfaceStyles.emptyState}>
-            Nie znaleziono uslug w katalogu.
-          </div>
+          <OperationalState
+            variant="empty"
+            compact
+            title="Brak uslug"
+            description="Dodaj usluge albo zmien kryteria wyszukiwania."
+          />
         ) : (
           <>
             {services.map((service) => {

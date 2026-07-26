@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { bookingStatuses, type Booking } from '../../data/bookings';
-import type { ServiceOption } from '../../lib/bookings';
+import type { ServiceOption } from '../../features/bookings/types';
 
 export const bookingSchema = z.object({
   client: z.string().trim().min(1, 'Wybierz klienta lub wpisz jego nazwe.'),

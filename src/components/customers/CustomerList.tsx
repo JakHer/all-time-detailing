@@ -1,5 +1,6 @@
 import type { ClientListItem } from '../../features/clients/types';
 import { SelectableListItem } from '../entity/SelectableListItem';
+import { OperationalState } from '../common/OperationalState';
 import { ActionButton } from '../primitives/ActionButton';
 import { layoutStyles, surfaceStyles, textStyles } from '../design/styles';
 
@@ -43,9 +44,12 @@ export const CustomerList = ({
 
       <div className={layoutStyles.listItems}>
         {customers.length === 0 ? (
-          <div className={surfaceStyles.emptyState}>
-            Nie znaleziono klientow w Twojej bazie.
-          </div>
+          <OperationalState
+            variant="empty"
+            compact
+            title="Brak klientow"
+            description="Dodaj pierwszego klienta albo zmien kryteria wyszukiwania."
+          />
         ) : (
           <>
             {customers.map((customer) => {

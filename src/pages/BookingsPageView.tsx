@@ -13,9 +13,10 @@ import { ListSkeleton } from '../components/entity/ListSkeleton';
 import { MasterDetailLayout } from '../components/layout/MasterDetailLayout';
 import { MobileDetailSheet } from '../components/layout/MobileDetailSheet';
 import { ConfirmDialog } from '../components/primitives';
+import { OperationalState } from '../components/common/OperationalState';
 import { Skeleton } from '../components/primitives';
 import type { Booking } from '../data/bookings';
-import type { BookingFormOptions } from '../lib/bookings';
+import type { BookingFormOptions } from '../features/bookings/types';
 import { getMobileBookingTitle } from './bookingsPageUtils';
 
 type ModalMode = 'create' | 'edit' | null;
@@ -34,6 +35,8 @@ type BookingsPageViewProps = {
   modalMode: ModalMode;
   bookingFormOptions: BookingFormOptions;
   isLoading: boolean;
+  hasLoadError: boolean;
+  onRetryLoad: () => void;
   shouldShowBookingDetails: boolean;
   isDesktopDetailsLayout: boolean;
   isMobileDetailsOpen: boolean;
@@ -71,6 +74,8 @@ export const BookingsPageView = ({
   modalMode,
   bookingFormOptions,
   isLoading,
+  hasLoadError,
+  onRetryLoad,
   shouldShowBookingDetails,
   isDesktopDetailsLayout,
   isMobileDetailsOpen,
@@ -133,6 +138,13 @@ export const BookingsPageView = ({
         list={
           isLoading && bookings.length === 0 ? (
             <ListSkeleton count={4} itemClassName="h-30 rounded-[26px]" />
+          ) : hasLoadError ? (
+            <OperationalState
+              variant="error"
+              title="Nie udalo sie pobrac rezerwacji"
+              description="Sprawdz polaczenie i sprobuj ponownie."
+              onRetry={onRetryLoad}
+            />
           ) : calendarView === 'week' ? (
             <BookingWeekView
               bookings={visibleBookings}

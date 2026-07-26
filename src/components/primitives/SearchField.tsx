@@ -19,7 +19,7 @@ export const SearchField = ({
 }: SearchFieldProps) => {
   return (
     <div
-      className={`flex max-w-full flex-1 items-center gap-3 overflow-hidden rounded-2xl border border-white/10 bg-black/20 px-4 ${
+      className={`flex max-w-full flex-1 items-center gap-3 overflow-hidden rounded-xl border border-white/10 bg-black/20 px-4 ${
         compact
           ? 'min-h-12 py-3'
           : 'min-h-14 py-3.5 sm:h-12 sm:min-h-12 sm:py-0'

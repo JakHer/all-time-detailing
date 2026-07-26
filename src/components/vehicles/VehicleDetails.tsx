@@ -88,7 +88,7 @@ export const VehicleDetails = ({
         className={`flex flex-col ${headerGapClassName} md:flex-row md:items-start md:justify-between`}
       >
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-400">
             Szczegoly pojazdu
           </p>
           <h3 className={titleClassName}>

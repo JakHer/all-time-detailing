@@ -41,7 +41,7 @@ export const SupabaseStatusCard = () => {
 
   return (
     <article className="rounded-4xl border border-white/10 bg-[linear-gradient(180deg,rgba(214,158,46,0.14),rgba(255,255,255,0.04))] p-6 shadow-[0_30px_120px_rgba(0,0,0,0.35)] md:p-7">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-400">
         Supabase
       </p>
       <h3 className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-white">

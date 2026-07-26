@@ -11,14 +11,7 @@ export const SectionCard = ({
 }: SectionCardProps) => {
   return (
     <article className="rounded-3xl border border-white/10 bg-white/6 p-4 shadow-lg sm:rounded-4xl sm:p-6 md:p-7">
-      <h3 className="text-2xl font-semibold tracking-[-0.04em] text-white sm:text-3xl">
-        {title}
-      </h3>
-      {description ? (
-        <p className="mt-3 text-sm leading-6 text-stone-300 sm:leading-7">
-          {description}
-        </p>
-      ) : null}
+      <SectionHeader title={title} description={description} variant="card" />
 
       <div className="mt-6 grid gap-3">
         {items.map((item) => (
@@ -33,3 +26,4 @@ export const SectionCard = ({
     </article>
   );
 };
+import { SectionHeader } from './SectionHeader';

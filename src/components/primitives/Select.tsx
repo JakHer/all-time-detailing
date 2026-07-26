@@ -6,7 +6,7 @@ type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
 };
 
 const baseSelectClassName =
-  'w-full appearance-none rounded-2xl border border-white/10 bg-black/20 px-4 py-3 pr-11 text-sm text-white outline-none transition placeholder:text-stone-500 focus:border-amber-200/30 focus:bg-black/30 disabled:cursor-not-allowed disabled:opacity-60';
+  'w-full appearance-none rounded-xl border border-white/10 bg-black/20 px-4 py-3 pr-11 text-sm text-white outline-none transition placeholder:text-stone-500 focus:border-amber-200/30 focus:bg-black/30 disabled:cursor-not-allowed disabled:opacity-60';
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({ className = '', wrapperClassName = '', children, ...props }, ref) => (

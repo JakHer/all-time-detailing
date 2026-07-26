@@ -35,7 +35,7 @@ export const GalleryVehicleDetails = ({
 
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0 flex-1">
-          <p className="hidden text-xs font-semibold uppercase tracking-[0.2em] text-amber-200 sm:block">
+          <p className="hidden text-xs font-semibold uppercase tracking-[0.2em] text-stone-400 sm:block">
             Biblioteka pojazdu
           </p>
           <h3 className="mt-1 wrap-break-word text-[1.65rem] font-semibold tracking-[-0.04em] text-white">

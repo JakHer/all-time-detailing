@@ -2,6 +2,7 @@ import { useDeferredValue, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { PageIntro } from '../components/common/PageIntro';
+import { OperationalState } from '../components/common/OperationalState';
 import { VehicleDetails } from '../components/vehicles/VehicleDetails';
 import { VehicleList } from '../components/vehicles/VehicleList';
 import { VehicleModal } from '../components/vehicles/VehicleModal';
@@ -165,6 +166,13 @@ export const VehiclesPage = () => {
         list={
           isListLoading ? (
             <ListSkeleton />
+          ) : vehiclesQuery.isError ? (
+            <OperationalState
+              variant="error"
+              title="Nie udalo sie pobrac pojazdow"
+              description="Sprawdz polaczenie i sprobuj ponownie."
+              onRetry={() => void vehiclesQuery.refetch()}
+            />
           ) : (
             <VehicleList
               vehicles={vehicles}

@@ -26,7 +26,7 @@ export const MobileDetailSheet = ({
         <Dialog.Content className="fixed inset-0 z-70 flex h-dvh flex-col overflow-hidden bg-[#121314] outline-none 2xl:hidden">
           <div className="flex items-center justify-between gap-3 border-b border-white/8 px-4 pb-3 pt-[max(1rem,env(safe-area-inset-top))]">
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-400">
                 {eyebrow}
               </p>
               <p className="mt-1 truncate text-sm text-stone-400">{title}</p>
