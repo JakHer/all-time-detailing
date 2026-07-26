@@ -56,8 +56,7 @@ export const VehicleDetails = ({
       id: booking.id,
       title: booking.services.name,
       subtitle: `${formatBookingDate(booking.scheduled_at)} | ${formatBookingTime(booking.scheduled_at)}`,
-      metaActionLabel: booking.clients.full_name,
-      metaOnClick: () => navigate(`/klienci?customer=${booking.clients.id}`),
+      meta: booking.clients.full_name,
       status: booking.status,
       onClick: () =>
         navigate(

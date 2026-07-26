@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { NavigationRow } from './NavigationRow';
 
 type DetailLinkRowProps = {
   label: string;
@@ -12,18 +12,6 @@ export const DetailLinkRow = ({
   onClick,
 }: DetailLinkRowProps) => {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="flex w-full min-w-0 items-center justify-between gap-3 rounded-lg border border-ink/8 bg-paper px-3.5 py-3 text-left transition hover:border-ink/14 hover:bg-ink/8"
-    >
-      <div className="min-w-0">
-        <p className="truncate text-sm font-semibold text-ink">{label}</p>
-        {description ? (
-          <p className="mt-1 truncate text-xs text-stone-500">{description}</p>
-        ) : null}
-      </div>
-      <ChevronRight className="h-4.5 w-4.5 shrink-0 text-stone-500" />
-    </button>
+    <NavigationRow onClick={onClick} title={label} description={description} />
   );
 };

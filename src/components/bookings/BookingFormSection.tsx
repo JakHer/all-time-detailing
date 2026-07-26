@@ -7,8 +7,10 @@ type BookingFormSectionProps = {
   icon: LucideIcon;
   isOpen: boolean;
   isComplete: boolean;
+  incompleteLabel?: string;
   onToggle: () => void;
   children: ReactNode;
+  action?: ReactNode;
 };
 
 export const BookingFormSection = ({
@@ -17,8 +19,10 @@ export const BookingFormSection = ({
   icon: Icon,
   isOpen,
   isComplete,
+  incompleteLabel = 'Do uzupelnienia',
   onToggle,
   children,
+  action,
 }: BookingFormSectionProps) => {
   return (
     <section className="overflow-hidden rounded-lg border border-ink/10 bg-paper">
@@ -45,7 +49,7 @@ export const BookingFormSection = ({
           }`}
         >
           {isComplete ? <Check className="h-3.5 w-3.5" /> : null}
-          {isComplete ? 'Gotowe' : 'Do uzupelnienia'}
+          {isComplete ? 'Gotowe' : incompleteLabel}
         </span>
         <ChevronDown
           className={`h-4 w-4 shrink-0 text-stone-500 transition ${
@@ -54,7 +58,14 @@ export const BookingFormSection = ({
         />
       </button>
       {isOpen ? (
-        <div className="border-t border-ink/8 p-4">{children}</div>
+        <div className="border-t border-ink/8 p-4">
+          {children}
+          {action ? (
+            <div className="mt-3 flex justify-end border-t border-ink/8 pt-3">
+              {action}
+            </div>
+          ) : null}
+        </div>
       ) : null}
     </section>
   );

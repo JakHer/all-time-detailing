@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { NavigationRow } from '../details';
 import { SelectableListItem } from '../entity/SelectableListItem';
 
 type VehicleListEntryProps = {
@@ -26,6 +26,25 @@ export const VehicleListEntry = ({
   onClick,
   trailingMode = 'count',
 }: VehicleListEntryProps) => {
+  if (trailingMode === 'detail') {
+    return (
+      <NavigationRow
+        onClick={onClick}
+        ariaLabel={`Przejdz do pojazdu ${make} ${model}`}
+        leading={registration}
+        title={`${make} ${model}`}
+        description={ownerName}
+        trailing={
+          <span className="hidden sm:block">
+            {productionYear ?? 'Rok nieznany'}
+            <span className="px-1 text-stone-600">|</span>
+            {color || 'Brak koloru'}
+          </span>
+        }
+      />
+    );
+  }
+
   return (
     <SelectableListItem
       onClick={onClick}
@@ -36,36 +55,18 @@ export const VehicleListEntry = ({
         </div>
       }
       mobileBody={
-        <>
-          <p className="truncate text-sm font-medium text-ink">
-            {make} {model} <span className="text-stone-500">|</span>{' '}
-            <span className="text-stone-400">{ownerName}</span>
-          </p>
-          {trailingMode === 'detail' ? (
-            <p className="mt-1 truncate text-xs text-stone-500">
-              {productionYear ?? 'Rok nieznany'}
-              <span className="px-1 text-stone-600">|</span>
-              {color || 'Brak koloru'}
-            </p>
-          ) : null}
-        </>
+        <p className="truncate text-sm font-medium text-ink">
+          {make} {model} <span className="text-stone-500">|</span>{' '}
+          <span className="text-stone-400">{ownerName}</span>
+        </p>
       }
       mobileTrailing={
-        trailingMode === 'detail' ? (
-          <ChevronRight
-            className={`h-4.5 w-4.5 shrink-0 ${
-              isActive ? 'text-accent-700' : 'text-stone-500'
-            }`}
-            aria-hidden="true"
-          />
-        ) : (
-          <div
-            className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-              isActive ? 'bg-accent-300' : 'bg-stone-500'
-            }`}
-            aria-hidden="true"
-          />
-        )
+        <div
+          className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+            isActive ? 'bg-accent-300' : 'bg-stone-500'
+          }`}
+          aria-hidden="true"
+        />
       }
       desktopLeading={
         <div className="truncate text-base font-semibold tracking-[-0.03em] text-ink">
@@ -81,25 +82,9 @@ export const VehicleListEntry = ({
         </>
       }
       desktopTrailing={
-        trailingMode === 'detail' ? (
-          <div className="flex items-center justify-end gap-3">
-            <p className="truncate text-xs text-stone-500">
-              {productionYear ?? 'Rok nieznany'}
-              <span className="px-1 text-stone-600">|</span>
-              {color || 'Brak koloru'}
-            </p>
-            <ChevronRight
-              className={`h-4.5 w-4.5 shrink-0 ${
-                isActive ? 'text-accent-700' : 'text-stone-500'
-              }`}
-              aria-hidden="true"
-            />
-          </div>
-        ) : (
-          <p className="truncate text-xs text-stone-600">
-            {bookingCount} {getBookingLabel(bookingCount)}
-          </p>
-        )
+        <p className="truncate text-xs text-stone-600">
+          {bookingCount} {getBookingLabel(bookingCount)}
+        </p>
       }
     />
   );

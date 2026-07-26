@@ -8,6 +8,19 @@ import type {
   VehicleOption,
 } from './types';
 
+const bookingSelect = `
+  id,
+  scheduled_at,
+  duration_minutes,
+  price,
+  status,
+  bay,
+  notes,
+  clients!inner(id, full_name, phone, email, notes, created_at, updated_at),
+  vehicles!inner(id, client_id, make, model, registration, production_year, color, notes, created_at, updated_at),
+  services!inner(id, name, description, duration_minutes, base_price, is_active, created_at, updated_at)
+`;
+
 const matchesBookingSearch = (booking: Booking, search: string) =>
   [
     booking.client,
@@ -119,75 +132,47 @@ export const fetchBookingFormOptions = async () => {
   };
 };
 
-export const createBooking = async (input: BookingInsert) => {
-  const relationIds = await upsertBookingRelations(input);
+const fetchBookingById = async (bookingId: string) => {
   const { data, error } = await supabase
     .from('bookings')
-    .insert({
-      client_id: relationIds.clientId,
-      vehicle_id: relationIds.vehicleId,
-      service_id: relationIds.serviceId,
-      scheduled_at: combineDateAndTime(input.date, input.time),
-      duration_minutes: parseDurationToMinutes(input.duration),
-      price: parsePriceToNumber(input.amount),
-      status: input.status,
-      bay: input.bay,
-      notes: input.notes,
-    })
-    .select(
-      `
-      id,
-      scheduled_at,
-      duration_minutes,
-      price,
-      status,
-      bay,
-      notes,
-      clients!inner(id, full_name, phone, email, notes, created_at, updated_at),
-      vehicles!inner(id, client_id, make, model, registration, production_year, color, notes, created_at, updated_at),
-      services!inner(id, name, description, duration_minutes, base_price, is_active, created_at, updated_at)
-    `,
-    )
+    .select(bookingSelect)
+    .eq('id', bookingId)
     .single();
 
   if (error) throw error;
   return mapBookingRowToViewModel(data as BookingRow);
 };
 
-export const updateBooking = async (input: Booking) => {
-  const relationIds = await upsertBookingRelations(input);
-  const { data, error } = await supabase
-    .from('bookings')
-    .update({
-      client_id: relationIds.clientId,
-      vehicle_id: relationIds.vehicleId,
-      service_id: relationIds.serviceId,
-      scheduled_at: combineDateAndTime(input.date, input.time),
-      duration_minutes: parseDurationToMinutes(input.duration),
-      price: parsePriceToNumber(input.amount),
-      status: input.status,
-      bay: input.bay,
-      notes: input.notes,
-    })
-    .eq('id', input.id)
-    .select(
-      `
-      id,
-      scheduled_at,
-      duration_minutes,
-      price,
-      status,
-      bay,
-      notes,
-      clients!inner(id, full_name, phone, email, notes, created_at, updated_at),
-      vehicles!inner(id, client_id, make, model, registration, production_year, color, notes, created_at, updated_at),
-      services!inner(id, name, description, duration_minutes, base_price, is_active, created_at, updated_at)
-    `,
-    )
-    .single();
+const saveBookingAtomically = async (
+  input: BookingInsert | Booking,
+  options: { bookingId?: string; insertWithId?: boolean } = {},
+) => {
+  const { data: bookingId, error } = await supabase.rpc('save_booking', {
+    p_booking_id: options.bookingId ?? null,
+    p_insert_with_id: options.insertWithId ?? false,
+    p_client_name: input.client,
+    p_client_phone: input.phone,
+    p_vehicle_label: input.vehicle,
+    p_vehicle_registration: input.licensePlate,
+    p_service_name: input.service,
+    p_scheduled_at: combineDateAndTime(input.date, input.time),
+    p_duration_minutes: parseDurationToMinutes(input.duration),
+    p_price: parsePriceToNumber(input.amount),
+    p_status: input.status,
+    p_bay: input.bay,
+    p_notes: input.notes,
+  });
 
   if (error) throw error;
-  return mapBookingRowToViewModel(data as BookingRow);
+  return fetchBookingById(bookingId);
+};
+
+export const createBooking = async (input: BookingInsert) => {
+  return saveBookingAtomically(input);
+};
+
+export const updateBooking = async (input: Booking) => {
+  return saveBookingAtomically(input, { bookingId: input.id });
 };
 
 export const updateBookingStatus = async (
@@ -228,158 +213,10 @@ export const deleteBooking = async (bookingId: string) => {
 };
 
 export const restoreBooking = async (input: Booking) => {
-  const relationIds = await upsertBookingRelations(input);
-  const { data, error } = await supabase
-    .from('bookings')
-    .insert({
-      id: input.id,
-      client_id: relationIds.clientId,
-      vehicle_id: relationIds.vehicleId,
-      service_id: relationIds.serviceId,
-      scheduled_at: combineDateAndTime(input.date, input.time),
-      duration_minutes: parseDurationToMinutes(input.duration),
-      price: parsePriceToNumber(input.amount),
-      status: input.status,
-      bay: input.bay,
-      notes: input.notes,
-    })
-    .select(
-      `
-      id,
-      scheduled_at,
-      duration_minutes,
-      price,
-      status,
-      bay,
-      notes,
-      clients!inner(id, full_name, phone, email, notes, created_at, updated_at),
-      vehicles!inner(id, client_id, make, model, registration, production_year, color, notes, created_at, updated_at),
-      services!inner(id, name, description, duration_minutes, base_price, is_active, created_at, updated_at)
-    `,
-    )
-    .single();
-
-  if (error) throw error;
-  return mapBookingRowToViewModel(data as BookingRow);
-};
-
-const upsertBookingRelations = async (booking: BookingInsert | Booking) => {
-  const clientId = await upsertClient(booking.client, booking.phone);
-  const vehicleId = await upsertVehicle(
-    clientId,
-    booking.vehicle,
-    booking.licensePlate,
-  );
-  const serviceId = await upsertService(
-    booking.service,
-    booking.duration,
-    booking.amount,
-  );
-
-  return {
-    clientId,
-    vehicleId,
-    serviceId,
-  };
-};
-
-const upsertClient = async (fullName: string, phone: string) => {
-  const { data: existingClient, error: selectError } = await supabase
-    .from('clients')
-    .select('id')
-    .eq('full_name', fullName)
-    .eq('phone', phone)
-    .maybeSingle();
-
-  if (selectError) throw selectError;
-
-  if (existingClient) {
-    return existingClient.id;
-  }
-
-  const { data, error } = await supabase
-    .from('clients')
-    .insert({ full_name: fullName, phone })
-    .select('id')
-    .single();
-
-  if (error) throw error;
-  return data.id;
-};
-
-const upsertVehicle = async (
-  clientId: string,
-  vehicleLabel: string,
-  registration: string,
-) => {
-  const { data: existingVehicle, error: selectError } = await supabase
-    .from('vehicles')
-    .select('id')
-    .eq('registration', registration)
-    .maybeSingle();
-
-  if (selectError) throw selectError;
-
-  const { make, model } = splitVehicleLabel(vehicleLabel);
-
-  if (existingVehicle) {
-    const { data, error } = await supabase
-      .from('vehicles')
-      .update({ client_id: clientId, make, model })
-      .eq('id', existingVehicle.id)
-      .select('id')
-      .single();
-
-    if (error) throw error;
-    return data.id;
-  }
-
-  const { data, error } = await supabase
-    .from('vehicles')
-    .insert({ client_id: clientId, make, model, registration })
-    .select('id')
-    .single();
-
-  if (error) throw error;
-  return data.id;
-};
-
-const upsertService = async (
-  name: string,
-  duration: string,
-  amount: string,
-) => {
-  const { data: existingService, error: selectError } = await supabase
-    .from('services')
-    .select('id')
-    .eq('name', name)
-    .maybeSingle();
-
-  if (selectError) throw selectError;
-
-  const durationMinutes = parseDurationToMinutes(duration);
-  const basePrice = parsePriceToNumber(amount);
-
-  if (existingService) {
-    const { data, error } = await supabase
-      .from('services')
-      .update({ duration_minutes: durationMinutes, base_price: basePrice })
-      .eq('id', existingService.id)
-      .select('id')
-      .single();
-
-    if (error) throw error;
-    return data.id;
-  }
-
-  const { data, error } = await supabase
-    .from('services')
-    .insert({ name, duration_minutes: durationMinutes, base_price: basePrice })
-    .select('id')
-    .single();
-
-  if (error) throw error;
-  return data.id;
+  return saveBookingAtomically(input, {
+    bookingId: input.id,
+    insertWithId: true,
+  });
 };
 
 export const mapBookingRowToViewModel = (row: BookingRow): Booking => {
@@ -406,15 +243,6 @@ export const mapBookingRowToViewModel = (row: BookingRow): Booking => {
     status: row.status,
     bay: row.bay ?? '',
     notes: row.notes ?? '',
-  };
-};
-
-export const splitVehicleLabel = (vehicleLabel: string) => {
-  const [make = '', ...modelParts] = vehicleLabel.trim().split(/\s+/);
-
-  return {
-    make,
-    model: modelParts.join(' ') || make,
   };
 };
 

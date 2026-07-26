@@ -5,7 +5,7 @@ import {
   Trash2,
   XCircle,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Booking } from '../../features/bookings/types';
 import { useGalleryImages } from '../../features/gallery/hooks';
@@ -37,12 +37,17 @@ export const BookingDetails = ({
   const navigate = useNavigate();
   const { data: allImages = [] } = useGalleryImages();
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
+  const actionMenuRef = useRef<HTMLDetailsElement>(null);
   const isSheet = variant === 'sheet';
   const returnTo = booking
     ? encodeURIComponent(
         `/rezerwacje?booking=${booking.id}&date=${booking.date}`,
       )
     : '';
+
+  useEffect(() => {
+    actionMenuRef.current?.removeAttribute('open');
+  }, [booking?.id]);
 
   if (!booking) {
     return (
@@ -96,7 +101,19 @@ export const BookingDetails = ({
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600">
               Szczegoly wizyty
             </p>
-            <h3 className={titleClassName}>{booking.vehicle}</h3>
+            <h3 className={titleClassName}>
+              <button
+                type="button"
+                onClick={() =>
+                  navigate(
+                    `/pojazdy?vehicle=${booking.vehicleId}&returnTo=${returnTo}`,
+                  )
+                }
+                className="text-left transition hover:text-accent-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
+              >
+                {booking.vehicle}
+              </button>
+            </h3>
             <p className={metaClassName}>
               <button
                 type="button"
@@ -123,11 +140,14 @@ export const BookingDetails = ({
                 icon={Pencil}
                 variant="amber"
                 className="h-10 px-3 text-xs"
-                onClick={onEditClick}
+                onClick={() => {
+                  actionMenuRef.current?.removeAttribute('open');
+                  onEditClick();
+                }}
               >
                 Edytuj
               </ActionButton>
-              <details className="group relative">
+              <details ref={actionMenuRef} className="group relative">
                 <summary
                   className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-md border border-ink/10 bg-paper text-ink transition hover:border-ink/16 hover:bg-ink/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden"
                   aria-label="Wiecej akcji wizyty"
@@ -138,7 +158,10 @@ export const BookingDetails = ({
                 <div className="absolute right-0 z-10 mt-2 w-44 overflow-hidden rounded-md border border-ink/10 bg-paper p-1 shadow-lg">
                   <button
                     type="button"
-                    onClick={onCancelClick}
+                    onClick={() => {
+                      actionMenuRef.current?.removeAttribute('open');
+                      onCancelClick();
+                    }}
                     disabled={isCancelled}
                     className="flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left text-sm font-medium text-amber-800 transition hover:bg-amber-50 disabled:cursor-not-allowed disabled:opacity-45"
                   >
@@ -147,7 +170,10 @@ export const BookingDetails = ({
                   </button>
                   <button
                     type="button"
-                    onClick={onDeleteClick}
+                    onClick={() => {
+                      actionMenuRef.current?.removeAttribute('open');
+                      onDeleteClick();
+                    }}
                     className="flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left text-sm font-medium text-rose-800 transition hover:bg-rose-50"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -280,24 +306,24 @@ export const BookingDetails = ({
           </CollapsibleDetailSection>
         </div>
 
-        {booking.clientNotes ? (
-          <CollapsibleDetailSection title="O kliencie">
-            <div className="space-y-3">
-              <DetailLinkRow
-                label="Przejdz do klienta"
-                description={`${booking.client} | ${booking.phone}`}
-                onClick={() =>
-                  navigate(
-                    `/klienci?customer=${booking.clientId}&returnTo=${returnTo}`,
-                  )
-                }
-              />
+        <CollapsibleDetailSection title="O kliencie">
+          <div className="space-y-3">
+            <DetailLinkRow
+              label="Przejdz do klienta"
+              description={`${booking.client} | ${booking.phone}`}
+              onClick={() =>
+                navigate(
+                  `/klienci?customer=${booking.clientId}&returnTo=${returnTo}`,
+                )
+              }
+            />
+            {booking.clientNotes ? (
               <p className="wrap-break-word text-sm leading-6 text-stone-600">
                 {booking.clientNotes}
               </p>
-            </div>
-          </CollapsibleDetailSection>
-        ) : null}
+            ) : null}
+          </div>
+        </CollapsibleDetailSection>
 
         {booking.notes ? (
           <CollapsibleDetailSection title="Notatki zespolu">
