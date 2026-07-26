@@ -11,7 +11,7 @@ export const ToolbarPanel = ({
 }: ToolbarPanelProps) => {
   return (
     <section
-      className={`rounded-3xl border border-white/8 bg-white/4 p-3 shadow-lg sm:rounded-4xl sm:p-4 ${className}`.trim()}
+      className={`rounded-lg border border-ink/8 bg-paper p-3 shadow-[0_1px_2px_rgba(31,41,51,0.08)] sm:rounded-lg sm:p-4 ${className}`.trim()}
     >
       {children}
     </section>

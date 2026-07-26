@@ -10,14 +10,14 @@ export const SectionCard = ({
   items,
 }: SectionCardProps) => {
   return (
-    <article className="rounded-3xl border border-white/10 bg-white/6 p-4 shadow-lg sm:rounded-4xl sm:p-6 md:p-7">
+    <article className="rounded-lg border border-ink/10 bg-paper p-4 shadow-[0_1px_2px_rgba(31,41,51,0.08)] sm:rounded-lg sm:p-6 md:p-7">
       <SectionHeader title={title} description={description} variant="card" />
 
       <div className="mt-6 grid gap-3">
         {items.map((item) => (
           <div
             key={item}
-            className="rounded-[22px] border border-white/8 bg-white/6 px-4 py-4 text-sm leading-6 text-stone-200 sm:leading-7"
+            className="rounded-lg border border-ink/8 bg-paper px-4 py-4 text-sm leading-6 text-stone-700 sm:leading-7"
           >
             {item}
           </div>

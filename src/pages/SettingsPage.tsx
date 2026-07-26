@@ -8,13 +8,8 @@ export const SettingsPage = () => {
       <div className="hidden sm:block">
         <PageIntro
           eyebrow="Ustawienia"
-          title="Konfiguracja studia, zespolu i automatyzacji"
-          metrics={[
-            { label: 'Uzytkownicy', value: '5' },
-            { label: 'Role', value: '3' },
-            { label: 'Integracje', value: '0' },
-            { label: 'Powiadomienia', value: 'W planie' },
-          ]}
+          title="Ustawienia"
+          summary={{ label: 'Uzytkownicy', value: '5' }}
         />
       </div>
 

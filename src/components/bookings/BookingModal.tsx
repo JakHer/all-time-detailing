@@ -1,8 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CalendarDays } from 'lucide-react';
+import { CalendarDays, Clock, User, Wrench } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { type Booking } from '../../data/bookings';
+import { type FieldErrors, useForm } from 'react-hook-form';
+import { type Booking } from '../../features/bookings/types';
 import { formatDuration, formatPrice } from '../../features/bookings/api';
 import type {
   ClientOption,
@@ -12,6 +12,7 @@ import type {
 import { buttonStyles } from '../design/styles';
 import { FormModal } from '../forms/FormModal';
 import { BookingClientVehicleSection } from './BookingClientVehicleSection';
+import { BookingFormSection } from './BookingFormSection';
 import { BookingLogisticsSection } from './BookingLogisticsSection';
 import { BookingServiceSection } from './BookingServiceSection';
 import {
@@ -44,6 +45,9 @@ export const BookingModal = ({
 }: BookingModalProps) => {
   const [selectedClientId, setSelectedClientId] = useState('');
   const [selectedVehicleId, setSelectedVehicleId] = useState('');
+  const [openSection, setOpenSection] = useState<
+    'client' | 'service' | 'logistics'
+  >(mode === 'edit' ? 'logistics' : 'client');
   const lastAutoSelectedClientId = useRef('');
 
   const serviceOptions = useMemo(() => {
@@ -96,6 +100,13 @@ export const BookingModal = ({
     () => vehicles.find((vehicle) => vehicle.id === selectedVehicleId),
     [vehicles, selectedVehicleId],
   );
+  const isClientVehicleComplete = Boolean(
+    values.client.trim() &&
+    values.phone.trim() &&
+    values.vehicle.trim() &&
+    values.licensePlate.trim(),
+  );
+  const isServiceComplete = Boolean(values.serviceId);
 
   useEffect(() => {
     const nextValues = booking
@@ -137,6 +148,18 @@ export const BookingModal = ({
       lastAutoSelectedClientId.current = selectedClientId;
     }
   }, [filteredVehicles, selectedClientId, setValue]);
+
+  useEffect(() => {
+    if (openSection === 'client' && isClientVehicleComplete) {
+      setOpenSection('service');
+    }
+  }, [isClientVehicleComplete, openSection]);
+
+  useEffect(() => {
+    if (openSection === 'service' && isServiceComplete) {
+      setOpenSection('logistics');
+    }
+  }, [isServiceComplete, openSection]);
 
   const handleClientChange = (clientId: string) => {
     setSelectedClientId(clientId);
@@ -198,11 +221,30 @@ export const BookingModal = ({
     onSave(mode === 'edit' && booking ? { ...booking, ...payload } : payload);
   };
 
+  const handleInvalidSubmit = (errors: FieldErrors<BookingFormValues>) => {
+    if (
+      errors.client ||
+      errors.phone ||
+      errors.vehicle ||
+      errors.licensePlate
+    ) {
+      setOpenSection('client');
+      return;
+    }
+
+    if (errors.serviceId) {
+      setOpenSection('service');
+      return;
+    }
+
+    setOpenSection('logistics');
+  };
+
   return (
     <FormModal
       open
       onClose={onClose}
-      onSubmit={handleSubmit(handleFormSubmit)}
+      onSubmit={handleSubmit(handleFormSubmit, handleInvalidSubmit)}
       icon={CalendarDays}
       title={mode === 'create' ? 'Nowa rezerwacja' : 'Edycja wizyty'}
       eyebrow={
@@ -224,9 +266,17 @@ export const BookingModal = ({
         </>
       }
     >
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-        <div className="space-y-8">
+      <div className="space-y-3">
+        <BookingFormSection
+          step={1}
+          title="Klient i pojazd"
+          icon={User}
+          isOpen={openSection === 'client'}
+          isComplete={isClientVehicleComplete}
+          onToggle={() => setOpenSection('client')}
+        >
           <BookingClientVehicleSection
+            showTitle={false}
             clients={clients}
             filteredVehicles={filteredVehicles}
             selectedClient={selectedClient}
@@ -238,22 +288,42 @@ export const BookingModal = ({
             onClientChange={handleClientChange}
             onVehicleChange={handleVehicleChange}
           />
+        </BookingFormSection>
 
+        <BookingFormSection
+          step={2}
+          title="Usluga"
+          icon={Wrench}
+          isOpen={openSection === 'service'}
+          isComplete={isServiceComplete}
+          onToggle={() => setOpenSection('service')}
+        >
           <BookingServiceSection
+            showTitle={false}
             serviceId={values.serviceId}
             services={serviceOptions}
             errors={errors}
             onServiceChange={handleServiceChange}
           />
-        </div>
+        </BookingFormSection>
 
-        <div className="mt-8 space-y-8 border-t border-white/5 pt-8 lg:mt-0 lg:border-t-0 lg:pt-0">
+        <BookingFormSection
+          step={3}
+          title="Termin i stanowisko"
+          icon={Clock}
+          isOpen={openSection === 'logistics'}
+          isComplete={Boolean(
+            values.scheduledAt && values.bay && values.amount,
+          )}
+          onToggle={() => setOpenSection('logistics')}
+        >
           <BookingLogisticsSection
+            showTitles={false}
             control={control}
             errors={errors}
             register={register}
           />
-        </div>
+        </BookingFormSection>
       </div>
     </FormModal>
   );

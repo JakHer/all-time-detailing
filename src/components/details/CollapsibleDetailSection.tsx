@@ -20,10 +20,10 @@ export const CollapsibleDetailSection = ({
 }: CollapsibleDetailSectionProps) => {
   return (
     <details
-      className="group mt-4 overflow-hidden rounded-3xl border border-white/8 bg-black/18"
+      className="group mt-4 overflow-hidden rounded-lg border border-ink/8 bg-paper"
       open={defaultOpen}
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-white [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-ink [&::-webkit-details-marker]:hidden">
         <div className="flex min-w-0 items-center gap-2">
           {icon ? <span className="shrink-0 opacity-45">{icon}</span> : null}
           <div className="min-w-0">
@@ -38,7 +38,7 @@ export const CollapsibleDetailSection = ({
           <ChevronDown className="h-4 w-4 shrink-0 text-stone-400 transition group-open:rotate-180" />
         </div>
       </summary>
-      <div className="border-t border-white/8 px-4 py-3">{children}</div>
+      <div className="border-t border-ink/8 px-4 py-3">{children}</div>
     </details>
   );
 };

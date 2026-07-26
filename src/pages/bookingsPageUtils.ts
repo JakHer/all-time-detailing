@@ -1,4 +1,4 @@
-import type { Booking } from '../data/bookings';
+import type { Booking } from '../features/bookings/types';
 import type { BookingFormOptions } from '../features/bookings/types';
 import {
   formatMonthLabel,

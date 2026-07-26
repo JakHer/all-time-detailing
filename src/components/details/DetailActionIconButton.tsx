@@ -17,10 +17,10 @@ export const DetailActionIconButton = ({
 }: DetailActionIconButtonProps) => {
   const toneClasses =
     tone === 'danger'
-      ? 'border-rose-300/20 bg-rose-300/12 text-rose-50 hover:border-rose-300/30 hover:bg-rose-300/18'
+      ? 'border-rose-200 bg-rose-50 text-rose-800 hover:border-rose-300 hover:bg-rose-100'
       : tone === 'warning'
-        ? 'border-amber-200/20 bg-amber-300/12 text-amber-50 hover:border-amber-200/30 hover:bg-amber-300/18'
-        : 'border-white/10 bg-white/6 text-white hover:border-white/16 hover:bg-white/10';
+        ? 'border-amber-200 bg-amber-50 text-amber-800 hover:border-amber-300 hover:bg-amber-100'
+        : 'border-ink/10 bg-paper text-ink hover:border-ink/16 hover:bg-ink/10';
 
   return (
     <button
@@ -29,7 +29,7 @@ export const DetailActionIconButton = ({
       disabled={disabled}
       aria-label={label}
       title={label}
-      className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border transition ${toneClasses} disabled:cursor-not-allowed disabled:opacity-50`}
+      className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border transition ${toneClasses} disabled:cursor-not-allowed disabled:opacity-50`}
     >
       {children}
     </button>

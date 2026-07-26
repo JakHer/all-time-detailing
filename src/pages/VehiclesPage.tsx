@@ -143,7 +143,11 @@ export const VehiclesPage = () => {
       style={{ overflowAnchor: 'none' }}
     >
       <div className="hidden sm:block">
-        <PageIntro eyebrow="Pojazdy" title="Kartoteka aut" metrics={metrics} />
+        <PageIntro
+          eyebrow="Pojazdy"
+          title="Baza pojazdow"
+          summary={metrics[0]}
+        />
       </div>
 
       <MobilePageHeader

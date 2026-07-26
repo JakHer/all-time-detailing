@@ -8,7 +8,7 @@ import { PageIntro } from '../components/common/PageIntro';
 import { MasterDetailLayout } from '../components/layout/MasterDetailLayout';
 import { MobileDetailSheet } from '../components/layout/MobileDetailSheet';
 import { MobilePageHeader } from '../components/common/MobilePageHeader';
-import { teamMembers } from '../data/kpi';
+import { teamMembers } from '../features/kpi/mocks';
 
 export const KpiPage = () => {
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
@@ -36,21 +36,15 @@ export const KpiPage = () => {
     <>
       <div className="hidden sm:block">
         <PageIntro
-          eyebrow="System KPI"
-          title="Mierzymy to, co ma wplyw na jakosc, termin i zysk."
-          description="Pierwszy krok modulu KPI: wspolny proces pracy, ktory pozniej polaczymy z punktacja zespolu i celami miesiecznymi."
-          metrics={[
-            { label: 'Etapy procesu', value: '6' },
-            { label: 'Maksymalny wynik', value: '100 pkt' },
-            { label: 'Przeglad', value: 'Miesieczny' },
-            { label: 'Cel', value: '+1% dziennie' },
-          ]}
+          eyebrow="KPI zespolu"
+          title="Podglad miesieczny"
+          summary={{ label: 'Srednia zespolu', value: '84 pkt' }}
         />
       </div>
 
       <MobilePageHeader
-        eyebrow="KPI"
-        title="Proces zespolu"
+        eyebrow="KPI zespolu"
+        title="Podglad miesieczny"
         chips={['6 etapow', '100 pkt', 'przeglad miesieczny']}
       />
 
@@ -66,7 +60,7 @@ export const KpiPage = () => {
         eyebrow="2. Tablica zespolowa"
         title="Podglad miesieczny"
         action={
-          <div className="inline-flex w-fit items-center rounded-full border border-amber-200/20 bg-amber-300/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-amber-100">
+          <div className="inline-flex w-fit items-center rounded-full border border-accent-200/20 bg-accent-300/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent-700">
             Miesiac: czerwiec 2026
           </div>
         }

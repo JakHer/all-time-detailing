@@ -48,7 +48,7 @@ export const DetailCloseButton = ({
         event.preventDefault();
         onClick();
       }}
-      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/6 text-white transition hover:border-white/16 hover:bg-white/10"
+      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-ink/10 bg-paper text-ink transition hover:border-ink/16 hover:bg-ink/10"
       aria-label={label}
       title={label}
     >
@@ -64,15 +64,15 @@ export const DetailPlaceholder = ({
 }: DetailPlaceholderProps) => {
   return (
     <DetailPanel>
-      <div className="flex min-h-128 items-center justify-center rounded-3xl border border-dashed border-white/10 bg-black/15 px-4 py-8 text-center text-sm leading-7 text-stone-400">
+      <div className="flex min-h-128 items-center justify-center rounded-lg border border-dashed border-ink/10 bg-paper px-4 py-8 text-center text-sm leading-7 text-stone-400">
         <div>
           {icon ? (
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-white/4">
+            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-lg bg-paper">
               {icon}
             </div>
           ) : null}
           {title ? (
-            <h3 className="mt-6 font-semibold text-white/40">{title}</h3>
+            <h3 className="mt-6 font-semibold text-ink/40">{title}</h3>
           ) : null}
           <p
             className={

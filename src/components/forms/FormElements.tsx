@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
 export const inputClassName =
-  'w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none transition-all placeholder:text-stone-600 focus:border-amber-200/40 focus:bg-black/60 focus:ring-4 focus:ring-amber-200/5 disabled:cursor-not-allowed disabled:opacity-40';
+  'w-full rounded-md border border-ink/10 bg-paper px-4 py-3 text-sm text-ink outline-none transition-all placeholder:text-stone-600 focus:border-accent-200/40 focus:bg-paper/60 focus:ring-4 focus:ring-accent-200/5 disabled:cursor-not-allowed disabled:opacity-40';
 
 type SectionTitleProps = {
   icon: LucideIcon;
@@ -12,8 +12,8 @@ type SectionTitleProps = {
 export const SectionTitle = ({ icon: Icon, title }: SectionTitleProps) => {
   return (
     <div className="flex items-center gap-2.5">
-      <Icon className="h-4 w-4 text-amber-400" />
-      <h3 className="text-sm font-bold uppercase tracking-wider text-stone-200">
+      <Icon className="h-4 w-4 text-accent-400" />
+      <h3 className="text-sm font-bold uppercase tracking-wider text-stone-700">
         {title}
       </h3>
     </div>

@@ -1,8 +1,9 @@
 import type { Service } from '../../features/services/types';
 import { SelectableListItem } from '../entity/SelectableListItem';
+import { EntityListHeader } from '../entity/EntityListHeader';
 import { OperationalState } from '../common/OperationalState';
 import { ActionButton } from '../primitives/ActionButton';
-import { layoutStyles, surfaceStyles, textStyles } from '../design/styles';
+import { layoutStyles, surfaceStyles } from '../design/styles';
 
 type ServiceListProps = {
   services: Service[];
@@ -25,22 +26,11 @@ export const ServiceList = ({
 }: ServiceListProps) => {
   return (
     <article className={surfaceStyles.entityList}>
-      <div className={layoutStyles.listHeaderDesktop}>
-        <div>
-          <p className={textStyles.eyebrowAmber}>Lista uslug</p>
-          <h3 className={textStyles.listTitle}>Katalog oferty</h3>
-        </div>
-        <div className={textStyles.listCount}>
-          {services.length} z {totalCount} pozycji
-        </div>
-      </div>
-
-      <div className={layoutStyles.listHeaderMobile}>
-        <p className={textStyles.eyebrowMuted}>Lista uslug</p>
-        <div className={textStyles.listCount}>
-          {services.length} z {totalCount}
-        </div>
-      </div>
+      <EntityListHeader
+        eyebrow="Lista uslug"
+        title="Katalog oferty"
+        count={`${services.length} z ${totalCount} pozycji`}
+      />
 
       <div className={layoutStyles.listItems}>
         {services.length === 0 ? (
@@ -68,16 +58,16 @@ export const ServiceList = ({
                     onClick={() => onSelect(service.id)}
                     isActive={isActive}
                     mobileLeading={
-                      <div className="truncate text-sm font-semibold tracking-[-0.03em] text-white">
+                      <div className="truncate text-sm font-semibold tracking-[-0.03em] text-ink">
                         {durationLabel}
                       </div>
                     }
                     mobileBody={
                       <>
-                        <p className="truncate text-sm font-medium text-white">
+                        <p className="truncate text-sm font-medium text-ink">
                           {service.name}
                         </p>
-                        <p className="mt-0.5 truncate text-xs font-semibold text-amber-200">
+                        <p className="mt-0.5 truncate text-xs font-semibold text-accent-700">
                           {price}
                         </p>
                       </>
@@ -91,13 +81,13 @@ export const ServiceList = ({
                       />
                     }
                     desktopLeading={
-                      <div className="text-base font-semibold tracking-[-0.03em] text-white">
+                      <div className="text-base font-semibold tracking-[-0.03em] text-ink">
                         {durationLabel}
                       </div>
                     }
                     desktopBody={
                       <>
-                        <p className="truncate text-sm font-semibold text-white">
+                        <p className="truncate text-sm font-semibold text-ink">
                           {service.name}
                         </p>
                         <p className="mt-0.5 truncate text-xs text-stone-400">

@@ -1,4 +1,4 @@
-import type { Booking } from '../../data/bookings';
+import type { Booking } from '../../features/bookings/types';
 import {
   formatWeekdayLabel,
   getTodayDateString,
@@ -6,8 +6,9 @@ import {
 } from '../../lib/dateUtils';
 import { CollapsibleDetailSection } from '../details';
 import { SelectableListItem } from '../entity/SelectableListItem';
+import { EntityListHeader } from '../entity/EntityListHeader';
 import { StatusBadge } from '../primitives/StatusBadge';
-import { layoutStyles, surfaceStyles, textStyles } from '../design/styles';
+import { surfaceStyles } from '../design/styles';
 
 type BookingWeekViewProps = {
   bookings: Booking[];
@@ -33,29 +34,17 @@ export const BookingWeekView = ({
 
   return (
     <article className={surfaceStyles.entityList}>
-      <div className={layoutStyles.listHeaderDesktop}>
-        <div>
-          <p className={textStyles.eyebrowAmber}>Tydzien</p>
-          <h3 className={textStyles.listTitle}>Plan tygodnia</h3>
-        </div>
-        <div className={textStyles.listCount}>
-          {bookings.length} wizyt w tygodniu
-        </div>
-      </div>
-
-      <div className={layoutStyles.listHeaderMobile}>
-        <p className={textStyles.eyebrowMuted}>Tydzien</p>
-        <div className={textStyles.listCount}>
-          {bookings.length} wizyt w tygodniu
-        </div>
-      </div>
+      <EntityListHeader
+        eyebrow="Tydzien"
+        title="Plan tygodnia"
+        count={`${bookings.length} wizyt w tygodniu`}
+      />
 
       <div className="sm:mt-5">
         <div className="grid gap-2 sm:hidden">
           {bookingsByDate.map(({ dateString, bookings: dayBookings }) => {
             const hasBookings = dayBookings.length > 0;
-            const isToday = dateString === today;
-            const isActiveDay = isToday;
+            const isActiveDay = dateString === selectedDate;
             const dayLabel = formatWeekdayLabel(dateString, {
               weekday: 'short',
             });
@@ -65,12 +54,12 @@ export const BookingWeekView = ({
                 key={dateString}
                 type="button"
                 onClick={() => onDaySelect(dateString)}
-                className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-[20px] border px-3 py-3 text-left transition ${
+                className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg border px-3 py-3 text-left transition ${
                   isActiveDay
-                    ? 'border-amber-200/20 bg-amber-300/8'
+                    ? 'border-accent-200/20 bg-accent-300/8'
                     : hasBookings
-                      ? 'border-emerald-200/12 bg-white/6 shadow-[inset_0_0_0_1px_rgba(52,211,153,0.06)] hover:border-emerald-200/20 hover:bg-white/8'
-                      : 'border-white/8 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] hover:border-white/14 hover:bg-white/8'
+                      ? 'border-emerald-200/12 bg-paper shadow-[inset_0_0_0_1px_rgba(52,211,153,0.06)] hover:border-emerald-200/20 hover:bg-ink/8'
+                      : 'border-ink/8 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] hover:border-ink/14 hover:bg-ink/8'
                 }`}
               >
                 <div className="min-w-0">
@@ -78,10 +67,10 @@ export const BookingWeekView = ({
                     {dayLabel}
                   </p>
                   <div className="mt-1 flex items-baseline gap-2">
-                    <p className="text-lg font-semibold tracking-[-0.04em] text-white">
+                    <p className="text-lg font-semibold tracking-[-0.04em] text-ink">
                       {dateString.slice(-2)}
                     </p>
-                    <p className="truncate text-sm text-stone-400">
+                    <p className="truncate text-sm text-stone-600">
                       {dayBookings.length === 0
                         ? 'Brak wizyt'
                         : dayBookings.length === 1
@@ -94,7 +83,7 @@ export const BookingWeekView = ({
                 </div>
                 <div className="flex items-center gap-2">
                   {isActiveDay ? (
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-100">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-700">
                       Dzien
                     </span>
                   ) : null}
@@ -115,7 +104,7 @@ export const BookingWeekView = ({
           {bookingsByDate.map(({ dateString, bookings: dayBookings }) => {
             const hasBookings = dayBookings.length > 0;
             const isToday = dateString === today;
-            const isActiveDay = isToday;
+            const isActiveDay = dateString === selectedDate;
             const dayTitle = `${formatWeekdayLabel(dateString, {
               weekday: 'long',
             })} ${dateString.slice(-2)}`;
@@ -128,7 +117,7 @@ export const BookingWeekView = ({
                 key={dateString}
                 className={
                   isActiveDay
-                    ? '[&>details]:border-amber-200/20 [&>details]:bg-amber-300/8'
+                    ? '[&>details]:border-accent-200/20 [&>details]:bg-accent-300/8'
                     : hasBookings
                       ? '[&>details]:border-emerald-200/10 [&>details]:shadow-[inset_0_0_0_1px_rgba(52,211,153,0.05)]'
                       : ''
@@ -137,11 +126,11 @@ export const BookingWeekView = ({
                 <CollapsibleDetailSection
                   title={dayTitle}
                   countLabel={daySubtitle}
-                  defaultOpen={isToday}
+                  defaultOpen={dateString === selectedDate}
                   summaryBadge={
                     hasBookings && !isToday ? (
                       <span
-                        className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-[#1f2022] px-1.5 text-[10px] font-semibold ${getCountBadgeClassName(
+                        className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-[#272c33] px-1.5 text-[10px] font-semibold ${getCountBadgeClassName(
                           dayBookings.length,
                         )}`}
                         aria-label={`${dayBookings.length} ${dayBookings.length === 1 ? 'wizyta' : dayBookings.length < 5 ? 'wizyty' : 'wizyt'}`}
@@ -156,7 +145,7 @@ export const BookingWeekView = ({
                       <button
                         type="button"
                         onClick={() => onDaySelect(dateString)}
-                        className="rounded-full border border-white/10 bg-white/6 px-3 py-1.5 text-[11px] font-medium text-stone-200 transition hover:border-white/16 hover:bg-white/10 hover:text-white"
+                        className="rounded-full border border-ink/10 bg-paper px-3 py-1.5 text-[11px] font-medium text-stone-700 transition hover:border-ink/16 hover:bg-ink/10 hover:text-ink"
                       >
                         Otworz dzien
                       </button>
@@ -174,15 +163,15 @@ export const BookingWeekView = ({
                                 onClick={() => onSelect(booking.id)}
                                 isActive={isActiveBooking}
                                 mobileLeading={
-                                  <div className="truncate text-sm font-semibold tracking-[-0.03em] text-white">
+                                  <div className="truncate text-sm font-semibold tracking-[-0.03em] text-ink">
                                     {booking.time}
                                   </div>
                                 }
                                 mobileBody={
-                                  <p className="truncate text-sm font-medium text-white">
+                                  <p className="truncate text-sm font-medium text-ink">
                                     {booking.vehicle}{' '}
                                     <span className="text-stone-500">|</span>{' '}
-                                    <span className="text-stone-400">
+                                    <span className="text-stone-600">
                                       {booking.client}
                                     </span>
                                   </p>
@@ -198,17 +187,17 @@ export const BookingWeekView = ({
                                     <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-500">
                                       Start
                                     </div>
-                                    <div className="mt-0.5 text-base font-semibold tracking-[-0.03em] text-white">
+                                    <div className="mt-0.5 text-base font-semibold tracking-[-0.03em] text-ink">
                                       {booking.time}
                                     </div>
                                   </>
                                 }
                                 desktopBody={
                                   <>
-                                    <p className="truncate text-sm font-semibold text-white">
+                                    <p className="truncate text-sm font-semibold text-ink">
                                       {booking.vehicle}
                                     </p>
-                                    <p className="mt-0.5 truncate text-xs text-stone-400">
+                                    <p className="mt-0.5 truncate text-xs text-stone-600">
                                       {booking.client}
                                       <span className="px-1 text-stone-500">
                                         |
@@ -219,7 +208,7 @@ export const BookingWeekView = ({
                                 }
                                 desktopTrailing={
                                   <>
-                                    <p className="truncate text-xs text-stone-300">
+                                    <p className="truncate text-xs text-stone-600">
                                       {booking.amount}
                                     </p>
                                     <div className="mt-1 flex justify-end">
@@ -233,7 +222,7 @@ export const BookingWeekView = ({
                         })}
                       </div>
                     ) : (
-                      <div className="flex min-h-16 items-center justify-center rounded-2xl border border-dashed border-white/8 bg-black/12 px-4 text-center text-sm text-stone-500 sm:min-h-20">
+                      <div className="flex min-h-16 items-center justify-center rounded-lg border border-dashed border-ink/8 bg-paper px-4 text-center text-sm text-stone-500 sm:min-h-20">
                         Brak wizyt w tym dniu.
                       </div>
                     )}
@@ -250,14 +239,14 @@ export const BookingWeekView = ({
 
 const getCountBadgeClassName = (count: number) => {
   if (count === 0) {
-    return 'bg-white/6 text-stone-500';
+    return 'bg-paper text-stone-500';
   }
 
   if (count >= 4) {
-    return 'bg-rose-300/18 text-rose-100';
+    return 'bg-rose-50 text-rose-800';
   }
 
-  return 'bg-emerald-300/16 text-emerald-100';
+  return 'bg-emerald-50 text-emerald-800';
 };
 
 const getStatusDotClassName = (status: Booking['status']) => {
@@ -265,7 +254,7 @@ const getStatusDotClassName = (status: Booking['status']) => {
     case 'Nowa':
       return 'bg-sky-300';
     case 'Potwierdzona':
-      return 'bg-amber-300';
+      return 'bg-accent-300';
     case 'W realizacji':
       return 'bg-violet-300';
     case 'Gotowa do odbioru':

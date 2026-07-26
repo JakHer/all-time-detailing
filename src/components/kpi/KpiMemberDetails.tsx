@@ -2,9 +2,8 @@ import {
   getMemberScore,
   getScoreStatus,
   kpiCategories,
-  type KpiCategory,
-  type TeamMember,
-} from '../../data/kpi';
+} from '../../features/kpi/config';
+import type { KpiCategory, TeamMember } from '../../features/kpi/types';
 import { DetailCloseButton, DetailPanel } from '../details';
 import { DetailSummaryChip } from '../details';
 
@@ -36,14 +35,14 @@ export const KpiMemberDetails = ({
 
       <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-700">
             Szczegoly KPI
           </p>
           <h3
             className={
               isSheet
-                ? 'mt-1.5 wrap-break-word text-xl font-semibold tracking-[-0.04em] text-white sm:text-2xl'
-                : 'mt-1 wrap-break-word text-[1.65rem] font-semibold tracking-[-0.04em] text-white'
+                ? 'mt-1.5 wrap-break-word text-xl font-semibold tracking-[-0.04em] text-ink sm:text-2xl'
+                : 'mt-1 wrap-break-word text-[1.65rem] font-semibold tracking-[-0.04em] text-ink'
             }
           >
             {member.name}
@@ -75,7 +74,7 @@ export const KpiMemberDetails = ({
         ))}
       </div>
 
-      <div className="mt-5 rounded-3xl border border-dashed border-white/10 bg-black/15 px-4 py-6 text-sm leading-6 text-stone-400">
+      <div className="mt-5 rounded-lg border border-dashed border-ink/10 bg-paper px-4 py-6 text-sm leading-6 text-stone-400">
         Tu pojawi sie podsumowanie 1 na 1: mocne strony, obszary do poprawy i
         cele na kolejny miesiac.
       </div>
@@ -93,7 +92,7 @@ const KpiMetricPill = ({
   const progress = Math.round((value / category.max) * 100);
 
   return (
-    <div className="min-h-20 rounded-2xl border border-white/8 bg-black/14 px-3 py-3">
+    <div className="min-h-20 rounded-lg border border-ink/8 bg-paper px-3 py-3">
       <div className="flex items-start justify-between gap-2">
         <p className="truncate text-[10px] font-medium uppercase tracking-[0.12em] text-stone-500">
           {category.label}
@@ -102,12 +101,12 @@ const KpiMetricPill = ({
           {category.max}
         </span>
       </div>
-      <p className="mt-2 text-sm font-semibold tracking-[-0.02em] text-stone-200">
+      <p className="mt-2 text-sm font-semibold tracking-[-0.02em] text-stone-700">
         {value} / {category.max}
       </p>
-      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/8">
+      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-paper">
         <div
-          className="h-full rounded-full bg-amber-300"
+          className="h-full rounded-full bg-accent-300"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -121,7 +120,7 @@ const ReviewStatusBadge = ({
   status: ReturnType<typeof getScoreStatus>;
 }) => {
   return (
-    <span className="inline-flex w-fit items-center rounded-full border border-white/10 bg-white/6 px-3 py-1.5 text-xs font-medium text-stone-300">
+    <span className="inline-flex w-fit items-center rounded-full border border-ink/10 bg-paper px-3 py-1.5 text-xs font-medium text-stone-600">
       {status.label}
     </span>
   );
@@ -136,21 +135,21 @@ const ScoreSummary = ({
 }) => {
   return (
     <div
-      className={`flex flex-col justify-center rounded-2xl border border-amber-200/20 bg-amber-300/12 text-center ${
+      className={`flex flex-col justify-center rounded-lg border border-accent-200/20 bg-accent-300/12 text-center ${
         compact ? 'min-w-24 px-3 py-2' : 'h-full min-h-24 px-4'
       }`}
     >
-      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-100/70">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent-700/70">
         Razem
       </p>
       <p
-        className={`mt-1 font-semibold tracking-[-0.04em] text-amber-100 ${
+        className={`mt-1 font-semibold tracking-[-0.04em] text-accent-700 ${
           compact ? 'text-base' : 'text-2xl'
         }`}
       >
         {score}
       </p>
-      <p className="text-[10px] font-medium text-amber-100/60">/ 100 pkt</p>
+      <p className="text-[10px] font-medium text-accent-700/60">/ 100 pkt</p>
     </div>
   );
 };

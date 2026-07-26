@@ -1,39 +1,13 @@
-import { supabase } from './supabase';
-import {
-  mapBookingRowToViewModel,
-  formatPrice,
-} from '../features/bookings/api';
-import type { BookingRow } from '../features/bookings/types';
-import { getTodayDateString, getStartAndEndOfDay } from './dateUtils';
-import type { BookingStatus } from '../data/bookings';
-
-export type DashboardMetric = {
-  label: string;
-  value: string;
-  detail: string;
-};
-
-export type LiveJob = {
-  id: string;
-  date: string;
-  time: string;
-  vehicle: string;
-  client: string;
-  service: string;
-  amount: string;
-  status: BookingStatus;
-};
-
-export type FeaturedService = {
-  name: string;
-  description: string;
-};
-
-export type DashboardData = {
-  metrics: DashboardMetric[];
-  queue: LiveJob[];
-  featuredServices: FeaturedService[];
-};
+import { mapBookingRowToViewModel, formatPrice } from '../bookings/api';
+import type { BookingRow } from '../bookings/types';
+import { getTodayDateString, getStartAndEndOfDay } from '../../lib/dateUtils';
+import { supabase } from '../../lib/supabase';
+import type {
+  DashboardData,
+  DashboardMetric,
+  FeaturedService,
+  LiveJob,
+} from './types';
 
 export const fetchDashboardData = async (): Promise<DashboardData> => {
   const today = getTodayDateString();

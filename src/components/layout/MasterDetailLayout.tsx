@@ -17,9 +17,9 @@ export const MasterDetailLayout = ({
 }: MasterDetailLayoutProps) => {
   return (
     <section
-      className={`grid min-h-180 min-w-0 gap-6 ${
+      className={`grid min-w-0 gap-6 ${
         showDetails
-          ? '2xl:grid-cols-[minmax(0,1fr)_minmax(0,500px)] 2xl:items-start'
+          ? '2xl:min-h-180 2xl:grid-cols-[minmax(0,1fr)_minmax(0,500px)] 2xl:items-start'
           : ''
       } ${className}`.trim()}
       style={{ overflowAnchor: 'none' }}

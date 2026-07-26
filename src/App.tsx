@@ -44,7 +44,7 @@ const KpiPage = lazy(() =>
 
 const RouteFallback = () => {
   return (
-    <div className="grid min-h-120 place-items-center rounded-3xl border border-white/10 bg-white/4 p-6 text-sm text-stone-400 sm:rounded-4xl">
+    <div className="grid min-h-120 place-items-center rounded-lg border border-ink/10 bg-paper p-6 text-sm text-stone-400 sm:rounded-lg">
       Ladowanie widoku...
     </div>
   );

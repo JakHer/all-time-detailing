@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { Minus, Plus, X } from 'lucide-react';
-import type { GalleryImageWithRelations } from '../../lib/gallery';
+import type { GalleryImageWithRelations } from '../../features/gallery/types';
 import { GalleryImageThumbnail } from './GalleryImageThumbnail';
 import type {
   Realization,
@@ -42,18 +42,18 @@ export const GalleryRealizationPreviewDialog = ({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 animate-in fade-in bg-black/92 backdrop-blur-sm transition-all duration-150" />
-        <Dialog.Content className="fixed inset-0 z-50 flex h-dvh flex-col overflow-hidden bg-[#0d0e10] outline-none">
+        <Dialog.Overlay className="fixed inset-0 z-50 animate-in fade-in bg-ink/92 backdrop-blur-sm transition-all duration-150" />
+        <Dialog.Content className="fixed inset-0 z-50 flex h-dvh flex-col overflow-hidden bg-paper outline-none">
           <div className="flex-1 overflow-y-auto px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] sm:px-8">
             <div className="mx-auto w-full max-w-6xl">
-              <div className="mb-6 flex items-start justify-between gap-4 border-b border-white/8 pb-4 sm:mb-8 sm:gap-6">
+              <div className="mb-6 flex items-start justify-between gap-4 border-b border-ink/8 pb-4 sm:mb-8 sm:gap-6">
                 <div>
                   <div className="flex items-center gap-3">
                     <span
                       className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider sm:px-3 sm:py-1 sm:text-[10px] ${
                         realization?.isIndependent
                           ? 'bg-blue-500/20 text-blue-400'
-                          : 'bg-amber-500/20 text-amber-400'
+                          : 'bg-accent-500/20 text-accent-400'
                       }`}
                     >
                       {realization?.isIndependent ? 'Projekt' : 'Realizacja'}
@@ -62,14 +62,14 @@ export const GalleryRealizationPreviewDialog = ({
                       {realization?.date}
                     </span>
                   </div>
-                  <h2 className="mt-2 text-2xl font-semibold text-white sm:mt-3 sm:text-4xl">
+                  <h2 className="mt-2 text-2xl font-semibold text-ink sm:mt-3 sm:text-4xl">
                     {realization?.title}
                   </h2>
                   <p className="mt-1 text-sm text-stone-400 sm:mt-2 sm:text-xl">
                     {vehicle?.make} {vehicle?.model} ({vehicle?.registration})
                   </p>
                 </div>
-                <Dialog.Close className="rounded-full bg-white/5 p-2 text-stone-400 transition-colors hover:bg-white/10 hover:text-white sm:p-3">
+                <Dialog.Close className="rounded-full bg-paper p-2 text-stone-400 transition-colors hover:bg-ink/10 hover:text-ink sm:p-3">
                   <X className="h-5 w-5 sm:h-6 sm:w-6" />
                 </Dialog.Close>
               </div>
@@ -101,7 +101,7 @@ export const GalleryRealizationPreviewDialog = ({
                       <ThumbnailSection
                         title="Przed usluga"
                         titleClassName="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-stone-500"
-                        titleDotClassName="bg-amber-400"
+                        titleDotClassName="bg-accent-400"
                         images={buckets.beforeImages}
                         selectedPreviewImageId={
                           selectedPreviewImage?.id ?? null
@@ -171,7 +171,7 @@ const PreviewImagePanel = ({
   onResetPreviewZoom,
 }: PreviewImagePanelProps) => {
   return (
-    <section className="rounded-4xl border border-white/10 bg-white/5 p-4 shadow-[0_20px_80px_rgba(0,0,0,0.35)]">
+    <section className="rounded-lg border border-ink/10 bg-paper p-4 shadow-[0_20px_80px_rgba(0,0,0,0.35)]">
       <div className="mb-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-400">
@@ -186,7 +186,7 @@ const PreviewImagePanel = ({
           <button
             type="button"
             onClick={onPreviewZoomOut}
-            className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/6 text-white transition hover:border-white/16 hover:bg-white/10"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-ink/10 bg-paper text-ink transition hover:border-ink/16 hover:bg-ink/10"
             aria-label="Pomniejsz zdjecie"
           >
             <Minus className="h-4 w-4" />
@@ -194,14 +194,14 @@ const PreviewImagePanel = ({
           <button
             type="button"
             onClick={onResetPreviewZoom}
-            className="rounded-2xl border border-white/10 bg-white/6 px-4 py-2 text-sm font-medium text-white transition hover:border-white/16 hover:bg-white/10"
+            className="rounded-lg border border-ink/10 bg-paper px-4 py-2 text-sm font-medium text-ink transition hover:border-ink/16 hover:bg-ink/10"
           >
             {Math.round(previewZoom * 100)}%
           </button>
           <button
             type="button"
             onClick={onPreviewZoomIn}
-            className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/6 text-white transition hover:border-white/16 hover:bg-white/10"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-ink/10 bg-paper text-ink transition hover:border-ink/16 hover:bg-ink/10"
             aria-label="Powieksz zdjecie"
           >
             <Plus className="h-4 w-4" />
@@ -209,7 +209,7 @@ const PreviewImagePanel = ({
         </div>
       </div>
 
-      <div className="flex min-h-105 items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-black/30 p-4">
+      <div className="flex min-h-105 items-center justify-center overflow-hidden rounded-lg border border-ink/10 bg-paper p-4">
         <img
           key={image.id}
           src={image.image_url}
@@ -277,7 +277,7 @@ const ThumbnailSection = ({
         ))}
         {images.length === 0 && emptyLabel ? (
           <div
-            className={`${emptyClassName} flex items-center justify-center rounded-3xl border border-dashed border-white/10 py-8 text-xs text-stone-500`}
+            className={`${emptyClassName} flex items-center justify-center rounded-lg border border-dashed border-ink/10 py-8 text-xs text-stone-500`}
           >
             {emptyLabel}
           </div>

@@ -26,12 +26,12 @@ export const ServiceDetails = ({
   const isSheet = variant === 'sheet';
   const headerGapClassName = 'gap-3';
   const titleClassName = isSheet
-    ? 'mt-1.5 wrap-break-word text-2xl font-semibold tracking-[-0.04em] text-white'
-    : 'mt-1 wrap-break-word text-[1.65rem] font-semibold tracking-[-0.04em] text-white';
+    ? 'mt-1.5 wrap-break-word text-2xl font-semibold tracking-[-0.04em] text-ink'
+    : 'mt-1 wrap-break-word text-[1.65rem] font-semibold tracking-[-0.04em] text-ink';
   const statusMetaClassName = 'mt-1 text-sm text-stone-400';
 
   if (isLoading) {
-    return <Skeleton className="min-h-160 rounded-4xl" />;
+    return <Skeleton className="min-h-160 rounded-lg" />;
   }
 
   if (!service) {
@@ -60,11 +60,11 @@ export const ServiceDetails = ({
       >
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600">
               Szczegoly uslugi
             </p>
             {!service.is_active ? (
-              <span className="rounded-full bg-rose-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-300">
+              <span className="rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-800">
                 Nieaktywna
               </span>
             ) : null}
@@ -108,7 +108,7 @@ export const ServiceDetails = ({
         icon={<Info className="h-4.5 w-4.5" />}
       >
         {service.description ? (
-          <p className="wrap-break-word text-sm leading-6 text-stone-300">
+          <p className="wrap-break-word text-sm leading-6 text-stone-600">
             {service.description}
           </p>
         ) : (

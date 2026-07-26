@@ -10,11 +10,11 @@ export const MobilePageHeader = ({
   chips = [],
 }: MobilePageHeaderProps) => {
   return (
-    <header className="rounded-3xl border border-white/10 bg-white/4 p-3 shadow-lg sm:hidden">
+    <header className="rounded-lg border border-ink/10 bg-paper p-3 shadow-[0_1px_2px_rgba(31,41,51,0.08)] sm:hidden">
       <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">
         {eyebrow}
       </p>
-      <h2 className="mt-1 text-xl font-semibold tracking-tight text-white">
+      <h2 className="mt-1 text-xl font-semibold tracking-tight text-ink">
         {title}
       </h2>
       {chips.length > 0 ? (
@@ -22,7 +22,7 @@ export const MobilePageHeader = ({
           {chips.map((chip) => (
             <div
               key={chip}
-              className="rounded-full bg-white/5 px-3 py-1 text-[10px] font-medium text-stone-400"
+              className="rounded-full border border-ink/8 bg-paper px-3 py-1 text-[10px] font-medium text-stone-600"
             >
               {chip}
             </div>

@@ -120,14 +120,14 @@ export const ServicesPage = () => {
       <div className="hidden sm:block">
         <PageIntro
           eyebrow="Uslugi"
-          title="Pakiety, cennik i standardy realizacji"
-          metrics={metrics}
+          title="Katalog uslug"
+          summary={metrics[1]}
         />
       </div>
 
       <MobilePageHeader
         eyebrow="Uslugi"
-        title="Oferta studia"
+        title="Katalog uslug"
         chips={[
           `${metricsData?.totalServices ?? totalServices} uslug`,
           `${metricsData?.activeServices ?? 0} aktywne`,

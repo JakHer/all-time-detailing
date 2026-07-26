@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import type { LiveJob } from '../../lib/dashboard';
+import type { LiveJob } from '../../features/dashboard/types';
 import { formatShortDate, getTodayDateString } from '../../lib/dateUtils';
 import { SelectableListItem } from '../entity/SelectableListItem';
 import { StatusBadge } from '../primitives/StatusBadge';
@@ -42,13 +42,13 @@ export const LiveQueueSection = ({
   ].filter(Boolean) as string[];
 
   return (
-    <article className="rounded-3xl border border-white/10 bg-white/6 p-4 shadow-lg sm:rounded-4xl sm:p-7">
+    <article className="rounded-lg border border-ink/10 bg-paper p-4 shadow-[0_1px_2px_rgba(31,41,51,0.08)] sm:rounded-lg sm:p-7">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500 sm:text-xs sm:text-stone-400">
             Rytm dnia
           </p>
-          <h3 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:mt-2 sm:text-3xl sm:tracking-[-0.04em]">
+          <h3 className="mt-1 text-2xl font-semibold tracking-tight text-ink sm:mt-2 sm:text-3xl sm:tracking-[-0.04em]">
             Kolejka zleceń
           </h3>
         </div>
@@ -62,14 +62,14 @@ export const LiveQueueSection = ({
             </>
           ) : (
             <>
-              <div className="inline-flex w-fit whitespace-nowrap rounded-full border border-amber-200/20 bg-amber-300/12 px-3 py-1 text-[10px] font-semibold text-amber-100 sm:text-xs">
+              <div className="inline-flex w-fit whitespace-nowrap rounded-full border border-accent-200/20 bg-accent-300/12 px-3 py-1 text-[10px] font-semibold text-accent-700 sm:text-xs">
                 {todayDate}
               </div>
-              <div className="inline-flex w-fit whitespace-nowrap rounded-full border border-white/12 bg-black/20 px-3 py-1 text-[10px] font-semibold text-white sm:text-xs">
+              <div className="inline-flex w-fit whitespace-nowrap rounded-full border border-ink/12 bg-paper px-3 py-1 text-[10px] font-semibold text-ink sm:text-xs">
                 {jobs.length} {getJobsLabel(jobs.length)}
               </div>
               {statusLabelParts.length > 0 ? (
-                <div className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/6 px-3 py-1 text-[10px] font-medium text-stone-300 sm:inline-flex sm:text-xs">
+                <div className="hidden items-center gap-1.5 rounded-full border border-ink/10 bg-paper px-3 py-1 text-[10px] font-medium text-stone-600 sm:inline-flex sm:text-xs">
                   {statusLabelParts.join(' • ')}
                 </div>
               ) : null}
@@ -83,11 +83,11 @@ export const LiveQueueSection = ({
           Array.from({ length: 3 }).map((_, i) => (
             <Skeleton
               key={i}
-              className="h-24 rounded-2xl sm:h-27.5 sm:rounded-[26px]"
+              className="h-24 rounded-lg sm:h-27.5 sm:rounded-lg"
             />
           ))
         ) : jobs.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-white/10 bg-black/15 px-4 py-8 text-center text-sm leading-7 text-stone-400 sm:rounded-3xl">
+          <div className="rounded-lg border border-dashed border-ink/10 bg-paper px-4 py-8 text-center text-sm leading-7 text-stone-400 sm:rounded-lg">
             Brak zaplanowanych wizyt na dziś.
           </div>
         ) : (
@@ -99,12 +99,12 @@ export const LiveQueueSection = ({
                 }
                 isActive={false}
                 mobileLeading={
-                  <div className="truncate text-sm font-semibold tracking-[-0.03em] text-white">
+                  <div className="truncate text-sm font-semibold tracking-[-0.03em] text-ink">
                     {job.time}
                   </div>
                 }
                 mobileBody={
-                  <p className="truncate text-sm font-medium text-white">
+                  <p className="truncate text-sm font-medium text-ink">
                     {job.vehicle} <span className="text-stone-500">|</span>{' '}
                     <span className="text-stone-400">{job.client}</span>
                   </p>
@@ -116,13 +116,13 @@ export const LiveQueueSection = ({
                   />
                 }
                 desktopLeading={
-                  <div className="text-base font-semibold tracking-[-0.03em] text-white">
+                  <div className="text-base font-semibold tracking-[-0.03em] text-ink">
                     {job.time}
                   </div>
                 }
                 desktopBody={
                   <>
-                    <p className="truncate text-sm font-semibold text-white">
+                    <p className="truncate text-sm font-semibold text-ink">
                       {job.vehicle}
                     </p>
                     <p className="mt-0.5 truncate text-xs text-stone-400">
@@ -134,7 +134,7 @@ export const LiveQueueSection = ({
                 }
                 desktopTrailing={
                   <>
-                    <p className="truncate text-xs text-stone-300">
+                    <p className="truncate text-xs text-stone-600">
                       {job.amount}
                     </p>
                     <div className="mt-1 flex justify-end">
@@ -156,7 +156,7 @@ const getStatusDotClassName = (status: LiveJob['status']) => {
     case 'Nowa':
       return 'bg-sky-300';
     case 'Potwierdzona':
-      return 'bg-amber-300';
+      return 'bg-accent-300';
     case 'W realizacji':
       return 'bg-violet-300';
     case 'Gotowa do odbioru':

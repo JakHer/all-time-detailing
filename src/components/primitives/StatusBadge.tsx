@@ -1,12 +1,11 @@
-import type { BookingStatus } from '../../data/bookings';
+import type { BookingStatus } from '../../features/bookings/types';
 
 const statusStyles: Record<BookingStatus, string> = {
-  Nowa: 'border-sky-300/20 bg-sky-300/12 text-sky-100',
-  Potwierdzona: 'border-amber-300/20 bg-amber-300/12 text-amber-100',
-  'W realizacji': 'border-violet-300/20 bg-violet-300/12 text-violet-100',
-  'Gotowa do odbioru':
-    'border-emerald-300/20 bg-emerald-300/12 text-emerald-100',
-  Anulowana: 'border-rose-300/20 bg-rose-300/12 text-rose-100',
+  Nowa: 'border-sky-200 bg-sky-100 text-sky-800',
+  Potwierdzona: 'border-accent-200 bg-accent-100 text-accent-800',
+  'W realizacji': 'border-violet-200 bg-violet-100 text-violet-800',
+  'Gotowa do odbioru': 'border-emerald-200 bg-emerald-100 text-emerald-800',
+  Anulowana: 'border-rose-200 bg-rose-100 text-rose-800',
 };
 
 type StatusBadgeProps = {

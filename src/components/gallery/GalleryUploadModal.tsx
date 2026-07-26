@@ -9,9 +9,10 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import type { Booking } from '../../data/bookings';
+import type { Booking } from '../../features/bookings/types';
 import { fetchBookings } from '../../features/bookings/api';
-import { useUploadGalleryImage, type GalleryImage } from '../../lib/gallery';
+import { useUploadGalleryImage } from '../../features/gallery/hooks';
+import type { GalleryImage } from '../../features/gallery/types';
 import { useVehicleOptions } from '../../features/vehicles/hooks';
 import { Select } from '../primitives/Select';
 import { inputClassName } from '../forms/FormElements';
@@ -146,14 +147,14 @@ export const GalleryUploadModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-full rounded-2xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-medium text-white transition hover:bg-white/10 md:w-auto"
+            className="w-full rounded-lg border border-ink/10 bg-paper px-6 py-3 text-sm font-medium text-ink transition hover:bg-ink/10 md:w-auto"
           >
             Anuluj
           </button>
           <button
             type="submit"
             disabled={!file || isUploading || !resolvedVehicleId}
-            className="flex w-full items-center justify-center rounded-2xl bg-amber-400 px-8 py-3 text-sm font-bold text-black shadow-[0_10px_20px_rgba(251,191,36,0.2)] transition hover:-translate-y-0.5 hover:bg-amber-300 disabled:opacity-50 disabled:hover:translate-y-0 md:w-auto"
+            className="flex w-full items-center justify-center rounded-lg bg-accent-400 px-8 py-3 text-sm font-bold text-paper shadow-[0_10px_20px_rgba(77,156,255,0.2)] transition hover:-translate-y-0.5 hover:bg-accent-300 disabled:opacity-50 disabled:hover:translate-y-0 md:w-auto"
           >
             {isUploading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -167,10 +168,10 @@ export const GalleryUploadModal = ({
       }
     >
       <div
-        className={`group relative flex h-56 cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed transition-all ${
+        className={`group relative flex h-56 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed transition-all ${
           file
-            ? 'border-amber-400/50 bg-amber-400/5'
-            : 'border-white/10 bg-white/2 hover:border-amber-400/30 hover:bg-amber-400/5'
+            ? 'border-accent-400/50 bg-accent-400/5'
+            : 'border-ink/10 bg-paper hover:border-accent-400/30 hover:bg-accent-400/5'
         }`}
         onClick={() => document.getElementById('file-upload')?.click()}
       >
@@ -186,18 +187,18 @@ export const GalleryUploadModal = ({
             <img
               src={previewUrl}
               alt="Podgląd"
-              className="h-32 w-48 rounded-2xl border border-white/10 object-cover shadow-2xl"
+              className="h-32 w-48 rounded-lg border border-ink/10 object-cover shadow-2xl"
             />
-            <p className="mt-3 text-xs font-bold uppercase tracking-widest text-amber-200">
+            <p className="mt-3 text-xs font-bold uppercase tracking-widest text-accent-700">
               {file?.name}
             </p>
           </div>
         ) : (
           <>
-            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5 text-stone-400 transition-all duration-300 group-hover:scale-110 group-hover:text-amber-400">
+            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-lg bg-paper text-stone-400 transition-all duration-300 group-hover:scale-110 group-hover:text-accent-400">
               <Upload className="h-7 w-7" />
             </div>
-            <p className="text-sm font-bold text-stone-300">
+            <p className="text-sm font-bold text-stone-600">
               Kliknij, aby wybrać zdjęcie
             </p>
             <p className="mt-1 text-xs text-stone-500">
@@ -210,7 +211,7 @@ export const GalleryUploadModal = ({
       {!initialBookingId ? (
         <section className="space-y-4">
           <div className="flex items-center gap-2.5">
-            <Layout className="h-4 w-4 text-amber-400" />
+            <Layout className="h-4 w-4 text-accent-400" />
             <h3 className="text-[11px] font-bold uppercase tracking-widest text-stone-500">
               Miejsce docelowe
             </h3>
@@ -222,10 +223,10 @@ export const GalleryUploadModal = ({
                 setMode('documentation');
                 setType('Before');
               }}
-              className={`rounded-xl py-3 text-xs font-bold uppercase tracking-widest transition-all ${
+              className={`rounded-md py-3 text-xs font-bold uppercase tracking-widest transition-all ${
                 mode === 'documentation'
-                  ? 'bg-amber-400 text-black shadow-lg'
-                  : 'bg-white/5 text-stone-400 hover:bg-white/10'
+                  ? 'bg-accent-400 text-paper shadow-lg'
+                  : 'bg-paper text-stone-400 hover:bg-ink/10'
               }`}
             >
               Do realizacji
@@ -237,10 +238,10 @@ export const GalleryUploadModal = ({
                 setBookingId('');
                 setType('Finished');
               }}
-              className={`rounded-xl py-3 text-xs font-bold uppercase tracking-widest transition-all ${
+              className={`rounded-md py-3 text-xs font-bold uppercase tracking-widest transition-all ${
                 mode === 'portfolio'
-                  ? 'bg-amber-400 text-black shadow-lg'
-                  : 'bg-white/5 text-stone-400 hover:bg-white/10'
+                  ? 'bg-accent-400 text-paper shadow-lg'
+                  : 'bg-paper text-stone-400 hover:bg-ink/10'
               }`}
             >
               Do portfolio
@@ -251,7 +252,7 @@ export const GalleryUploadModal = ({
 
       <section className="space-y-6">
         <div className="flex items-center gap-2.5">
-          <Info className="h-4 w-4 text-amber-400" />
+          <Info className="h-4 w-4 text-accent-400" />
           <h3 className="text-[11px] font-bold uppercase tracking-widest text-stone-500">
             Informacje o zdjęciu
           </h3>
@@ -293,10 +294,10 @@ export const GalleryUploadModal = ({
                       key={option.id}
                       type="button"
                       onClick={() => setType(option.id)}
-                      className={`rounded-xl border py-2.5 text-[10px] font-bold uppercase tracking-widest transition-all ${
+                      className={`rounded-md border py-2.5 text-[10px] font-bold uppercase tracking-widest transition-all ${
                         type === option.id
-                          ? 'border-amber-400/30 bg-amber-400/20 text-amber-400'
-                          : 'border-transparent bg-white/5 text-stone-500 hover:bg-white/10'
+                          ? 'border-accent-400/30 bg-accent-400/20 text-accent-400'
+                          : 'border-transparent bg-paper text-stone-500 hover:bg-ink/10'
                       }`}
                     >
                       {option.label}
@@ -316,14 +317,14 @@ export const GalleryUploadModal = ({
                         key={booking.id}
                         type="button"
                         onClick={() => setBookingId(booking.id)}
-                        className={`flex items-center justify-between rounded-2xl border p-4 text-left transition-all ${
+                        className={`flex items-center justify-between rounded-lg border p-4 text-left transition-all ${
                           bookingId === booking.id
-                            ? 'border-amber-400/50 bg-amber-400/10'
-                            : 'border-white/5 bg-white/2 hover:bg-white/5'
+                            ? 'border-accent-400/50 bg-accent-400/10'
+                            : 'border-ink/5 bg-paper hover:bg-ink/5'
                         }`}
                       >
                         <div className="min-w-0">
-                          <p className="truncate text-xs font-bold text-white">
+                          <p className="truncate text-xs font-bold text-ink">
                             {booking.service}
                           </p>
                           <p className="mt-1 text-[10px] font-medium uppercase text-stone-500">
@@ -331,7 +332,7 @@ export const GalleryUploadModal = ({
                           </p>
                         </div>
                         {bookingId === booking.id ? (
-                          <CheckCircle2 className="h-4 w-4 text-amber-400" />
+                          <CheckCircle2 className="h-4 w-4 text-accent-400" />
                         ) : null}
                       </button>
                     ))}

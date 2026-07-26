@@ -160,7 +160,11 @@ export const CustomersPage = () => {
       style={{ overflowAnchor: 'none' }}
     >
       <div className="hidden sm:block">
-        <PageIntro eyebrow="Klienci" title="Baza klientow" metrics={metrics} />
+        <PageIntro
+          eyebrow="Klienci"
+          title="Baza klientow"
+          summary={metrics[0]}
+        />
       </div>
 
       <MobilePageHeader

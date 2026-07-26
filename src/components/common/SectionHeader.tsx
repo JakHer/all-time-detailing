@@ -19,7 +19,7 @@ export const SectionHeader = ({
 }: SectionHeaderProps) => {
   const titleClassName =
     variant === 'card'
-      ? 'text-2xl font-semibold tracking-[-0.04em] text-white sm:text-3xl'
+      ? 'text-2xl font-semibold tracking-[-0.04em] text-ink sm:text-3xl'
       : textStyles.sectionTitle;
 
   return (

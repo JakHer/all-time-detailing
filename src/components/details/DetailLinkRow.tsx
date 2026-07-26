@@ -15,10 +15,10 @@ export const DetailLinkRow = ({
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full min-w-0 items-center justify-between gap-3 rounded-2xl border border-white/8 bg-white/6 px-3.5 py-3 text-left transition hover:border-white/14 hover:bg-white/8"
+      className="flex w-full min-w-0 items-center justify-between gap-3 rounded-lg border border-ink/8 bg-paper px-3.5 py-3 text-left transition hover:border-ink/14 hover:bg-ink/8"
     >
       <div className="min-w-0">
-        <p className="truncate text-sm font-semibold text-white">{label}</p>
+        <p className="truncate text-sm font-semibold text-ink">{label}</p>
         {description ? (
           <p className="mt-1 truncate text-xs text-stone-500">{description}</p>
         ) : null}

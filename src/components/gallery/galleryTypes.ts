@@ -1,4 +1,4 @@
-import type { GalleryImageWithRelations } from '../../lib/gallery';
+import type { GalleryImageWithRelations } from '../../features/gallery/types';
 
 export type Realization = {
   id: string;
