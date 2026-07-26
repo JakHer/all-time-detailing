@@ -35,7 +35,7 @@ export const fetchDashboardData = async (): Promise<DashboardData> => {
       .order('scheduled_at', { ascending: true }),
     supabase
       .from('services')
-      .select('name, description')
+      .select('id, name, description')
       .eq('is_active', true)
       .limit(3),
   ]);
@@ -90,6 +90,7 @@ export const fetchDashboardData = async (): Promise<DashboardData> => {
   }));
 
   const featuredServices: FeaturedService[] = servicesResult.data.map((s) => ({
+    id: s.id,
     name: s.name,
     description: s.description || '',
   }));
