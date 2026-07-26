@@ -6,11 +6,11 @@ type DetailLinkRowProps = {
   onClick: () => void;
 };
 
-export function DetailLinkRow({
+export const DetailLinkRow = ({
   label,
   description,
   onClick,
-}: DetailLinkRowProps) {
+}: DetailLinkRowProps) => {
   return (
     <button
       type="button"
@@ -26,4 +26,4 @@ export function DetailLinkRow({
       <ChevronRight className="h-4.5 w-4.5 shrink-0 text-stone-500" />
     </button>
   );
-}
+};

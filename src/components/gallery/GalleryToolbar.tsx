@@ -7,11 +7,11 @@ type GalleryToolbarProps = {
   onUploadClick: () => void;
 };
 
-export function GalleryToolbar({
+export const GalleryToolbar = ({
   query,
   onQueryChange,
   onUploadClick,
-}: GalleryToolbarProps) {
+}: GalleryToolbarProps) => {
   return (
     <section className="rounded-4xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.04))] p-5 shadow-[0_24px_100px_rgba(0,0,0,0.28)] md:p-6">
       <div className="flex flex-col gap-6">
@@ -55,4 +55,4 @@ export function GalleryToolbar({
       </div>
     </section>
   );
-}
+};

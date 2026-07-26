@@ -10,13 +10,13 @@ type LiveQueueSectionProps = {
   isLoading: boolean;
 };
 
-function getJobsLabel(count: number) {
+const getJobsLabel = (count: number) => {
   if (count === 1) return 'zlecenie dziś';
   if (count >= 2 && count <= 4) return 'zlecenia dziś';
   return 'zleceń dziś';
-}
+};
 
-export function LiveQueueSection({ queue, isLoading }: LiveQueueSectionProps) {
+export const LiveQueueSection = ({ queue, isLoading }: LiveQueueSectionProps) => {
   const navigate = useNavigate();
   const jobs = queue ?? [];
   const todayDate = formatShortDate(getTodayDateString());
@@ -146,9 +146,9 @@ export function LiveQueueSection({ queue, isLoading }: LiveQueueSectionProps) {
       </div>
     </article>
   );
-}
+};
 
-function getStatusDotClassName(status: LiveJob['status']) {
+const getStatusDotClassName = (status: LiveJob['status']) => {
   switch (status) {
     case 'Nowa':
       return 'bg-sky-300';
@@ -163,4 +163,4 @@ function getStatusDotClassName(status: LiveJob['status']) {
     default:
       return 'bg-stone-400';
   }
-}
+};

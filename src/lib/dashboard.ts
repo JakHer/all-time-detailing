@@ -35,7 +35,7 @@ export type DashboardData = {
   featuredServices: FeaturedService[];
 };
 
-export async function fetchDashboardData(): Promise<DashboardData> {
+export const fetchDashboardData = async (): Promise<DashboardData> => {
   const today = getTodayDateString();
   const { start, end } = getStartAndEndOfDay(today);
 
@@ -125,4 +125,4 @@ export async function fetchDashboardData(): Promise<DashboardData> {
     queue,
     featuredServices,
   };
-}
+};

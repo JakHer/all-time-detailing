@@ -8,7 +8,7 @@ import { fetchDashboardData } from '../lib/dashboard';
 
 const dashboardQueryKey = ['dashboard'] as const;
 
-export function DashboardPage() {
+export const DashboardPage = () => {
   const { data, isLoading, isError } = useQuery({
     queryKey: dashboardQueryKey,
     queryFn: fetchDashboardData,
@@ -54,4 +54,4 @@ export function DashboardPage() {
       </section>
     </>
   );
-}
+};

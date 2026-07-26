@@ -13,7 +13,7 @@ type VehicleListProps = {
   onLoadMore: () => void;
 };
 
-export function VehicleList({
+export const VehicleList = ({
   vehicles,
   selectedVehicleId,
   onSelect,
@@ -21,7 +21,7 @@ export function VehicleList({
   hasNextPage,
   isFetchingNextPage,
   onLoadMore,
-}: VehicleListProps) {
+}: VehicleListProps) => {
   return (
     <article className={surfaceStyles.entityList}>
       <div className={layoutStyles.listHeaderDesktop}>
@@ -86,4 +86,4 @@ export function VehicleList({
       </div>
     </article>
   );
-}
+};

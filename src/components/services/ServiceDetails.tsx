@@ -19,14 +19,14 @@ type ServiceDetailsProps = {
   variant?: 'card' | 'sheet';
 };
 
-export function ServiceDetails({
+export const ServiceDetails = ({
   service,
   isLoading = false,
   onEditClick,
   onDeleteClick,
   onCloseClick,
   variant = 'card',
-}: ServiceDetailsProps) {
+}: ServiceDetailsProps) => {
   const isSheet = variant === 'sheet';
   const headerGapClassName = 'gap-3';
   const titleClassName = isSheet
@@ -121,9 +121,9 @@ export function ServiceDetails({
       </CollapsibleDetailSection>
     </DetailPanel>
   );
-}
+};
 
-function formatServiceDuration(durationMinutes: number) {
+const formatServiceDuration = (durationMinutes: number) => {
   if (durationMinutes < 60) {
     return `${durationMinutes} min`;
   }
@@ -135,4 +135,4 @@ function formatServiceDuration(durationMinutes: number) {
   }
 
   return `${hours.toFixed(1).replace('.', ',')} h`;
-}
+};

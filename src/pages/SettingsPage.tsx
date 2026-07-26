@@ -2,7 +2,7 @@ import { PageIntro } from '../components/common/PageIntro';
 import { SectionCard } from '../components/common/SectionCard';
 import { MobilePageHeader } from '../components/common/MobilePageHeader';
 
-export function SettingsPage() {
+export const SettingsPage = () => {
   return (
     <>
       <div className="hidden sm:block">
@@ -40,4 +40,4 @@ export function SettingsPage() {
       </section>
     </>
   );
-}
+};

@@ -13,7 +13,7 @@ type CustomerListProps = {
   onLoadMore: () => void;
 };
 
-export function CustomerList({
+export const CustomerList = ({
   customers,
   selectedCustomerId,
   onSelect,
@@ -21,7 +21,7 @@ export function CustomerList({
   hasNextPage,
   isFetchingNextPage,
   onLoadMore,
-}: CustomerListProps) {
+}: CustomerListProps) => {
   return (
     <article className={surfaceStyles.entityList}>
       <div className={layoutStyles.listHeaderDesktop}>
@@ -123,4 +123,4 @@ export function CustomerList({
       </div>
     </article>
   );
-}
+};

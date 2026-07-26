@@ -26,13 +26,13 @@ type ServiceModalProps = {
   title: string;
 };
 
-export function ServiceModal({
+export const ServiceModal = ({
   isOpen,
   onClose,
   onSubmit,
   initialData,
   title,
-}: ServiceModalProps) {
+}: ServiceModalProps) => {
   const {
     register,
     handleSubmit,
@@ -170,4 +170,4 @@ export function ServiceModal({
       </section>
     </FormModal>
   );
-}
+};

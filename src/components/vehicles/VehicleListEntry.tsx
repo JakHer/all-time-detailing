@@ -14,7 +14,7 @@ type VehicleListEntryProps = {
   trailingMode?: 'count' | 'detail';
 };
 
-export function VehicleListEntry({
+export const VehicleListEntry = ({
   registration,
   make,
   model,
@@ -25,7 +25,7 @@ export function VehicleListEntry({
   isActive = false,
   onClick,
   trailingMode = 'count',
-}: VehicleListEntryProps) {
+}: VehicleListEntryProps) => {
   return (
     <SelectableListItem
       onClick={onClick}
@@ -103,10 +103,10 @@ export function VehicleListEntry({
       }
     />
   );
-}
+};
 
-function getBookingLabel(count: number) {
+const getBookingLabel = (count: number) => {
   if (count === 1) return 'wizyta';
   if (count >= 2 && count <= 4) return 'wizyty';
   return 'wizyt';
-}
+};

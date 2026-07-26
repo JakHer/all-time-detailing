@@ -10,14 +10,14 @@ type CollapsibleDetailSectionProps = {
   summaryBadge?: ReactNode;
 };
 
-export function CollapsibleDetailSection({
+export const CollapsibleDetailSection = ({
   title,
   icon,
   children,
   defaultOpen = false,
   countLabel,
   summaryBadge,
-}: CollapsibleDetailSectionProps) {
+}: CollapsibleDetailSectionProps) => {
   return (
     <details
       className="group mt-4 overflow-hidden rounded-3xl border border-white/8 bg-black/18"
@@ -41,4 +41,4 @@ export function CollapsibleDetailSection({
       <div className="border-t border-white/8 px-4 py-3">{children}</div>
     </details>
   );
-}
+};

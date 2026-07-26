@@ -57,13 +57,13 @@ export const vehiclesKeys = {
 
 const VEHICLES_PAGE_SIZE = 10;
 
-export async function getVehiclesPage({
+export const getVehiclesPage = async ({
   query = '',
   offset = 0,
 }: {
   query?: string;
   offset?: number;
-}): Promise<VehiclesPage> {
+}): Promise<VehiclesPage> => {
   let request = supabase
     .from('vehicles')
     .select(
@@ -113,9 +113,9 @@ export async function getVehiclesPage({
     totalCount,
     nextOffset,
   };
-}
+};
 
-export async function getVehicle(id: string): Promise<VehicleWithRelations> {
+export const getVehicle = async (id: string): Promise<VehicleWithRelations> => {
   const { data, error } = await supabase
     .from('vehicles')
     .select(
@@ -137,9 +137,9 @@ export async function getVehicle(id: string): Promise<VehicleWithRelations> {
         new Date(b.scheduled_at).getTime() - new Date(a.scheduled_at).getTime(),
     ),
   };
-}
+};
 
-export async function getVehicleMetrics(): Promise<VehicleMetrics> {
+export const getVehicleMetrics = async (): Promise<VehicleMetrics> => {
   const { data, error } = await supabase
     .from('vehicles')
     .select('id, make, created_at, bookings(id)');
@@ -175,9 +175,9 @@ export async function getVehicleMetrics(): Promise<VehicleMetrics> {
     vehiclesWithHistory,
     uniqueMakes,
   };
-}
+};
 
-export async function getVehicleOptions(): Promise<VehicleOption[]> {
+export const getVehicleOptions = async (): Promise<VehicleOption[]> => {
   const { data, error } = await supabase
     .from('vehicles')
     .select('id, make, model, registration')
@@ -188,9 +188,9 @@ export async function getVehicleOptions(): Promise<VehicleOption[]> {
   }
 
   return (data ?? []) as VehicleOption[];
-}
+};
 
-export function useVehicles(query: string) {
+export const useVehicles = (query: string) => {
   return useInfiniteQuery({
     queryKey: vehiclesKeys.list(query),
     queryFn: ({ pageParam }) =>
@@ -201,31 +201,31 @@ export function useVehicles(query: string) {
     initialPageParam: 0,
     getNextPageParam: (lastPage) => lastPage.nextOffset,
   });
-}
+};
 
-export function useVehicle(id: string) {
+export const useVehicle = (id: string) => {
   return useQuery({
     queryKey: vehiclesKeys.detail(id),
     queryFn: () => getVehicle(id),
     enabled: !!id,
   });
-}
+};
 
-export function useVehicleMetrics() {
+export const useVehicleMetrics = () => {
   return useQuery({
     queryKey: vehiclesKeys.metrics(),
     queryFn: getVehicleMetrics,
   });
-}
+};
 
-export function useVehicleOptions() {
+export const useVehicleOptions = () => {
   return useQuery({
     queryKey: [...vehiclesKeys.all, 'options'],
     queryFn: getVehicleOptions,
   });
-}
+};
 
-export function useCreateVehicle() {
+export const useCreateVehicle = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -249,9 +249,9 @@ export function useCreateVehicle() {
       queryClient.invalidateQueries({ queryKey: ['clients'] });
     },
   });
-}
+};
 
-export function useUpdateVehicle() {
+export const useUpdateVehicle = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -277,9 +277,9 @@ export function useUpdateVehicle() {
       queryClient.invalidateQueries({ queryKey: ['clients'] });
     },
   });
-}
+};
 
-export function useDeleteVehicle() {
+export const useDeleteVehicle = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -295,4 +295,4 @@ export function useDeleteVehicle() {
       queryClient.invalidateQueries({ queryKey: ['clients'] });
     },
   });
-}
+};

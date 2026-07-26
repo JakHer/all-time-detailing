@@ -22,7 +22,7 @@ import {
   type NewService,
 } from '../lib/services';
 
-export function ServicesPage() {
+export const ServicesPage = () => {
   const {
     isDesktopDetailsLayout,
     isMobileDetailsOpen,
@@ -74,12 +74,12 @@ export function ServicesPage() {
     [metricsData, totalServices],
   );
 
-  function handleCreateClick() {
+  const handleCreateClick = () => {
     setModalMode('create');
     setIsModalOpen(true);
-  }
+  };
 
-  function handleEditClick() {
+  const handleEditClick = () => {
     if (!selectedServiceId) {
       return;
     }
@@ -87,17 +87,17 @@ export function ServicesPage() {
     closeMobileDetails();
     setModalMode('edit');
     setIsModalOpen(true);
-  }
+  };
 
-  function handleDeleteClick() {
+  const handleDeleteClick = () => {
     if (!selectedServiceId) {
       return;
     }
 
     setIsDeleteDialogOpen(true);
-  }
+  };
 
-  async function handleModalSubmit(data: NewService) {
+  const handleModalSubmit = async (data: NewService) => {
     try {
       if (modalMode === 'edit' && selectedServiceId) {
         await updateMutation.mutateAsync({ ...data, id: selectedServiceId });
@@ -112,9 +112,9 @@ export function ServicesPage() {
     } catch {
       toast.error('Wystapil blad podczas zapisywania uslugi');
     }
-  }
+  };
 
-  async function confirmDelete() {
+  const confirmDelete = async () => {
     if (!selectedServiceId) {
       return;
     }
@@ -130,18 +130,18 @@ export function ServicesPage() {
         'Nie mozna usunac uslugi, poniewaz prawdopodobnie jest powiazana z rezerwacjami.',
       );
     }
-  }
+  };
 
-  function handleSelectService(id: string) {
+  const handleSelectService = (id: string) => {
     setSelectedServiceId(id);
     openDetailsForCurrentLayout();
     scrollPageToTop();
-  }
+  };
 
-  function closeServiceDetails() {
+  const closeServiceDetails = () => {
     setSelectedServiceId(null);
     closeMobileDetails();
-  }
+  };
 
   const shouldShowServiceDetails = selectedServiceId !== null;
 
@@ -240,11 +240,11 @@ export function ServicesPage() {
       ) : null}
     </div>
   );
-}
+};
 
-function formatCurrency(value: number) {
+const formatCurrency = (value: number) => {
   return `${new Intl.NumberFormat('pl-PL', {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(value)} zl`;
-}
+};

@@ -11,7 +11,7 @@ import { BookingModal } from './BookingModal';
 const bookingsQueryKey = ['bookings'] as const;
 const bookingFormOptionsQueryKey = ['booking-form-options'] as const;
 
-export function GlobalBookingModal() {
+export const GlobalBookingModal = () => {
   const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();
   const isOpen = searchParams.get('nowa') === '1';
@@ -45,11 +45,11 @@ export function GlobalBookingModal() {
     },
   });
 
-  function handleClose() {
+  const handleClose = () => {
     const nextParams = new URLSearchParams(searchParams);
     nextParams.delete('nowa');
     setSearchParams(nextParams, { replace: true });
-  }
+  };
 
   if (!isOpen) return null;
 
@@ -63,4 +63,4 @@ export function GlobalBookingModal() {
       onSave={(data) => createMutation.mutate(data as BookingInsert)}
     />
   );
-}
+};

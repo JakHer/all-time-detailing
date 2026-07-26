@@ -9,14 +9,14 @@ type ConfirmDialogProps = {
   onConfirm: () => void;
 };
 
-export function ConfirmDialog({
+export const ConfirmDialog = ({
   title,
   description,
   confirmLabel,
   tone = 'danger',
   onCancel,
   onConfirm,
-}: ConfirmDialogProps) {
+}: ConfirmDialogProps) => {
   const confirmButtonClassName =
     tone === 'danger'
       ? 'border-rose-300/20 bg-rose-300/12 text-rose-50 hover:border-rose-300/30 hover:bg-rose-300/18'
@@ -58,4 +58,4 @@ export function ConfirmDialog({
       </Dialog.Portal>
     </Dialog.Root>
   );
-}
+};

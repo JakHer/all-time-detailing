@@ -55,13 +55,13 @@ export const clientsKeys = {
 
 const CLIENTS_PAGE_SIZE = 10;
 
-export async function getClientsPage({
+export const getClientsPage = async ({
   query = '',
   offset = 0,
 }: {
   query?: string;
   offset?: number;
-}): Promise<ClientsPage> {
+}): Promise<ClientsPage> => {
   let request = supabase
     .from('clients')
     .select(
@@ -111,9 +111,9 @@ export async function getClientsPage({
     totalCount,
     nextOffset,
   };
-}
+};
 
-export async function getClient(id: string): Promise<ClientWithRelations> {
+export const getClient = async (id: string): Promise<ClientWithRelations> => {
   const { data, error } = await supabase
     .from('clients')
     .select(
@@ -136,9 +136,9 @@ export async function getClient(id: string): Promise<ClientWithRelations> {
         new Date(b.scheduled_at).getTime() - new Date(a.scheduled_at).getTime(),
     ),
   };
-}
+};
 
-export async function getCustomerMetrics(): Promise<CustomerMetrics> {
+export const getCustomerMetrics = async (): Promise<CustomerMetrics> => {
   const [clientsResult, bookingsResult] = await Promise.all([
     supabase.from('clients').select('id, created_at'),
     supabase.from('bookings').select('client_id, price'),
@@ -191,9 +191,9 @@ export async function getCustomerMetrics(): Promise<CustomerMetrics> {
     returningRate,
     averageBookingValue,
   };
-}
+};
 
-export async function getClientOptions(): Promise<ClientOption[]> {
+export const getClientOptions = async (): Promise<ClientOption[]> => {
   const { data, error } = await supabase
     .from('clients')
     .select('id, full_name, phone, email')
@@ -204,9 +204,9 @@ export async function getClientOptions(): Promise<ClientOption[]> {
   }
 
   return (data ?? []) as ClientOption[];
-}
+};
 
-export function useClients(query: string) {
+export const useClients = (query: string) => {
   return useInfiniteQuery({
     queryKey: clientsKeys.list(query),
     queryFn: ({ pageParam }) =>
@@ -217,31 +217,31 @@ export function useClients(query: string) {
     initialPageParam: 0,
     getNextPageParam: (lastPage) => lastPage.nextOffset,
   });
-}
+};
 
-export function useClient(id: string) {
+export const useClient = (id: string) => {
   return useQuery({
     queryKey: clientsKeys.detail(id),
     queryFn: () => getClient(id),
     enabled: !!id,
   });
-}
+};
 
-export function useCustomerMetrics() {
+export const useCustomerMetrics = () => {
   return useQuery({
     queryKey: clientsKeys.metrics(),
     queryFn: getCustomerMetrics,
   });
-}
+};
 
-export function useClientOptions() {
+export const useClientOptions = () => {
   return useQuery({
     queryKey: [...clientsKeys.all, 'options'],
     queryFn: getClientOptions,
   });
-}
+};
 
-export function useCreateClient() {
+export const useCreateClient = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -264,9 +264,9 @@ export function useCreateClient() {
       queryClient.invalidateQueries({ queryKey: clientsKeys.all });
     },
   });
-}
+};
 
-export function useUpdateClient() {
+export const useUpdateClient = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -291,9 +291,9 @@ export function useUpdateClient() {
       queryClient.invalidateQueries({ queryKey: clientsKeys.all });
     },
   });
-}
+};
 
-export function useDeleteClient() {
+export const useDeleteClient = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -310,4 +310,4 @@ export function useDeleteClient() {
       queryClient.invalidateQueries({ queryKey: clientsKeys.all });
     },
   });
-}
+};

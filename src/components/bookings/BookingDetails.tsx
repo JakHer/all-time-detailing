@@ -25,14 +25,14 @@ type BookingDetailsProps = {
   variant?: 'card' | 'sheet';
 };
 
-export function BookingDetails({
+export const BookingDetails = ({
   booking,
   onEditClick,
   onCancelClick,
   onDeleteClick,
   onCloseClick,
   variant = 'card',
-}: BookingDetailsProps) {
+}: BookingDetailsProps) => {
   const navigate = useNavigate();
   const { data: allImages = [] } = useGalleryImages();
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
@@ -298,4 +298,4 @@ export function BookingDetails({
       />
     </>
   );
-}
+};

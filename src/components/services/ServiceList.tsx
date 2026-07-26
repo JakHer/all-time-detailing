@@ -13,7 +13,7 @@ type ServiceListProps = {
   onLoadMore: () => void;
 };
 
-export function ServiceList({
+export const ServiceList = ({
   services,
   selectedServiceId,
   onSelect,
@@ -21,7 +21,7 @@ export function ServiceList({
   hasNextPage,
   isFetchingNextPage,
   onLoadMore,
-}: ServiceListProps) {
+}: ServiceListProps) => {
   return (
     <article className={surfaceStyles.entityList}>
       <div className={layoutStyles.listHeaderDesktop}>
@@ -133,9 +133,9 @@ export function ServiceList({
       </div>
     </article>
   );
-}
+};
 
-function formatServiceDuration(durationMinutes: number) {
+const formatServiceDuration = (durationMinutes: number) => {
   if (durationMinutes < 60) {
     return `${durationMinutes} min`;
   }
@@ -147,4 +147,4 @@ function formatServiceDuration(durationMinutes: number) {
   }
 
   return `${hours.toFixed(1).replace('.', ',')} h`;
-}
+};

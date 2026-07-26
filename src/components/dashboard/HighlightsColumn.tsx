@@ -10,10 +10,10 @@ type HighlightsColumnProps = {
   isLoading: boolean;
 };
 
-export function HighlightsColumn({
+export const HighlightsColumn = ({
   featuredServices,
   isLoading,
-}: HighlightsColumnProps) {
+}: HighlightsColumnProps) => {
   const navigate = useNavigate();
   const openBookingModal = useOpenGlobalBookingModal();
   const services = featuredServices ?? [];
@@ -99,4 +99,4 @@ export function HighlightsColumn({
       </article>
     </div>
   );
-}
+};

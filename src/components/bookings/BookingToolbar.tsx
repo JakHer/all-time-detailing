@@ -19,7 +19,7 @@ type BookingToolbarProps = {
   onCreateClick: () => void;
 };
 
-export function BookingToolbar({
+export const BookingToolbar = ({
   query,
   onQueryChange,
   calendarView,
@@ -32,7 +32,7 @@ export function BookingToolbar({
   onNextPeriod,
   onToday,
   onCreateClick,
-}: BookingToolbarProps) {
+}: BookingToolbarProps) => {
   return (
     <section className="w-full max-w-full overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.04))] p-3 shadow-lg sm:rounded-4xl sm:p-6">
       <div className="flex flex-col gap-3 sm:gap-6">
@@ -211,7 +211,7 @@ export function BookingToolbar({
       </div>
     </section>
   );
-}
+};
 
 const viewOptions: Array<{ value: BookingCalendarView; label: string }> = [
   { value: 'day', label: 'Dzien' },
@@ -219,7 +219,7 @@ const viewOptions: Array<{ value: BookingCalendarView; label: string }> = [
   { value: 'month', label: 'Miesiac' },
 ];
 
-function getHeadingForView(calendarView: BookingCalendarView) {
+const getHeadingForView = (calendarView: BookingCalendarView) => {
   switch (calendarView) {
     case 'week':
       return 'Plan tygodnia';
@@ -228,4 +228,4 @@ function getHeadingForView(calendarView: BookingCalendarView) {
     default:
       return 'Harmonogram dnia';
   }
-}
+};

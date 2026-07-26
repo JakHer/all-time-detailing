@@ -1,4 +1,4 @@
-export function scrollPageToTop() {
+export const scrollPageToTop = () => {
   if (typeof window === 'undefined') {
     return;
   }
@@ -22,4 +22,4 @@ export function scrollPageToTop() {
     applyScroll();
     window.setTimeout(applyScroll, 0);
   });
-}
+};

@@ -6,11 +6,11 @@ type DetailSummaryChipProps = {
   accent?: ReactNode;
 };
 
-export function DetailSummaryChip({
+export const DetailSummaryChip = ({
   label,
   value,
   accent,
-}: DetailSummaryChipProps) {
+}: DetailSummaryChipProps) => {
   return (
     <div className="inline-flex min-w-0 items-center gap-2 rounded-full border border-white/10 bg-white/6 px-3 py-1.5 text-xs text-stone-300">
       {accent}
@@ -18,4 +18,4 @@ export function DetailSummaryChip({
       <span className="truncate font-medium text-white">{value}</span>
     </div>
   );
-}
+};

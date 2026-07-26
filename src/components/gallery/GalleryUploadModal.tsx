@@ -36,22 +36,22 @@ const documentationTypeOptions: Array<{
   { id: 'After', label: 'Po' },
 ];
 
-function resolveUploadMode(
+const resolveUploadMode = (
   initialBookingId?: string | null,
   initialType?: GalleryImage['type'],
-): UploadMode {
+): UploadMode => {
   return initialBookingId || (initialType && initialType !== 'Finished')
     ? 'documentation'
     : 'portfolio';
-}
+};
 
-export function GalleryUploadModal({
+export const GalleryUploadModal = ({
   isOpen,
   onClose,
   initialBookingId,
   initialVehicleId,
   initialType,
-}: GalleryUploadModalProps) {
+}: GalleryUploadModalProps) => {
   const [file, setFile] = useState<File | null>(null);
   const [vehicleId, setVehicleId] = useState(initialVehicleId || '');
   const [bookingId, setBookingId] = useState(initialBookingId || '');
@@ -108,7 +108,7 @@ export function GalleryUploadModal({
     };
   }, [previewUrl]);
 
-  async function handleSubmit(event: React.FormEvent) {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!file) return;
 
@@ -129,7 +129,7 @@ export function GalleryUploadModal({
     } finally {
       setIsUploading(false);
     }
-  }
+  };
 
   return (
     <FormModal
@@ -344,4 +344,4 @@ export function GalleryUploadModal({
       </section>
     </FormModal>
   );
-}
+};

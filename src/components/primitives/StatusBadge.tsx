@@ -14,7 +14,7 @@ type StatusBadgeProps = {
   className?: string;
 };
 
-export function StatusBadge({ status, className = '' }: StatusBadgeProps) {
+export const StatusBadge = ({ status, className = '' }: StatusBadgeProps) => {
   return (
     <span
       className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold ${statusStyles[status]} ${className}`}
@@ -22,4 +22,4 @@ export function StatusBadge({ status, className = '' }: StatusBadgeProps) {
       {status}
     </span>
   );
-}
+};

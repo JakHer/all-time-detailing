@@ -29,13 +29,13 @@ type CustomerModalProps = {
   title: string;
 };
 
-export function CustomerModal({
+export const CustomerModal = ({
   isOpen,
   onClose,
   onSubmit,
   initialData,
   title,
-}: CustomerModalProps) {
+}: CustomerModalProps) => {
   const {
     register,
     handleSubmit,
@@ -141,4 +141,4 @@ export function CustomerModal({
       </section>
     </FormModal>
   );
-}
+};
