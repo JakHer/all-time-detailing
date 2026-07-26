@@ -10,7 +10,15 @@ export const bookingSchema = z.object({
   scheduledAt: z.string().trim().min(1, 'Wybierz termin wizyty.'),
   serviceId: z.string().trim().min(1, 'Wybierz usluge z katalogu.'),
   duration: z.string().trim().min(1, 'Podaj planowany czas trwania.'),
-  amount: z.string().trim().min(1, 'Podaj wartosc wizyty.'),
+  amount: z
+    .string()
+    .trim()
+    .min(1, 'Podaj wartosc wizyty.')
+    .refine(
+      (value) =>
+        Number.parseFloat(value.replace(',', '.').replace(/[^\d.]/g, '')) > 0,
+      'Podaj wartosc wizyty wieksza od 0.',
+    ),
   bay: z.string().trim().min(1, 'Podaj stanowisko.'),
   status: z.enum(bookingStatuses),
   notes: z.string(),

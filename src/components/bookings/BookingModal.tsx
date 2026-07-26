@@ -45,6 +45,8 @@ export const BookingModal = ({
 }: BookingModalProps) => {
   const [selectedClientId, setSelectedClientId] = useState('');
   const [selectedVehicleId, setSelectedVehicleId] = useState('');
+  const [isNewClientConfirmed, setIsNewClientConfirmed] = useState(false);
+  const [isNewVehicleConfirmed, setIsNewVehicleConfirmed] = useState(false);
   const [openSection, setOpenSection] = useState<
     'client' | 'service' | 'logistics'
   >(mode === 'edit' ? 'logistics' : 'client');
@@ -106,7 +108,19 @@ export const BookingModal = ({
     values.vehicle.trim() &&
     values.licensePlate.trim(),
   );
+  const isClientComplete = Boolean(values.client.trim() && values.phone.trim());
+  const isClientReady = selectedClientId !== 'new' || isNewClientConfirmed;
+  const isVehicleComplete = Boolean(
+    values.vehicle.trim() && values.licensePlate.trim(),
+  );
   const isServiceComplete = Boolean(values.serviceId);
+  const isLogisticsComplete = Boolean(
+    isServiceComplete &&
+    values.scheduledAt &&
+    values.duration.trim() &&
+    values.bay &&
+    parseAmountValue(values.amount) > 0,
+  );
 
   useEffect(() => {
     const nextValues = booking
@@ -129,6 +143,8 @@ export const BookingModal = ({
 
     setSelectedClientId(matchedClient?.id ?? '');
     setSelectedVehicleId(matchedVehicle?.id ?? '');
+    setIsNewClientConfirmed(false);
+    setIsNewVehicleConfirmed(false);
   }, [booking, clients, reset, serviceOptions, vehicles]);
 
   useEffect(() => {
@@ -149,22 +165,12 @@ export const BookingModal = ({
     }
   }, [filteredVehicles, selectedClientId, setValue]);
 
-  useEffect(() => {
-    if (openSection === 'client' && isClientVehicleComplete) {
-      setOpenSection('service');
-    }
-  }, [isClientVehicleComplete, openSection]);
-
-  useEffect(() => {
-    if (openSection === 'service' && isServiceComplete) {
-      setOpenSection('logistics');
-    }
-  }, [isServiceComplete, openSection]);
-
   const handleClientChange = (clientId: string) => {
     setSelectedClientId(clientId);
     setSelectedVehicleId('');
-    if (!clientId) {
+    setIsNewClientConfirmed(false);
+    setIsNewVehicleConfirmed(false);
+    if (!clientId || clientId === 'new') {
       setValue('client', '', { shouldDirty: true });
       setValue('phone', '', { shouldDirty: true });
       return;
@@ -179,6 +185,7 @@ export const BookingModal = ({
 
   const handleVehicleChange = (vehicleId: string) => {
     setSelectedVehicleId(vehicleId);
+    setIsNewVehicleConfirmed(false);
     if (!vehicleId || vehicleId === 'new') {
       setValue('vehicle', '', { shouldDirty: true });
       setValue('licensePlate', '', { shouldDirty: true });
@@ -187,6 +194,12 @@ export const BookingModal = ({
 
     const vehicle = vehicles.find((item) => item.id === vehicleId);
     if (vehicle) {
+      const client = clients.find((item) => item.id === vehicle.clientId);
+      if (client) {
+        setSelectedClientId(client.id);
+        setValue('client', client.fullName, { shouldDirty: true });
+        setValue('phone', client.phone, { shouldDirty: true });
+      }
       setValue('vehicle', vehicle.label, { shouldDirty: true });
       setValue('licensePlate', vehicle.registration, { shouldDirty: true });
     }
@@ -274,6 +287,30 @@ export const BookingModal = ({
           isOpen={openSection === 'client'}
           isComplete={isClientVehicleComplete}
           onToggle={() => setOpenSection('client')}
+          action={
+            isClientReady && isVehicleComplete ? (
+              <button
+                type="button"
+                onClick={() => {
+                  if (
+                    selectedVehicleId === 'new' &&
+                    !isNewVehicleConfirmed &&
+                    isVehicleComplete
+                  ) {
+                    setIsNewVehicleConfirmed(true);
+                    return;
+                  }
+
+                  setOpenSection('service');
+                }}
+                className="rounded-md border border-accent-200 bg-accent-50 px-3 py-2 text-xs font-semibold text-accent-800 transition hover:bg-accent-100"
+              >
+                {selectedVehicleId === 'new' && !isNewVehicleConfirmed
+                  ? 'Zatwierdz pojazd'
+                  : 'Dalej: usluga'}
+              </button>
+            ) : null
+          }
         >
           <BookingClientVehicleSection
             showTitle={false}
@@ -283,10 +320,21 @@ export const BookingModal = ({
             selectedVehicle={selectedVehicle}
             selectedClientId={selectedClientId}
             selectedVehicleId={selectedVehicleId}
+            isNewClientConfirmed={isNewClientConfirmed}
+            isNewVehicleConfirmed={isNewVehicleConfirmed}
+            canConfirmNewClient={isClientComplete}
+            draftClient={{ name: values.client, phone: values.phone }}
+            draftVehicle={{
+              label: values.vehicle,
+              registration: values.licensePlate,
+            }}
             errors={errors}
             register={register}
             onClientChange={handleClientChange}
             onVehicleChange={handleVehicleChange}
+            onConfirmNewClient={() => setIsNewClientConfirmed(true)}
+            onEditDraftClient={() => setIsNewClientConfirmed(false)}
+            onEditDraftVehicle={() => setIsNewVehicleConfirmed(false)}
           />
         </BookingFormSection>
 
@@ -297,6 +345,17 @@ export const BookingModal = ({
           isOpen={openSection === 'service'}
           isComplete={isServiceComplete}
           onToggle={() => setOpenSection('service')}
+          action={
+            isServiceComplete ? (
+              <button
+                type="button"
+                onClick={() => setOpenSection('logistics')}
+                className="rounded-md border border-accent-200 bg-accent-50 px-3 py-2 text-xs font-semibold text-accent-800 transition hover:bg-accent-100"
+              >
+                Dalej: termin
+              </button>
+            ) : null
+          }
         >
           <BookingServiceSection
             showTitle={false}
@@ -312,9 +371,10 @@ export const BookingModal = ({
           title="Termin i stanowisko"
           icon={Clock}
           isOpen={openSection === 'logistics'}
-          isComplete={Boolean(
-            values.scheduledAt && values.bay && values.amount,
-          )}
+          isComplete={isLogisticsComplete}
+          incompleteLabel={
+            isServiceComplete ? 'Do uzupelnienia' : 'Wybierz usluge'
+          }
           onToggle={() => setOpenSection('logistics')}
         >
           <BookingLogisticsSection

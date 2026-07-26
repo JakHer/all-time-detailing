@@ -229,7 +229,26 @@ export type Database = {
       };
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      save_booking: {
+        Args: {
+          p_bay?: string | null;
+          p_booking_id?: string | null;
+          p_client_name?: string | null;
+          p_client_phone?: string | null;
+          p_duration_minutes?: number;
+          p_insert_with_id?: boolean;
+          p_notes?: string | null;
+          p_price?: number;
+          p_scheduled_at?: string | null;
+          p_service_name?: string | null;
+          p_status?: Database['public']['Enums']['booking_status'];
+          p_vehicle_label?: string | null;
+          p_vehicle_registration?: string | null;
+        };
+        Returns: string;
+      };
+    };
     Enums: {
       booking_status:
         | 'Nowa'
