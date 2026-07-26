@@ -1,6 +1,7 @@
 import { useDeferredValue, useMemo } from 'react';
 import { toast } from 'sonner';
 import { PageIntro } from '../components/common/PageIntro';
+import { OperationalState } from '../components/common/OperationalState';
 import { ServiceDetails } from '../components/services/ServiceDetails';
 import { ServiceList } from '../components/services/ServiceList';
 import { ServiceModal } from '../components/services/ServiceModal';
@@ -144,6 +145,13 @@ export const ServicesPage = () => {
         list={
           isListLoading ? (
             <ListSkeleton />
+          ) : servicesQuery.isError ? (
+            <OperationalState
+              variant="error"
+              title="Nie udalo sie pobrac uslug"
+              description="Sprawdz polaczenie i sprobuj ponownie."
+              onRetry={() => void servicesQuery.refetch()}
+            />
           ) : (
             <ServiceList
               services={services}

@@ -26,7 +26,7 @@ export const ConfirmDialog = ({
     <Dialog.Root open onOpenChange={(isOpen) => !isOpen && onCancel()}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-70 bg-black/70 backdrop-blur-md" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-70 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 rounded-4xl border border-white/10 bg-[#121314] p-6 shadow-[0_40px_140px_rgba(0,0,0,0.55)] md:p-8">
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-70 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/10 bg-[#121314] p-6 shadow-[0_40px_140px_rgba(0,0,0,0.55)] md:p-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
             Potwierdzenie akcji
           </p>
@@ -41,7 +41,7 @@ export const ConfirmDialog = ({
             <Dialog.Close asChild>
               <button
                 type="button"
-                className="rounded-full border border-white/10 bg-white/6 px-5 py-3 text-sm text-white transition hover:border-white/16 hover:bg-white/10"
+                className="rounded-xl border border-white/10 bg-white/6 px-5 py-3 text-sm text-white transition hover:border-white/16 hover:bg-white/10"
               >
                 Wróć
               </button>
@@ -49,7 +49,7 @@ export const ConfirmDialog = ({
             <button
               type="button"
               onClick={onConfirm}
-              className={`rounded-full border px-5 py-3 text-sm font-semibold transition ${confirmButtonClassName}`}
+              className={`rounded-xl border px-5 py-3 text-sm font-semibold transition ${confirmButtonClassName}`}
             >
               {confirmLabel}
             </button>

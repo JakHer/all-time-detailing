@@ -88,7 +88,7 @@ export const BookingDetails = ({
           className={`flex min-w-0 flex-col ${headerGapClassName} md:flex-row md:items-start md:justify-between`}
         >
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-400">
               Szczegoly wizyty
             </p>
             <h3 className={titleClassName}>{booking.vehicle}</h3>
@@ -173,7 +173,7 @@ export const BookingDetails = ({
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-200/80">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-stone-300">
                       Przed usluga
                     </span>
                     <span className="text-[10px] text-stone-500">

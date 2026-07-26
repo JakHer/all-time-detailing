@@ -1,6 +1,9 @@
 import { Car, User } from 'lucide-react';
 import type { FieldErrors, UseFormRegister } from 'react-hook-form';
-import type { ClientOption, VehicleOption } from '../../lib/bookings';
+import type {
+  ClientOption,
+  VehicleOption,
+} from '../../features/bookings/types';
 import { Field, SectionTitle, inputClassName } from '../forms/FormElements';
 import { Select } from '../primitives/Select';
 import type { BookingFormValues } from './bookingForm';

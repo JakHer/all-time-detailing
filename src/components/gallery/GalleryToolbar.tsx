@@ -17,7 +17,7 @@ export const GalleryToolbar = ({
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-400">
               Zasoby wizualne
             </p>
             <h3 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-white md:text-3xl">

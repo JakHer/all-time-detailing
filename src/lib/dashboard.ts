@@ -2,8 +2,8 @@ import { supabase } from './supabase';
 import {
   mapBookingRowToViewModel,
   formatPrice,
-  type BookingRow,
-} from './bookings';
+} from '../features/bookings/api';
+import type { BookingRow } from '../features/bookings/types';
 import { getTodayDateString, getStartAndEndOfDay } from './dateUtils';
 import type { BookingStatus } from '../data/bookings';
 

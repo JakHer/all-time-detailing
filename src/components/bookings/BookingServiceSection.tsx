@@ -1,6 +1,6 @@
 import { Wrench } from 'lucide-react';
 import type { FieldErrors } from 'react-hook-form';
-import type { ServiceOption } from '../../lib/bookings';
+import type { ServiceOption } from '../../features/bookings/types';
 import { Field, SectionTitle, inputClassName } from '../forms/FormElements';
 import { Select } from '../primitives/Select';
 import type { BookingFormValues } from './bookingForm';

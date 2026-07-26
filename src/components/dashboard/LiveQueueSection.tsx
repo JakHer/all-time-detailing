@@ -45,7 +45,7 @@ export const LiveQueueSection = ({
     <article className="rounded-3xl border border-white/10 bg-white/6 p-4 shadow-lg sm:rounded-4xl sm:p-7">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-200/60 sm:text-xs sm:text-amber-200">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500 sm:text-xs sm:text-stone-400">
             Rytm dnia
           </p>
           <h3 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:mt-2 sm:text-3xl sm:tracking-[-0.04em]">

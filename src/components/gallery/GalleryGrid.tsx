@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { OperationalState } from '../common/OperationalState';
 import {
   useDeleteGalleryImage,
   useGalleryImages,
@@ -20,7 +21,7 @@ import {
 } from './galleryUtils';
 
 export const GalleryGrid = ({ query }: { query: string }) => {
-  const { data: images = [], isLoading } = useGalleryImages();
+  const { data: images = [], isLoading, isError, refetch } = useGalleryImages();
   const [visibleVehicleCount, setVisibleVehicleCount] = useState(10);
   const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(
     null,
@@ -179,6 +180,17 @@ export const GalleryGrid = ({ query }: { query: string }) => {
         showDetails
         list={<ListSkeleton itemClassName="h-24 rounded-[26px]" />}
         details={<Skeleton className="h-full rounded-4xl" />}
+      />
+    );
+  }
+
+  if (isError) {
+    return (
+      <OperationalState
+        variant="error"
+        title="Nie udalo sie pobrac galerii"
+        description="Sprawdz polaczenie i sprobuj ponownie."
+        onRetry={() => void refetch()}
       />
     );
   }

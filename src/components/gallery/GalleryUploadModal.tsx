@@ -10,7 +10,7 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import type { Booking } from '../../data/bookings';
-import { fetchBookings } from '../../lib/bookings';
+import { fetchBookings } from '../../features/bookings/api';
 import { useUploadGalleryImage, type GalleryImage } from '../../lib/gallery';
 import { useVehicleOptions } from '../../features/vehicles/hooks';
 import { Select } from '../primitives/Select';

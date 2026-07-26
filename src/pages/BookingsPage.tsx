@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query';
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -6,15 +5,13 @@ import { type BookingCalendarView } from '../components/bookings/BookingToolbar'
 import { useResponsiveDetailsPanel } from '../components/layout/useResponsiveDetailsPanel';
 import { type Booking } from '../data/bookings';
 import { scrollPageToTop } from '../lib/scroll';
-import { fetchBookingFormOptions, fetchBookings } from '../lib/bookings';
+import { useBookingFormOptions, useBookings } from '../features/bookings/hooks';
 import {
   getTodayDateString,
   shiftDateByDays,
   shiftDateByMonths,
 } from '../lib/dateUtils';
 import {
-  bookingFormOptionsQueryKey,
-  bookingsQueryKey,
   emptyBookingFormOptions,
   emptyBookings,
   getBookingMetrics,
@@ -52,21 +49,15 @@ export const BookingsPage = () => {
   const deferredQuery = useDeferredValue(query);
   const normalizedQuery = deferredQuery.trim().toLowerCase();
 
-  const bookingsQuery = useQuery({
-    queryKey: [...bookingsQueryKey, normalizedQuery],
-    queryFn: () => fetchBookings(normalizedQuery),
-  });
-
-  const bookingFormOptionsQuery = useQuery({
-    queryKey: bookingFormOptionsQueryKey,
-    queryFn: fetchBookingFormOptions,
-  });
+  const bookingsQuery = useBookings(normalizedQuery);
+  const bookingFormOptionsQuery = useBookingFormOptions();
 
   const bookings = bookingsQuery.data ?? emptyBookings;
   const bookingFormOptions =
     bookingFormOptionsQuery.data ?? emptyBookingFormOptions;
   const isLoading =
     bookingsQuery.isLoading || bookingFormOptionsQuery.isLoading;
+  const hasLoadError = bookingsQuery.isError || bookingFormOptionsQuery.isError;
   const returnTo = searchParams.get('returnTo');
 
   useEffect(() => {
@@ -369,6 +360,13 @@ export const BookingsPage = () => {
       modalMode={modalMode}
       bookingFormOptions={bookingFormOptions}
       isLoading={isLoading}
+      hasLoadError={hasLoadError}
+      onRetryLoad={() => {
+        void Promise.all([
+          bookingsQuery.refetch(),
+          bookingFormOptionsQuery.refetch(),
+        ]);
+      }}
       shouldShowBookingDetails={shouldShowBookingDetails}
       isDesktopDetailsLayout={isDesktopDetailsLayout}
       isMobileDetailsOpen={isMobileDetailsOpen}

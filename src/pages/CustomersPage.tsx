@@ -6,6 +6,7 @@ import { CustomerList } from '../components/customers/CustomerList';
 import { CustomerModal } from '../components/customers/CustomerModal';
 import { CustomerToolbar } from '../components/customers/CustomerToolbar';
 import { PageIntro } from '../components/common/PageIntro';
+import { OperationalState } from '../components/common/OperationalState';
 import { ConfirmDialog } from '../components/primitives';
 import { ListSkeleton } from '../components/entity/ListSkeleton';
 import { MasterDetailLayout } from '../components/layout/MasterDetailLayout';
@@ -182,6 +183,13 @@ export const CustomersPage = () => {
         list={
           isListLoading ? (
             <ListSkeleton />
+          ) : clientsQuery.isError ? (
+            <OperationalState
+              variant="error"
+              title="Nie udalo sie pobrac klientow"
+              description="Sprawdz polaczenie i sprobuj ponownie."
+              onRetry={() => void clientsQuery.refetch()}
+            />
           ) : (
             <CustomerList
               customers={clients}

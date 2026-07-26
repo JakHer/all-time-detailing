@@ -1,5 +1,6 @@
 import type { VehicleListItem } from '../../features/vehicles/types';
 import { ActionButton } from '../primitives/ActionButton';
+import { OperationalState } from '../common/OperationalState';
 import { layoutStyles, surfaceStyles, textStyles } from '../design/styles';
 import { VehicleListEntry } from './VehicleListEntry';
 
@@ -43,9 +44,12 @@ export const VehicleList = ({
 
       <div className={layoutStyles.listItems}>
         {vehicles.length === 0 ? (
-          <div className={surfaceStyles.emptyState}>
-            Nie znaleziono pojazdow pasujacych do wyszukiwania.
-          </div>
+          <OperationalState
+            variant="empty"
+            compact
+            title="Brak pojazdow"
+            description="Dodaj pojazd albo zmien kryteria wyszukiwania."
+          />
         ) : (
           <>
             {vehicles.map((vehicle) => {

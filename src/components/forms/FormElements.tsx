@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
 export const inputClassName =
-  'w-full rounded-2xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none transition-all placeholder:text-stone-600 focus:border-amber-200/40 focus:bg-black/60 focus:ring-4 focus:ring-amber-200/5 disabled:cursor-not-allowed disabled:opacity-40';
+  'w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none transition-all placeholder:text-stone-600 focus:border-amber-200/40 focus:bg-black/60 focus:ring-4 focus:ring-amber-200/5 disabled:cursor-not-allowed disabled:opacity-40';
 
 type SectionTitleProps = {
   icon: LucideIcon;
@@ -29,7 +29,7 @@ type FieldProps = {
 export const Field = ({ label, children, error }: FieldProps) => {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-widest text-stone-500 ml-1">
+      <span className="mb-1.5 ml-1 block text-[11px] font-bold uppercase tracking-widest text-stone-400">
         {label}
       </span>
       {children}

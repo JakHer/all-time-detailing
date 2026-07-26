@@ -3,13 +3,12 @@ import { CalendarDays } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { type Booking } from '../../data/bookings';
-import {
-  formatDuration,
-  formatPrice,
-  type ClientOption,
-  type ServiceOption,
-  type VehicleOption,
-} from '../../lib/bookings';
+import { formatDuration, formatPrice } from '../../features/bookings/api';
+import type {
+  ClientOption,
+  ServiceOption,
+  VehicleOption,
+} from '../../features/bookings/types';
 import { buttonStyles } from '../design/styles';
 import { FormModal } from '../forms/FormModal';
 import { BookingClientVehicleSection } from './BookingClientVehicleSection';

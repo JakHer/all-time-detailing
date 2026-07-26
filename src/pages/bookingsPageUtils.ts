@@ -1,5 +1,5 @@
 import type { Booking } from '../data/bookings';
-import type { BookingFormOptions } from '../lib/bookings';
+import type { BookingFormOptions } from '../features/bookings/types';
 import {
   formatMonthLabel,
   formatWeekdayLabel,
@@ -8,8 +8,6 @@ import {
 } from '../lib/dateUtils';
 import type { BookingCalendarView } from '../components/bookings/BookingToolbar';
 
-export const bookingsQueryKey = ['bookings'] as const;
-export const bookingFormOptionsQueryKey = ['booking-form-options'] as const;
 export const emptyBookings: Booking[] = [];
 export const emptyBookingFormOptions: BookingFormOptions = {
   clients: [],

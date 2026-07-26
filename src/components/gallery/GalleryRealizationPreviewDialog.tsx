@@ -100,7 +100,7 @@ export const GalleryRealizationPreviewDialog = ({
                     <div className="grid gap-12 lg:grid-cols-2">
                       <ThumbnailSection
                         title="Przed usluga"
-                        titleClassName="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-amber-200/60"
+                        titleClassName="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-stone-500"
                         titleDotClassName="bg-amber-400"
                         images={buckets.beforeImages}
                         selectedPreviewImageId={
@@ -174,7 +174,7 @@ const PreviewImagePanel = ({
     <section className="rounded-4xl border border-white/10 bg-white/5 p-4 shadow-[0_20px_80px_rgba(0,0,0,0.35)]">
       <div className="mb-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-200">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-400">
             Podglad zdjecia
           </p>
           <p className="mt-2 text-sm text-stone-400">

@@ -7,12 +7,12 @@ import {
   restoreBooking,
   updateBooking,
   updateBookingStatus,
-} from '../lib/bookings';
+} from '../features/bookings/api';
 import {
   bookingFormOptionsQueryKey,
   bookingsQueryKey,
-  reportBookingError,
-} from './bookingsPageUtils';
+} from '../features/bookings/hooks';
+import { reportBookingError } from './bookingsPageUtils';
 
 type NewBookingPayload = Omit<Booking, 'id'>;
 type SaveBookingResult = {

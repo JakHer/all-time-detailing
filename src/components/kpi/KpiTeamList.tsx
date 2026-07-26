@@ -5,6 +5,7 @@ import {
   type TeamMember,
 } from '../../data/kpi';
 import { SelectableListItem } from '../entity/SelectableListItem';
+import { OperationalState } from '../common/OperationalState';
 import { surfaceStyles, textStyles } from '../design/styles';
 
 type KpiTeamListProps = {
@@ -32,14 +33,23 @@ export const KpiTeamList = ({
       </div>
 
       <div className="grid gap-2.5 sm:mt-3">
-        {teamMembers.map((member) => (
-          <TeamMemberListItem
-            key={member.id}
-            member={member}
-            isActive={member.id === selectedMemberId}
-            onSelect={() => onSelect(member.id)}
+        {teamMembers.length === 0 ? (
+          <OperationalState
+            variant="empty"
+            compact
+            title="Brak ocen miesiecznych"
+            description="Dodaj oceny zespolu, aby zobaczyc podsumowanie miesiaca."
           />
-        ))}
+        ) : (
+          teamMembers.map((member) => (
+            <TeamMemberListItem
+              key={member.id}
+              member={member}
+              isActive={member.id === selectedMemberId}
+              onSelect={() => onSelect(member.id)}
+            />
+          ))
+        )}
       </div>
     </article>
   );
